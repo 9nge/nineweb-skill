@@ -1,0 +1,497 @@
+﻿<!doctype html>
+<html lang="ru" data-style="apple" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>nimbus · polygon-lab — GitHub (демо)</title>
+  <meta name="description" content="Страница репозитория polygon-lab/nimbus в учебном клоне GitHub: файлы, README, звёзды, форки, языки и клонирование. Данные вымышлены.">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d1d1f'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='10' r='2.6' fill='%23fff' stroke='none'/%3E%3Ccircle cx='11' cy='22' r='2.6' fill='%23fff' stroke='none'/%3E%3Ccircle cx='21' cy='14' r='2.6' fill='%23fff' stroke='none'/%3E%3Cpath d='M11 12.6v6.8M13.6 11c3 0 3.4 3 7.4 3'/%3E%3C/g%3E%3C/svg%3E">
+  <!--
+    ПАСПОРТ СТРАНИЦЫ · nineweb-skill (тема data-style="apple")
+    Н1 навигация: top-bar — та же липкая стеклянная панель, что на главной; активный раздел «Репозиторий».
+    Н2 первый экран: repo-workbench — собственная модель: заголовок-репозиторий с действиями и вкладками + файловая панель.
+    Н3 сетка: split-panels 8/4 — основная колонка (файлы, README) и липкий сайдбар «О репозитории».
+    Н4 типографика: SF-стек, крупное имя репозитория, моно для имён файлов, хешей и команд.
+    Н5 ритм: hairlines — вкладки, строки файлов, факты сайдбара; внизу серая полоса с коммитами.
+    Н6 материал: hairline-панели файлов и README без теней; стекло — только шапка, шторка.
+    Н7 движение: segmented (HTTPS/SSH), переключатели «звезда / наблюдать / форк», sheet, copy.
+    Query ?r=<slug> подменяет репозиторий из демо-каталога; без JS виден nimbus.
+  -->
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/themes.css">
+  <link rel="stylesheet" href="assets/glass.css">
+  <link rel="stylesheet" href="assets/patterns.css">
+  <link rel="stylesheet" href="site.css">
+  <script>
+    /* Тема до отрисовки: сохранённый выбор или системная. */
+    (function(){try{var t=localStorage.getItem('gh-theme');if(t!=='light'&&t!=='dark')t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+  </script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Перейти к содержанию</a>
+
+<header class="gh-top glass glass--interactive">
+  <div class="gh-top__in">
+    <a class="gh-brand" href="index.html" aria-label="GitHub (демо) — на главную">
+      <span class="gh-brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="8" cy="7.5" r="2.1" fill="currentColor" stroke="none"/><circle cx="8" cy="16.5" r="2.1" fill="currentColor" stroke="none"/><circle cx="16.5" cy="10.5" r="2.1" fill="currentColor" stroke="none"/><path d="M8 9.6v3.8M10.1 8.2c2.6 0 2.8 2.3 4.3 2.3"/></g></svg>
+      </span>
+      <span class="gh-brand__word">GitHub</span>
+      <span class="gh-brand__demo">демо</span>
+    </a>
+
+    <label class="gh-search" for="site-search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      <input id="site-search" type="search" placeholder="Поиск по репозиториям" autocomplete="off" aria-label="Поиск по репозиториям">
+      <kbd aria-hidden="true">/</kbd>
+    </label>
+
+    <nav class="gh-nav" aria-label="Разделы сайта">
+      <a href="index.html">Главная</a>
+      <a href="repo.html" aria-current="page">Репозиторий</a>
+      <a href="issues.html">Issues</a>
+      <a href="pulls.html">Pull requests</a>
+      <a href="explore.html">Explore</a>
+    </nav>
+
+    <div class="gh-top__tools">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Включить тёмную тему" title="Тёмная тема">
+        <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+        <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5M5 5l1.8 1.8M17.2 17.2 19 19M19 5l-1.8 1.8M6.8 17.2 5 19"/></svg>
+      </button>
+      <a class="icon-btn gh-bell" href="issues.html" aria-label="Уведомления: 3 новых">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 16v-5a6 6 0 1 1 12 0v5l1.5 2h-15L6 16z"/><path d="M10 20h4"/></svg>
+        <span class="gh-bell__dot" aria-hidden="true"></span>
+      </a>
+      <span class="gh-avatar" aria-hidden="true" title="Вы (демо)">В</span>
+      <button class="btn glass-btn glass-btn--accent glass-btn--nav glass--prism glass--interactive gh-top__cta" type="button" data-sheet-open="new-repo">Создать репозиторий</button>
+      <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Открыть меню" data-label-open="Открыть меню" data-label-close="Закрыть меню">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-menu glass glass--tinted glass--panel" id="mobile-menu" hidden>
+    <label class="gh-search gh-search--menu" for="site-search-m">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      <input id="site-search-m" type="search" placeholder="Поиск по репозиториям" autocomplete="off" aria-label="Поиск по репозиториям">
+    </label>
+    <a href="index.html">Главная</a>
+    <a href="repo.html">Репозиторий</a>
+    <a href="issues.html">Issues</a>
+    <a href="pulls.html">Pull requests</a>
+    <a href="explore.html">Explore</a>
+    <div class="mobile-menu__sep" role="presentation"></div>
+    <button class="btn btn--primary" type="button" data-sheet-open="new-repo">Создать репозиторий</button>
+  </div>
+</header>
+
+<main id="main" data-repo-page>
+
+  <!-- 1 · ШАПКА РЕПОЗИТОРИЯ -->
+  <section class="repo-head" aria-labelledby="repo-title">
+    <div class="container container--wide">
+      <nav class="repo-crumbs" aria-label="Расположение репозитория">
+        <a href="explore.html">Explore</a>
+        <span class="repo-crumbs__sep" aria-hidden="true">/</span>
+        <span data-rf="owner">polygon-lab</span>
+        <span class="repo-crumbs__sep" aria-hidden="true">/</span>
+        <h1 id="repo-title" data-rf="name">nimbus</h1>
+        <span class="repo-visibility">Публичный</span>
+      </nav>
+      <p class="repo-desc" data-rf="desc">Лёгкий UI-фреймворк на веб-компонентах для спокойных интерфейсов: 14 КБ, без зависимостей и с тёмной темой из коробки.</p>
+
+      <div class="repo-head__row">
+        <div class="repo-actions" role="group" aria-label="Действия с репозиторием">
+          <button class="btn btn--secondary repo-action" type="button" data-toggle="watch" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg>
+            <span data-toggle-label>Наблюдать</span>
+            <span class="count tabular" data-rf="watches">214</span>
+          </button>
+          <button class="btn btn--secondary repo-action" type="button" data-toggle="fork" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="7" cy="5.5" r="2.2"/><circle cx="7" cy="18.5" r="2.2"/><circle cx="17" cy="8.5" r="2.2"/><path d="M7 7.7v8.6M17 10.7c0 3.6-4.2 4.3-8 4.9"/></svg>
+            <span data-toggle-label>Форк</span>
+            <span class="count tabular" data-rf="forks">1 328</span>
+          </button>
+          <button class="btn btn--secondary repo-action" type="button" data-toggle="star" aria-pressed="false">
+            <svg class="ico-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8L12 3.6z"/></svg>
+            <span data-toggle-label>В звёзды</span>
+            <span class="count tabular" data-rf="stars">12 847</span>
+          </button>
+        </div>
+      </div>
+
+      <nav class="repo-tabs" aria-label="Разделы репозитория">
+        <a href="repo.html#code" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8.5 8 4.5 12l4 4M15.5 8l4 4-4 4M13.5 5.5l-3 13"/></svg>
+          Код
+        </a>
+        <a href="issues.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/></svg>
+          Issues <span class="tab-count">4</span>
+        </a>
+        <a href="pulls.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="5.5" r="2.2"/><circle cx="6" cy="18.5" r="2.2"/><circle cx="18" cy="18.5" r="2.2"/><path d="M6 7.7v8.6M18 16.3V9a3.5 3.5 0 0 0-3.5-3.5h-4.2M12.8 3l-2.5 2.5 2.5 2.5"/></svg>
+          Pull requests <span class="tab-count">3</span>
+        </a>
+        <a href="repo.html#releases">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4h7l9 9-7 7-9-9V4z"/><circle cx="8" cy="8" r="1.3"/></svg>
+          Релизы
+        </a>
+        <a href="repo.html#readme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5.5c2.5-1 5.5-1 8 .5 2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5V5.5z"/><path d="M12 6v13.5"/></svg>
+          README
+        </a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- 2 · РАБОЧАЯ ОБЛАСТЬ: файлы + README слева, сайдбар справа -->
+  <section class="repo-body" id="code" aria-label="Код репозитория">
+    <div class="container container--wide">
+      <div class="repo-main">
+        <div class="repo-toolbar">
+          <label class="branch-pick">
+            <span class="sr-only">Ветка</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6.5" cy="5.5" r="2.2"/><circle cx="6.5" cy="18.5" r="2.2"/><circle cx="17.5" cy="7.5" r="2.2"/><path d="M6.5 7.7v8.6M17.5 9.7c0 4-4.5 4.6-8.5 5"/></svg>
+            <select class="select" id="repo-branch" name="branch">
+              <option value="main" selected>main</option>
+              <option value="develop">develop</option>
+              <option value="release/2.4">release/2.4</option>
+            </select>
+          </label>
+          <span class="repo-toolbar__meta">
+            <a href="repo.html#activity">2 ветки</a>
+            <a href="repo.html#releases">14 тегов</a>
+          </span>
+          <a class="btn btn--secondary push-right" href="#clone">Код</a>
+        </div>
+
+        <div class="filebox">
+          <div class="filebox__head">
+            <span class="filebox__commit">
+              <span class="avatar avatar--1" aria-hidden="true">МК</span>
+              <strong>mira-k</strong>
+              <span class="filebox__msg">docs: обновлён README и примеры</span>
+            </span>
+            <span class="filebox__meta">
+              <span>3 часа назад</span>
+              <span class="mono hash">a1f9c2e</span>
+            </span>
+          </div>
+          <table class="filetable">
+            <caption class="sr-only">Файлы и папки репозитория</caption>
+            <tbody>
+              <tr>
+                <td><span class="filetable__name filetable__name--dir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2.2h6.9a2 2 0 0 1 2 2v7.3a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V7.5z"/></svg>src</span></td>
+                <td class="filetable__msg">feat: добавить компонент dialog</td>
+                <td class="filetable__time">2 дня назад</td>
+              </tr>
+              <tr>
+                <td><span class="filetable__name filetable__name--dir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2.2h6.9a2 2 0 0 1 2 2v7.3a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V7.5z"/></svg>.github</span></td>
+                <td class="filetable__msg">ci: кэшировать зависимости</td>
+                <td class="filetable__time">5 дней назад</td>
+              </tr>
+              <tr>
+                <td><span class="filetable__name filetable__name--dir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2.2h6.9a2 2 0 0 1 2 2v7.3a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V7.5z"/></svg>docs</span></td>
+                <td class="filetable__msg">docs: примеры для формы</td>
+                <td class="filetable__time">неделю назад</td>
+              </tr>
+              <tr>
+                <td><span class="filetable__name filetable__name--dir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2.2h6.9a2 2 0 0 1 2 2v7.3a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V7.5z"/></svg>tests</span></td>
+                <td class="filetable__msg">test: сценарий закрытия по фону</td>
+                <td class="filetable__time">4 дня назад</td>
+              </tr>
+              <tr>
+                <td><span class="filetable__name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.5 3.5h7l4.5 4.5v12.5h-11.5V3.5z"/><path d="M13.5 3.5V8H18"/></svg>.gitignore</span></td>
+                <td class="filetable__msg">chore: игнорировать dist и .DS_Store</td>
+                <td class="filetable__time">2 недели назад</td>
+              </tr>
+              <tr>
+                <td><span class="filetable__name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.5 3.5h7l4.5 4.5v12.5h-11.5V3.5z"/><path d="M13.5 3.5V8H18"/></svg>package.json</span></td>
+                <td class="filetable__msg">release: 2.4.0</td>
+                <td class="filetable__time">3 дня назад</td>
+              </tr>
+              <tr>
+                <td><a class="filetable__name" href="#readme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.5 3.5h7l4.5 4.5v12.5h-11.5V3.5z"/><path d="M13.5 3.5V8H18"/></svg>README.md</a></td>
+                <td class="filetable__msg">docs: обновлён README и примеры</td>
+                <td class="filetable__time">3 часа назад</td>
+              </tr>
+              <tr>
+                <td><span class="filetable__name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.5 3.5h7l4.5 4.5v12.5h-11.5V3.5z"/><path d="M13.5 3.5V8H18"/></svg>tsconfig.json</span></td>
+                <td class="filetable__msg">chore: strict по умолчанию</td>
+                <td class="filetable__time">месяц назад</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <article class="readme" id="readme" aria-labelledby="readme-title">
+          <div class="readme__bar">
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.5 3.5h7l4.5 4.5v12.5h-11.5V3.5z"/><path d="M13.5 3.5V8H18"/></svg>
+              README.md
+            </span>
+            <span class="caption">демо-документация</span>
+          </div>
+          <div class="readme__body">
+            <h2 class="readme__title" id="readme-title" data-rf="name">nimbus</h2>
+            <p class="readme__pills"><span class="pill pill--ok">CI · проходит</span><span class="pill">демо-документация</span></p>
+            <p data-rf="readmeLead">Nimbus — набор веб-компонентов для спокойных интерфейсов. Один тег, ноль сборки, понятные токены.</p>
+
+            <h3>Установка</h3>
+            <div class="codewrap">
+              <pre class="code"><code id="install-code" data-rf="install">npm install @polygon-lab/nimbus</code></pre>
+              <button class="btn btn--secondary codewrap__copy" type="button" data-copy-target="#install-code" data-copy-keep aria-label="Скопировать команду установки">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M5.5 15.5v-8a2 2 0 0 1 2-2h8"/></svg>
+              </button>
+            </div>
+
+            <h3>Быстрый старт</h3>
+            <pre class="code"><code id="quick-code">import { define, html } from '@polygon-lab/nimbus';
+
+define('n-card', ({ title }) => html`
+  &lt;article class="card"&gt;
+    &lt;h3&gt;${title}&lt;/h3&gt;
+    &lt;slot&gt;&lt;/slot&gt;
+  &lt;/article&gt;
+`);</code></pre>
+
+            <h3>Что внутри</h3>
+            <ul class="readme__list" id="readme-features">
+              <li>14 КБ в сжатом виде — без зависимостей</li>
+              <li>Диалоги, меню, поля и таблицы с доступностью из коробки</li>
+              <li>Тёмная тема и токены через CSS-переменные</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+
+      <aside class="repo-side" aria-label="О репозитории">
+        <section class="side-block" id="about" aria-labelledby="about-title">
+          <h2 class="side-title" id="about-title">О репозитории</h2>
+          <p class="side-text" data-rf="about">Nimbus помогает собирать интерфейсы из небольших веб-компонентов: диалоги, меню, поля и таблицы. Никаких сборщиков — подключается одним тегом.</p>
+          <ul class="topics" id="repo-topics" aria-label="Темы репозитория">
+            <li><span class="tag">ui</span></li>
+            <li><span class="tag">web-components</span></li>
+            <li><span class="tag">typescript</span></li>
+            <li><span class="tag">design-system</span></li>
+            <li><span class="tag">zero-deps</span></li>
+          </ul>
+          <ul class="side-facts">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5.5c2.5-1 5.5-1 8 .5 2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5V5.5z"/><path d="M12 6v13.5"/></svg>
+              <a href="#readme">Читать README</a>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v16M5 7h14M7 7l-2.5 6a3 3 0 0 0 5 0L7 7zM17 7l-2.5 6a3 3 0 0 0 5 0L17 7z"/></svg>
+              <span>Лицензия <b data-rf="license">MIT</b></span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8L12 3.6z"/></svg>
+              <span><b data-rf="stars">12 847</b> звёзд</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg>
+              <span><b data-rf="watches">214</b> наблюдают</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="7" cy="5.5" r="2.2"/><circle cx="7" cy="18.5" r="2.2"/><circle cx="17" cy="8.5" r="2.2"/><path d="M7 7.7v8.6M17 10.7c0 3.6-4.2 4.3-8 4.9"/></svg>
+              <span><b data-rf="forks">1 328</b> форков</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+              <span data-rf="updated">обновлён 3 часа назад</span>
+            </li>
+          </ul>
+        </section>
+
+        <hr class="hairline">
+
+        <section class="side-block" id="releases" aria-labelledby="releases-title">
+          <h2 class="side-title" id="releases-title">Релизы <span class="caption">· <span data-rf="releaseCount">14</span></span></h2>
+          <div class="release">
+            <strong data-rf="release">v2.4.0</strong>
+            <span class="muted">3 дня назад · последний стабильный</span>
+          </div>
+        </section>
+
+        <section class="side-block" id="contributors" aria-labelledby="contributors-title">
+          <h2 class="side-title" id="contributors-title">Участники <span class="caption">· 5</span></h2>
+          <ul class="avatars">
+            <li><span class="avatar avatar--1" title="mira-k">МК</span></li>
+            <li><span class="avatar avatar--2" title="arsen">А</span></li>
+            <li><span class="avatar avatar--3" title="lena-v">ЛВ</span></li>
+            <li><span class="avatar avatar--4" title="olga">О</span></li>
+            <li><span class="avatar avatar--5" title="sam">С</span></li>
+            <li><span class="avatar avatar--more" title="ещё 9 участников">+9</span></li>
+          </ul>
+        </section>
+
+        <section class="side-block" aria-labelledby="langs-title">
+          <h2 class="side-title" id="langs-title">Языки</h2>
+          <div class="langbar" id="repo-langbar" role="img" aria-label="Доли языков: TypeScript 71,2 %, CSS 14,8 %, JavaScript 9,6 %, Другое 4,4 %">
+            <i style="width:71.2%;background:#3178c6"></i><i style="width:14.8%;background:#563d7c"></i><i style="width:9.6%;background:#f1e05a"></i><i style="width:4.4%;background:#8e8e93"></i>
+          </div>
+          <ul class="langlist" id="repo-langs">
+            <li><i style="--dot:#3178c6"></i><span>TypeScript</span><span>71,2 %</span></li>
+            <li><i style="--dot:#563d7c"></i><span>CSS</span><span>14,8 %</span></li>
+            <li><i style="--dot:#f1e05a"></i><span>JavaScript</span><span>9,6 %</span></li>
+            <li><i style="--dot:#8e8e93"></i><span>Другое</span><span>4,4 %</span></li>
+          </ul>
+        </section>
+
+        <section class="side-block clone" id="clone" aria-labelledby="clone-title">
+          <h2 class="side-title" id="clone-title">Клонировать</h2>
+          <div class="segmented" role="group" aria-label="Протокол клонирования" id="clone-proto">
+            <span class="segmented__thumb" aria-hidden="true"></span>
+            <button class="segmented__item" type="button" data-value="https" aria-pressed="true">HTTPS</button>
+            <button class="segmented__item" type="button" data-value="ssh" aria-pressed="false">SSH</button>
+          </div>
+          <div class="clone__row">
+            <label class="sr-only" for="clone-url">URL репозитория для клонирования</label>
+            <input class="input clone__input" id="clone-url" type="text" readonly value="https://github.com/polygon-lab/nimbus.git">
+            <button class="btn btn--secondary clone__copy" type="button" id="clone-copy" data-copy="https://github.com/polygon-lab/nimbus.git" data-copy-keep aria-label="Скопировать URL репозитория">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M5.5 15.5v-8a2 2 0 0 1 2-2h8"/></svg>
+            </button>
+          </div>
+          <p class="caption">Демо: адрес вымышленный, git clone ничего не скачает.</p>
+        </section>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 3 · АКТИВНОСТЬ: серая полоса, open-list -->
+  <section class="band band--alt repo-commits" id="activity" aria-labelledby="commits-title">
+    <div class="container container--wide">
+      <div class="section-head reveal">
+        <span class="eyebrow">Активность · демо</span>
+        <h2 class="h2" id="commits-title">Последние коммиты.</h2>
+      </div>
+      <ul class="open-list mt-8 reveal" style="--reveal-delay:100ms">
+        <li>
+          <span class="open-list__title"><span class="open-list__num mono">a1f9c2e</span>docs: обновлён README и примеры</span>
+          <p class="open-list__text">mira-k · 3 часа назад · ветка main</p>
+        </li>
+        <li>
+          <span class="open-list__title"><span class="open-list__num mono">7c02d41</span>feat: диалог закрывается по клику на фон</span>
+          <p class="open-list__text">arsen · 2 дня назад · ветка main</p>
+        </li>
+        <li>
+          <span class="open-list__title"><span class="open-list__num mono">3be91f0</span>release: 2.4.0</span>
+          <p class="open-list__text">mira-k · 3 дня назад · тег v2.4.0</p>
+        </li>
+        <li>
+          <span class="open-list__title"><span class="open-list__num mono">90d4a77</span>test: сценарий закрытия по фону</span>
+          <p class="open-list__text">olga · 4 дня назад · ветка main</p>
+        </li>
+      </ul>
+      <p class="caption mt-4">Демо-история: хеши, авторы и время вымышлены.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container container--wide">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="gh-brand" href="index.html" aria-label="GitHub (демо) — на главную">
+          <span class="gh-brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="8" cy="7.5" r="2.1" fill="currentColor" stroke="none"/><circle cx="8" cy="16.5" r="2.1" fill="currentColor" stroke="none"/><circle cx="16.5" cy="10.5" r="2.1" fill="currentColor" stroke="none"/><path d="M8 9.6v3.8M10.1 8.2c2.6 0 2.8 2.3 4.3 2.3"/></g></svg>
+          </span>
+          <span class="gh-brand__word">GitHub</span>
+          <span class="gh-brand__demo">демо</span>
+        </a>
+        <p class="mt-4">Учебный клон GitHub в эстетике Apple и Liquid Glass. Репозитории, люди и цифры вымышлены, а интерфейс работает офлайн: фильтры, звёзды, шторки и копирование.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Разделы</h3>
+        <ul>
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="repo.html">Репозиторий</a></li>
+          <li><a href="issues.html">Issues</a></li>
+          <li><a href="pulls.html">Pull requests</a></li>
+          <li><a href="explore.html">Explore</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Репозиторий</h3>
+        <ul>
+          <li><a href="repo.html#code">Код</a></li>
+          <li><a href="repo.html#readme">README</a></li>
+          <li><a href="repo.html#releases">Релизы</a></li>
+          <li><a href="repo.html#contributors">Участники</a></li>
+          <li><a href="repo.html#activity">Активность</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>О проекте</h3>
+        <ul>
+          <li><a href="explore.html#trends">Тренды недели</a></li>
+          <li><a href="explore.html#collections">Подборки</a></li>
+          <li><button class="gh-link-btn" type="button" data-sheet-open="new-repo">Создать репозиторий</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 GitHub (демо-клон). Все данные вымышлены.</span>
+      <span>Учебный проект на nineweb-skill · без ассетов Apple и GitHub</span>
+    </div>
+  </div>
+</footer>
+
+<dialog class="sheet" id="new-repo" aria-labelledby="new-repo-title">
+  <div class="sheet__panel">
+    <button class="icon-btn sheet__close" type="button" data-sheet-close aria-label="Закрыть окно">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <div class="sheet__head">
+      <span class="eyebrow">Демо · без отправки данных</span>
+      <h2 class="sheet__title" id="new-repo-title">Создать репозиторий</h2>
+      <p class="sheet__text">Имя и видимость — как в настоящем GitHub. На самом деле ничего не создаётся: это демо.</p>
+    </div>
+    <form class="sheet__form" id="new-repo-form" novalidate>
+      <div class="field">
+        <label for="repo-name">Имя репозитория</label>
+        <input class="input" id="repo-name" name="name" type="text" inputmode="url" autocomplete="off" placeholder="nimbus-ui" required minlength="2" maxlength="40">
+        <span class="field__error" id="repo-name-error" role="alert" hidden>Введите имя репозитория.</span>
+      </div>
+      <div class="field">
+        <label for="repo-owner">Владелец</label>
+        <select class="select" id="repo-owner" name="owner">
+          <option value="polygon-lab">polygon-lab</option>
+          <option value="personal">Вы (демо-аккаунт)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="repo-desc">Описание — необязательно</label>
+        <textarea class="textarea" id="repo-desc" name="desc" rows="2" placeholder="Коротко о том, что делает проект"></textarea>
+      </div>
+      <fieldset class="gh-fieldset">
+        <legend>Видимость</legend>
+        <label class="gh-radio"><input type="radio" name="visibility" value="public" checked> Публичный — виден всем</label>
+        <label class="gh-radio"><input type="radio" name="visibility" value="private"> Приватный — только владельцу</label>
+      </fieldset>
+      <label class="switch">
+        <input type="checkbox" role="switch" name="readme" checked>
+        <span class="switch__track"><span class="switch__thumb"></span></span>
+        Добавить README
+      </label>
+      <button class="btn btn--primary btn--block" type="submit">Создать репозиторий</button>
+    </form>
+    <div class="sheet__success" id="new-repo-success" role="status" aria-live="polite" tabindex="-1" data-visible="false">
+      <strong>Почти готово.</strong>
+      <p class="sheet__text" id="new-repo-success-text">Демо: репозиторий не создан.</p>
+      <a class="btn btn--primary btn--block" href="repo.html">Открыть демо-репозиторий</a>
+    </div>
+    <p class="sheet__note">Демо: форма проверяет поля и показывает результат, но ничего не отправляет.</p>
+  </div>
+</dialog>
+
+<script src="assets/glass.js" defer></script>
+<script src="assets/app.js" defer></script>
+<script src="site.js" defer></script>
+</body>
+</html>

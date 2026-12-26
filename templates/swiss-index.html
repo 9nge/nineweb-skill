@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ru" data-style="apple" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Form &amp; Funktion — дизайн-бюро с левой рейкой</title>
+  <meta name="description" content="Form &amp; Funktion — вымышленное дизайн-бюро. Шаблон-образец в стиле Apple: левая рейка с номерами разделов, типографический постер, услуги списком, контакты.">
+  <!-- ПАСПОРТ СТРАНИЦЫ · nineweb-skill
+       Н1 навигация: side-rail (липкая левая рейка 01–05)
+       Н2 первый экран: poster-type (типографический постер на всю ширину)
+       Н3 сетка: numeric-rail (контент в колонке рядом с рейкой)
+       Н4 типографика: uppercase-poster (Helvetica, капс, трекинг −0.05em)
+       Н5 ритм: hairline-строки + hover-инверсия + воздух
+       Н6 материал: flat-paper (плоско, без теней и скруглений)
+       Н7 движение: hover-shift (инверсия строк услуг), reveal -->
+  <link rel="stylesheet" href="../assets/tokens.css">
+  <link rel="stylesheet" href="../assets/themes.css">
+  <link rel="stylesheet" href="../assets/glass.css">
+  <link rel="stylesheet" href="../assets/patterns.css">
+  <link rel="stylesheet" href="../assets/apple-skin.css">
+  <style>
+    /* Вид 03 · Swiss Index — рейка-указатель и постер */
+    .si-rail { position: fixed; inset: 0 auto 0 0; z-index: 5; width: 84px; display: flex; flex-direction: column; align-items: flex-start; gap: 22px; padding: 22px 16px; background: var(--canvas); border-right: 2px solid var(--ink-strong); }
+    .si-rail__mark { width: 44px; height: 44px; display: grid; place-items: center; background: var(--ink-strong); color: var(--canvas); font-weight: 800; font-size: 0.875rem; letter-spacing: -0.02em; text-decoration: none; }
+    .si-rail__nav { display: flex; flex-direction: column; gap: 18px; margin-top: 12px; }
+    .si-rail__link { display: flex; flex-direction: column; gap: 3px; text-decoration: none; color: var(--ink); font-size: 0.6875rem; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.15; }
+    .si-rail__link b { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; color: var(--accent); letter-spacing: 0.04em; }
+    .si-rail__link:hover, .si-rail__link:focus-visible { color: var(--accent); }
+    .si-rail__foot { margin-top: auto; writing-mode: vertical-rl; transform: rotate(180deg); font-size: 0.6875rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-secondary); }
+
+    .si-wrap { margin-left: 84px; }
+    .si-meta { display: flex; justify-content: space-between; gap: 16px; padding: 18px clamp(18px, 3.4vw, 44px); border-bottom: 1px solid var(--hairline); font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-secondary); }
+
+    .si-hero { padding: clamp(34px, 7vw, 96px) clamp(18px, 3.4vw, 44px) clamp(30px, 5vw, 64px); border-bottom: 2px solid var(--ink-strong); }
+    .si-hero h1 { margin: 0; font-size: clamp(3.1rem, 12.6vw, 10.6rem); line-height: 0.84; letter-spacing: -0.055em; text-transform: uppercase; font-weight: 800; color: var(--ink-strong); }
+    .si-hero h1 span { display: block; }
+    .si-hero h1 .si-indent { padding-left: clamp(0px, 12vw, 220px); }
+    .si-hero h1 .si-red { color: var(--accent); }
+    .si-hero__row { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) auto; gap: clamp(18px, 3vw, 42px); align-items: end; margin-top: clamp(26px, 4vw, 48px); padding-top: 16px; border-top: 1px solid var(--ink-strong); }
+    .si-hero__row p { margin: 0; font-size: 1rem; line-height: 1.5; color: var(--ink); max-width: 42ch; }
+    .si-hero__facts { display: grid; gap: 4px; font-family: var(--font-mono); font-size: 0.75rem; color: var(--ink-secondary); text-transform: uppercase; letter-spacing: 0.05em; }
+
+    .si-services { border-bottom: 2px solid var(--ink-strong); }
+    .si-service { display: grid; grid-template-columns: 64px minmax(0, 1.25fr) minmax(0, 1fr) auto; gap: 14px 22px; align-items: baseline; padding: clamp(16px, 2.2vw, 26px) clamp(18px, 3.4vw, 44px); border-bottom: 1px solid var(--hairline); transition: background-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard); }
+    .si-service:last-child { border-bottom: 0; }
+    .si-service:hover { background: var(--ink-strong); color: var(--canvas); }
+    .si-service:hover .si-service__num, .si-service:hover .si-service__note { color: var(--canvas); }
+    .si-service__num { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--accent); font-weight: 700; }
+    .si-service__name { font-size: clamp(1.5rem, 3.4vw, 3.1rem); line-height: 0.94; text-transform: uppercase; font-weight: 800; letter-spacing: -0.04em; }
+    .si-service__note { font-size: 0.9375rem; line-height: 1.45; color: var(--ink-secondary); max-width: 34ch; }
+    .si-service__year { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.04em; }
+
+    .si-works { padding: clamp(30px, 4vw, 54px) clamp(18px, 3.4vw, 44px); border-bottom: 2px solid var(--ink-strong); }
+    .si-works__head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 18px; }
+    .si-works__head h2 { margin: 0; font-size: 0.8125rem; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 700; }
+    .si-works__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--ink-strong); border-left: 1px solid var(--ink-strong); }
+    .si-work { display: flex; flex-direction: column; gap: 8px; min-height: clamp(170px, 22vw, 260px); padding: clamp(14px, 2vw, 24px); border-right: 1px solid var(--ink-strong); border-bottom: 1px solid var(--ink-strong); text-decoration: none; color: var(--ink-strong); }
+    .si-work:hover { background: var(--accent); color: #fff; }
+    .si-work__top { display: flex; justify-content: space-between; gap: 10px; font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.06em; text-transform: uppercase; }
+    .si-work__name { margin-top: auto; font-size: clamp(1.7rem, 4.2vw, 3.4rem); line-height: 0.9; text-transform: uppercase; letter-spacing: -0.045em; font-weight: 800; }
+
+    .si-contact { padding: clamp(34px, 5vw, 72px) clamp(18px, 3.4vw, 44px) clamp(30px, 4vw, 52px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(18px, 3vw, 42px); align-items: end; }
+    .si-contact__label { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-secondary); margin-bottom: 10px; }
+    .si-contact a.si-mail { display: inline-block; font-size: clamp(1.6rem, 4vw, 3.4rem); line-height: 0.95; letter-spacing: -0.04em; text-transform: uppercase; font-weight: 800; color: var(--ink-strong); text-decoration: none; border-bottom: 4px solid var(--accent); overflow-wrap: anywhere; }
+    .si-contact a.si-mail:hover { color: var(--accent); }
+    .si-contact__addr { font-size: 0.9375rem; line-height: 1.6; color: var(--ink-secondary); }
+    .si-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; padding: 16px clamp(18px, 3.4vw, 44px) 26px; border-top: 1px solid var(--hairline); font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-secondary); }
+    .si-foot a { color: inherit; }
+
+    @media (max-width: 860px) {
+      .si-rail { position: sticky; top: 0; inset: auto; width: auto; flex-direction: row; align-items: center; gap: 14px; padding: 10px 16px; border-right: 0; border-bottom: 2px solid var(--ink-strong); overflow-x: auto; }
+      .si-rail__mark { width: 34px; height: 34px; font-size: 0.75rem; flex: none; }
+      .si-rail__nav { flex-direction: row; margin-top: 0; gap: 14px; }
+      .si-rail__link { flex-direction: row; gap: 5px; white-space: nowrap; }
+      .si-rail__foot { display: none; }
+      .si-wrap { margin-left: 0; }
+      .si-hero__row { grid-template-columns: minmax(0, 1fr); }
+      .si-service { grid-template-columns: 40px minmax(0, 1fr); }
+      .si-service__note, .si-service__year { grid-column: 2; }
+      .si-works__grid { grid-template-columns: minmax(0, 1fr); }
+      .si-contact { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .si-service { transition: none; }
+    }
+  </style>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Перейти к содержимому</a>
+
+<aside class="si-rail" aria-label="Навигация по разделам">
+  <a class="si-rail__mark" href="#top" aria-label="Form & Funktion — наверх">F&amp;F</a>
+  <nav class="si-rail__nav" aria-label="Разделы страницы">
+    <a class="si-rail__link" href="#services"><b>01</b>Услуги</a>
+    <a class="si-rail__link" href="#works"><b>02</b>Работы</a>
+    <a class="si-rail__link" href="#contact"><b>03</b>Контакт</a>
+  </nav>
+  <span class="si-rail__foot">Цюрих — Москва · с 2014</span>
+</aside>
+
+<div class="si-wrap">
+  <div class="si-meta">
+    <span>Дизайн-бюро · Form &amp; Funktion</span>
+    <span>26 декабря 2026 · демо</span>
+  </div>
+
+  <main id="main">
+    <section class="si-hero" aria-labelledby="si-title">
+      <h1 id="si-title">
+        <span>Форма</span>
+        <span class="si-indent">следует</span>
+        <span>за функцией<span class="si-red">.</span></span>
+      </h1>
+      <div class="si-hero__row">
+        <p>Делаем айдентику, печатные издания и интерфейсы, где всё подчинено смыслу: сетка, шрифт, один цвет и ни одной лишней детали.</p>
+        <div class="si-hero__facts">
+          <span>12 лет практики</span>
+          <span>40+ проектов</span>
+          <span>5 человек</span>
+        </div>
+        <a class="btn btn--primary" href="#contact">Обсудить проект</a>
+      </div>
+    </section>
+
+    <section class="si-services" id="services" aria-labelledby="si-services-title">
+      <h2 class="sr-only" id="si-services-title">Услуги</h2>
+      <div class="si-service">
+        <span class="si-service__num">01</span>
+        <span class="si-service__name">Айдентика</span>
+        <span class="si-service__note">Логотип, знак, сетка и правила — одна система без декоративных надстроек.</span>
+        <span class="si-service__year">с 2014</span>
+      </div>
+      <div class="si-service">
+        <span class="si-service__num">02</span>
+        <span class="si-service__name">Печать</span>
+        <span class="si-service__note">Журналы, каталоги, упаковка: бумага, формат и ритм полос под задачу.</span>
+        <span class="si-service__year">с 2016</span>
+      </div>
+      <div class="si-service">
+        <span class="si-service__num">03</span>
+        <span class="si-service__name">Интерфейсы</span>
+        <span class="si-service__note">Сайты и сервисы: структура, прототип, дизайн-система, передача разработке.</span>
+        <span class="si-service__year">с 2019</span>
+      </div>
+      <div class="si-service">
+        <span class="si-service__num">04</span>
+        <span class="si-service__name">Типографика</span>
+        <span class="si-service__note">Шрифтовые пары, кириллица, вёрстка длинных текстов и афиш.</span>
+        <span class="si-service__year">с 2021</span>
+      </div>
+    </section>
+
+    <section class="si-works" id="works" aria-labelledby="si-works-title">
+      <div class="si-works__head">
+        <h2 id="si-works-title">Избранные работы</h2>
+        <span class="si-rail__foot" style="writing-mode: horizontal-tb; transform: none; margin: 0;">04 проекта · демо</span>
+      </div>
+      <div class="si-works__grid">
+        <a class="si-work" href="#contact">
+          <span class="si-work__top"><span>Айдентика</span><span>2026</span></span>
+          <span class="si-work__name">Поле</span>
+        </a>
+        <a class="si-work" href="#contact">
+          <span class="si-work__top"><span>Печать</span><span>2025</span></span>
+          <span class="si-work__name">Каштан</span>
+        </a>
+        <a class="si-work" href="#contact">
+          <span class="si-work__top"><span>Интерфейс</span><span>2025</span></span>
+          <span class="si-work__name">Сводка</span>
+        </a>
+        <a class="si-work" href="#contact">
+          <span class="si-work__top"><span>Типографика</span><span>2024</span></span>
+          <span class="si-work__name">Типо / Питер</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="si-contact" id="contact" aria-labelledby="si-contact-title">
+      <div>
+        <div class="si-contact__label" id="si-contact-title">Новый проект</div>
+        <a class="si-mail" href="mailto:hello@form-funktion.example">hello@form-funktion.example</a>
+      </div>
+      <p class="si-contact__addr">Отвечаем в течение рабочего дня.<br>Москва, Никольская, 10 · Цюрих, Langstrasse, 4.<br><span style="font-size: 0.8125rem;">Демо-страница, письма не отправляются.</span></p>
+    </section>
+  </main>
+
+  <footer class="si-foot">
+    <span>© 2026 Form &amp; Funktion — вымышленное бюро</span>
+    <span>nineweb-skill · вид: рейка и постер · <a href="../templates/index.html">атлас видов</a></span>
+  </footer>
+</div>
+
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

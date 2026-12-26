@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="ru" data-style="apple" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Атлас видов — nineweb-skill</title>
+  <meta name="description" content="Атлас 11 видов-эталонов nineweb-skill: паспорт каждого (навигация, первый экран, сетка), правило «что взять и что не брать». Это не шаблоны для копирования, а образцы для изучения: собери свой вид по методу паспорта.">
+  <link rel="stylesheet" href="../assets/tokens.css">
+  <link rel="stylesheet" href="../assets/themes.css">
+  <link rel="stylesheet" href="../assets/glass.css">
+  <link rel="stylesheet" href="../assets/patterns.css">
+  <style>
+    /* Атлас видов nineweb-skill */
+    .at-top { position: sticky; top: 0; z-index: 20; background: rgba(255, 255, 255, 0.88); -webkit-backdrop-filter: saturate(160%) blur(16px); backdrop-filter: saturate(160%) blur(16px); border-bottom: 1px solid var(--hairline); }
+    .at-top__in { display: flex; align-items: center; justify-content: space-between; gap: 14px; max-width: 1160px; margin-inline: auto; padding: 12px clamp(16px, 3.4vw, 36px); }
+    .at-brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; text-decoration: none; color: var(--ink-strong); letter-spacing: -0.02em; }
+    .at-brand i { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: var(--ink-strong); color: #fff; font-style: normal; font-size: 0.8125rem; font-weight: 800; }
+    .at-top__links { display: flex; gap: 16px; font-size: 0.875rem; }
+    .at-top__links a { color: var(--ink-secondary); text-decoration: none; }
+    .at-top__links a:hover { color: var(--ink-strong); }
+
+    .at-hero { max-width: 1160px; margin-inline: auto; padding: clamp(30px, 5vw, 64px) clamp(16px, 3.4vw, 36px) clamp(18px, 2.6vw, 28px); }
+    .at-hero h1 { margin: 0 0 14px; font-size: clamp(2.4rem, 6vw, 5rem); line-height: 0.96; letter-spacing: -0.04em; font-weight: 700; color: var(--ink-strong); }
+    .at-hero p { margin: 0; max-width: 62ch; font-size: 1.0625rem; line-height: 1.55; color: var(--ink-secondary); }
+    .at-hero strong { color: var(--ink-strong); }
+
+    .at-principle { max-width: 1160px; margin: 0 auto clamp(20px, 3vw, 34px); padding: 0 clamp(16px, 3.4vw, 36px); }
+    .at-principle__box { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: start; padding: 16px 18px; border: 1px solid var(--hairline); border-radius: 18px; background: var(--surface); }
+    .at-principle__box b { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); padding-top: 2px; }
+    .at-principle__box p { margin: 0; font-size: 0.9375rem; line-height: 1.55; color: var(--ink); }
+
+    .at-filter { display: flex; flex-wrap: wrap; gap: 8px; max-width: 1160px; margin-inline: auto; padding: 0 clamp(16px, 3.4vw, 36px); }
+    .at-filter__btn { appearance: none; border: 1px solid var(--hairline); background: transparent; color: var(--ink-secondary); font: inherit; font-size: 0.875rem; padding: 9px 13px; border-radius: 999px; cursor: pointer; }
+    .at-filter__btn:hover { color: var(--ink); border-color: var(--hairline-strong); }
+    .at-filter__btn[aria-pressed="true"] { background: var(--ink-strong); color: var(--canvas); border-color: var(--ink-strong); }
+    .at-filter__btn:active { transform: scale(1.04); }
+    .at-filter__btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+    .at-count { max-width: 1160px; margin: 12px auto 16px; padding: 0 clamp(16px, 3.4vw, 36px); color: var(--ink-secondary); font-size: 0.8125rem; }
+
+    .at-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 26px); max-width: 1160px; margin-inline: auto; padding: 0 clamp(16px, 3.4vw, 36px) clamp(34px, 5vw, 64px); }
+    .at-card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--hairline); border-radius: 22px; background: var(--surface); text-decoration: none; color: var(--ink); transition: transform var(--dur-fast) var(--ease-standard), border-color var(--dur-fast) var(--ease-standard), box-shadow var(--dur-fast) var(--ease-standard); }
+    .at-card:hover { transform: translateY(-3px); border-color: var(--hairline-strong); box-shadow: 0 22px 46px -28px rgba(0, 0, 0, 0.32); text-decoration: none; }
+    .at-card[hidden] { display: none; }
+    .at-card__shot { display: block; aspect-ratio: 16 / 10; width: 100%; object-fit: cover; object-position: top center; background: var(--band-alt); border-bottom: 1px solid var(--hairline); }
+    .at-card__body { display: flex; flex-direction: column; gap: 10px; padding: 16px 18px 20px; flex: 1; }
+    .at-card__top { display: flex; justify-content: space-between; gap: 10px; font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-secondary); }
+    .at-card__title { margin: 0; font-size: 1.25rem; font-weight: 600; letter-spacing: -0.02em; color: var(--ink-strong); }
+    .at-card__text { margin: 0; font-size: 0.9375rem; line-height: 1.5; color: var(--ink-secondary); }
+    .at-pass { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 10px; margin: 2px 0 0; padding: 10px 12px; border-radius: 12px; background: var(--band-alt); font-size: 0.8125rem; }
+    .at-pass dt { font-family: var(--font-mono); font-size: 0.6875rem; color: var(--accent); letter-spacing: 0.04em; }
+    .at-pass dd { margin: 0; color: var(--ink); overflow-wrap: anywhere; }
+    .at-card__note { margin: auto 0 0; padding-top: 8px; font-size: 0.8125rem; line-height: 1.45; color: var(--ink-secondary); border-top: 1px solid var(--hairline); }
+    .at-card__note b { color: var(--ink-strong); font-weight: 600; }
+
+    .at-method { border-top: 1px solid var(--hairline); background: var(--band-alt); }
+    .at-method__in { max-width: 1160px; margin-inline: auto; padding: clamp(32px, 5vw, 64px) clamp(16px, 3.4vw, 36px); }
+    .at-method h2 { margin: 0 0 10px; font-size: clamp(1.9rem, 3.6vw, 3rem); letter-spacing: -0.03em; color: var(--ink-strong); }
+    .at-method > .at-method__in > p { margin: 0 0 22px; max-width: 66ch; color: var(--ink-secondary); }
+    .at-method__steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 2vw, 22px); }
+    .at-method__step { display: grid; gap: 6px; align-content: start; padding-top: 14px; border-top: 2px solid var(--ink-strong); }
+    .at-method__step span { font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent); }
+    .at-method__step b { font-size: 1rem; color: var(--ink-strong); }
+    .at-method__step p { margin: 0; font-size: 0.875rem; line-height: 1.5; color: var(--ink-secondary); }
+    .at-method__files { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.875rem; }
+    .at-method__files code { font-family: var(--font-mono); font-size: 0.8125rem; padding: 6px 10px; border-radius: 8px; background: var(--surface); border: 1px solid var(--hairline); }
+
+    .at-foot { max-width: 1160px; margin-inline: auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; padding: 18px clamp(16px, 3.4vw, 36px) 30px; font-size: 0.8125rem; color: var(--ink-secondary); }
+
+    @media (max-width: 900px) {
+      .at-grid { grid-template-columns: minmax(0, 1fr); }
+      .at-method__steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .at-top__links { display: none; }
+      .at-principle__box { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 520px) {
+      .at-method__steps { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .at-card, .at-filter__btn { transition: none; }
+    }
+  </style>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Перейти к содержимому</a>
+
+<header class="at-top">
+  <div class="at-top__in">
+    <a class="at-brand" href="#top"><i aria-hidden="true">9</i> nineweb-skill · атлас видов</a>
+    <nav class="at-top__links" aria-label="Разделы">
+      <a href="#atlas">Виды</a>
+      <a href="#method">Метод</a>
+      <a href="glass-lab.html">Glass Lab</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="at-hero">
+    <h1>Не шаблоны. Виды.</h1>
+    <p>Здесь <strong>11 видов-эталонов для разбора</strong>, а не формы для копирования. У каждого — свой паспорт: навигация, первый экран и сетка. Изучите приём, заберите идею — а каркас соберите свой, по <strong>паспорту страницы</strong> из 7 слоёв.</p>
+  </section>
+
+  <section class="at-principle" aria-label="Главное правило">
+    <div class="at-principle__box">
+      <b>Правило</b>
+      <p>Комбинация паспорта вашей страницы должна отличаться от каждого вида ниже минимум в 4 из 7 слоёв. Навигация и первый экран не могут одновременно совпасть с одним и тем же видом. Подробно — <code class="code-inline">references/study-method.md</code> и <code class="code-inline">references/moves.md</code>.</p>
+    </div>
+  </section>
+
+  <section id="atlas" aria-label="Виды-эталоны">
+    <div class="at-filter" role="group" aria-label="Фильтр видов по теме">
+      <button class="at-filter__btn" type="button" data-filter="all" aria-pressed="true">Все</button>
+      <button class="at-filter__btn" type="button" data-filter="apple" aria-pressed="false">Продукт</button>
+      <button class="at-filter__btn" type="button" data-filter="bento" aria-pressed="false">Дашборд</button>
+      <button class="at-filter__btn" type="button" data-filter="editorial" aria-pressed="false">Статья</button>
+      <button class="at-filter__btn" type="button" data-filter="swiss" aria-pressed="false">Портфолио</button>
+      <button class="at-filter__btn" type="button" data-filter="luxe" aria-pressed="false">Отель</button>
+      <button class="at-filter__btn" type="button" data-filter="terminal" aria-pressed="false">Инструмент</button>
+      <button class="at-filter__btn" type="button" data-filter="kinetic" aria-pressed="false">Студия</button>
+      <button class="at-filter__btn" type="button" data-filter="retro" aria-pressed="false">Маркет</button>
+      <button class="at-filter__btn" type="button" data-filter="noir" aria-pressed="false">Кино</button>
+      <button class="at-filter__btn" type="button" data-filter="zen" aria-pressed="false">Дом</button>
+      <button class="at-filter__btn" type="button" data-filter="aero" aria-pressed="false">Плеер</button>
+      <button class="at-filter__btn" type="button" data-filter="glass" aria-pressed="false">Стекло</button>
+    </div>
+    <p class="at-count" id="at-count" role="status" aria-live="polite">Показано 12 из 12</p>
+
+    <div class="at-grid" id="at-grid">
+
+      <a class="at-card" href="apple-aura.html" data-style="apple">
+        <img class="at-card__shot" src="previews/apple-aura-1440x900.jpeg" alt="Первый экран вида Apple Aura: сцена с плеером и стеклянной навигацией" width="1440" height="900" loading="lazy">
+        <span class="at-card__body">
+          <span class="at-card__top"><span>Apple · сцена-витрина</span><span>01</span></span>
+          <span class="at-card__title">AURA — звук, который тебя понимает</span>
+          <span class="at-card__text">Единственный вид со стеклянной капсулой Liquid Glass: сцена-плеер, шторка, сегментный контроль и кнопка шапки с преломлением.</span>
+          <dl class="at-pass">
+            <dt>Н1</dt><dd>floating-capsule · стекло на функциональном слое</dd>
+            <dt>Н2</dt><dd>stage-showcase · плеер в сцене</dd>
+            <dt>Н3</dt><dd>split-panels · чередование 5/7</dd>
+          </dl>
+          <span class="at-card__note"><b>Взять:</b> приём «сцена вокруг одного объекта». <b>Не брать:</b> плавающую капсулу и порядок секций.</span>
+        </span>
+      </a>
+
+      <a class="at-card" href="bento-summary.html" data-style="bento">
+        <img class="at-card__shot" src="previews/bento-summary-1440x900.jpeg" alt="Первый экран вида Bento: плотная сетка плиток разных размеров" width="1440" height="900" loading="lazy">
+        <span class="at-card__body">
+          <span class="at-card__top"><span>Apple · bento-дашборд</span><span>02</span></span>
+          <span class="at-card__title">Сводка — личная панель дня</span>
+          <span class="at-card__text">Честный bento как у Google: 12 колонок, dense-поток, плитки 6×2 / 3×2 / 4 / 3 / 2, а внутри — расписание, чек-лист, график, кольцо фокуса, плеер и карта.</span>
+          <dl class="at-pass">
+            <dt>Н1</dt><dd>top-bar · бренд, поиск, аватар</dd>
+            <dt>Н2</dt><dd>bento-dashboard · герой = сетка</dd>
+            <dt>Н3</dt><dd>dense-bento · 12 колонок, разные спаны</dd>
+          </dl>
+          <span class="at-card__note"><b>Взять:</b> плотность и мини-интерфейсы в плитках. <b>Не брать:</b> этот набор виджетов и порядок плиток.</span>
+        </span>
+      </a>
+
+      <a class="at-card" href="editorial-gazette.html" data-style="editorial">
+        <img class="at-card__shot" src="previews/editorial-gazette-1440x900.jpeg" alt="Первый экран вида Editorial: газетная шапка и колонки статьи" width="1440" height="900" loading="lazy">
+        <span class="at-card__body">
+          <span class="at-card__top"><span>Apple · статья-газета</span><span>03</span></span>
+          <span class="at-card__title">Поле — журнал о вещах, которые остаются</span>
+          <span class="at-card__text">Газетная первая полоса: шапка-мастхед с выпуском и датой, ведущая статья в две колонки с буквицей, сайдбар «В номере», заметки на полях.</span>
+          <dl class="at-pass">
+            <dt>Н1</dt><dd>masthead · рубрики строкой</dd>
+            <dt>Н2</dt><dd>editorial-lead · статья-фокус</dd>
+            <dt>Н3</dt><dd>gazette-columns · 7/4 + 3 колонки</dd>
+          </dl>
+          <span class="at-card__note"><b>Взять:</b> шапку-мастхед и колоночную вёрстку. <b>Не брать:</b> рубрики и структуру статьи.</span>
+        </span>
+      </a>
+
+      <a class="at-card" href="swiss-index.html" data-style="swiss">
+        <img class="at-card__shot" src="previews/swiss-index-1440x900.jpeg" alt="Первый экран вида Swiss: левая рейка с номерами и типографический постер" width="1440" height="900" loading="lazy">
+        <span class="at-card__body">
+          <span class="at-card__top"><span>Apple · рейка и постер</span><span>04</span></span>
+          <span class="at-card__title">Form &amp; Funktion — дизайн-бюро</span>
+          <span class="at-card__text">Навигации-шапки нет: слева липкая рейка 01–05, рядом — постерная типографика во всю ширину, услуги строками с инверсией при наведении.</span>
+          <dl class="at-pass">
+            <dt>Н1</dt><dd>side-rail · номера 01–05</dd>
+            <dt>Н2</dt><dd>poster-type · текст как визуал</dd>
+            <dt>Н3</dt><dd>numeric-rail · строки-услуги</dd>
+          </dl>
+          <span class="at-card__note"><b>Взять:</b> рейку-указатель вместо шапки. <b>Не брать:</b> набор услуг и порядок блоков.</span>
+        </span>
+      </a>
+
+      <a class="at-card" href="luxe-hotel.html" data-style="luxe">
+        <img class="at-card__shot" src="previews/luxe-hotel-1440x900.jpeg" alt="Первый экран вида Luxe: полноэкранная сцена отеля с панелью внизу" width="1440" height="900" loading="lazy">
+        <span class="at-card__body">
+          <span class="at-card__top"><span>Apple · тёмная сцена</span><span>05</span></span>
+          <span class="at-card__title">Maison d’Or — бутик-отель на Мойке</span>
+          <span class="at-card__text">Минимум в шапке (лого и «Меню» с полноэкранным оверлеем), герой на 100svh с нижней информационной панелью, номера — полноширинные плашки с чередованием.</span>
+          <dl class="at-pass">
+            <dt>Н1</dt><dd>overlay-menu · dialog на весь экран</dd>
+            <dt>Н2</dt><dd>full-bleed · сцена + нижняя панель</dd>
+            <dt>Н3</dt><dd>full-bleed-stack · ряды 7/5</dd>
+          </dl>
+          <span class="at-card__note"><b>Взять:</b> оверлей-меню и нижнюю панель героя. <b>Не брать:</b> сценарий номеров и бронь.</span>
+        </span>
+      </a>
+
+      <a class="at-card" href="terminal-forge.html" data-style="terminal">
+        <img class="at-card__shot" src="previews/terminal-forge-1440x900.jpeg" alt="Первый экран вида Terminal: вкладки файлов, дерево проекта и README" width="1440" height="900" loading="lazy">
+        <span class="at-card__body">
+          <span class="at-card__top"><span>Apple · IDE-панель</span><span>06</span></span>
+          <span class="at-card__title">forge — сборка фронтенда без ожидания</span>
+          <span class="at-card__text">Не лендинг, а интерфейс: вкладки README / build.log / benchmark.json, дерево проекта слева, команда установки с копированием, бенчмарк-таблица.</span>
+          <dl class="at-pass">
+            <dt>Н1</dt><dd>ide-tabs · вкладки + дерево</dd>
+            <dt>Н2</dt><dd>ide-pane · README как первый экран</dd>
+            <dt>Н3</dt><dd>window-stack · панели и таблица</dd>
+          </dl>
+          <span class="at-card__note"><b>Взять:</b> формат вкладок и командную строку. <b>Не брать:</b> тексты README и таблицу.</span>
+        </span>
+      </a>
+
+      <a class="at-card" href="kinetic-pulse.html" data-style="kinetic">
+        <img class="at-card__shot" src="previews/kinetic-pulse-1440x900.jpeg" alt="Первый экран вида Kinetic: вертикальная навигация у края и огромный постерный заголовок" width="1440" height="900" loading="lazy">
+        <span class="at-card__body">
+          <span class="at-card__top"><span>Apple · постер-типографика</span><span>07</span></span>
+          <span class="at-card__title">ПУЛЬС — студия моушн-дизайна</span>
+          <span class="at-card__text">Навигация — вертикальная надпись у левого края; постерная типографика на весь экран, лаймовая полоса-манифест, работы строками с инверсией.</span>
+          <dl class="at-pass">
+            <dt>Н1</dt><dd>edge-vertical · повёрнутая рейка</dd>
+            <dt>Н2</dt><dd>poster-type · 100svh, контурный шрифт</dd>
+            <dt>Н3</dt><dd>full-bleed-stack · строки работ</dd>
+          </dl>
+          <span class="at-card__note"><b>Взять:</b> вертикальную навигацию и постерную шкалу. <b>Не брать:</b> список работ и текст манифеста.</span>
+        </span>
+      </a>
+
+      <a class="at-card" href="retro-records.html" data-style="retro">
+        <img class="at-card__shot" src="previews/retro-records-1440x900.jpeg" alt="Первый экран вида Retro: шапка-билет и полка пластинок" width="1440" height="900" loading="lazy">
+        <span class="at-card__body">
+          <span class="at-card__top"><span>Apple · билет и полка</span><span>08</span></span>
+          <span class="at-card__title">Станция 78 — виниловый маркет</span>
+          <span class="at-card__text">Шапка-билет с перфорацией и корешком, пластинка-диск, полка пластинок с горизонтальной прокруткой и программа таблицей.</span>
+          <dl class="at-pass">
+            <dt>Н1</dt><dd>ticket · билет с корешком</dd>
+            <dt>Н2</dt><dd>ticket-stub · афиша-билет</dd>
+            <dt>Н3</dt><dd>shelf · горизонтальная лента</dd>
+          </dl>
+          <span class="at-card__note"><b>Взять:</b> шапку-билет и горизонтальную полку. <b>Не брать:</b> состав полки и программу.</span>
+        </span>
+      </a>
+
+      <a class="at-card" href="noir-cinema.html" data-style="noir">
+        <img class="at-card__shot" src="previews/noir-cinema-1440x900.jpeg" alt="Первый экран вида Noir: полоса-таймкод и кадр-письмо 21:9" width="1440" height="900" loading="lazy">
+        <span class="at-card__body">
+          <span class="at-card__top"><span>Apple · тёмный кинокадр</span><span>09</span></span>
+          <span class="at-card__title">Плёнка 24 — независимая киностудия</span>
+          <span class="at-card__text">Полоса-таймкод сверху, кадр-письмо 21:9 с заголовком внутри, расписание показов таблицей с инверсией строк и цитата-субтитр.</span>
+          <dl class="at-pass">
+            <dt>Н1</dt><dd>timecode · таймкод и минимум ссылок</dd>
+            <dt>Н2</dt><dd>letterbox · рамка 21:9</dd>
+            <dt>Н3</dt><dd>timetable · расписание таблицей</dd>
+          </dl>
+          <span class="at-card__note"><b>Взять:</b> таймкод-шапку и кинокадр. <b>Не брать:</b> афишу и расписание как есть.</span>
+        </span>
+      </a>
+
+      <a class="at-card" href="zen-house.html" data-style="zen">
+        <img class="at-card__shot" src="previews/zen-house-1440x900.jpeg" alt="Первый экран вида Zen: вертикальный индекс и плиты проектов с подписями" width="1440" height="900" loading="lazy">
+        <span class="at-card__body">
+          <span class="at-card__top"><span>Apple · плиты и индекс</span><span>10</span></span>
+          <span class="at-card__title">Тихий дом — архитектурное бюро</span>
+          <span class="at-card__text">Верхней шапки нет вовсе: имя вертикально слева, номера разделов справа, чередующиеся плиты проектов с подписями-индексами и много воздуха.</span>
+          <dl class="at-pass">
+            <dt>Н1</dt><dd>index-only · имя слева, номера справа</dd>
+            <dt>Н2</dt><dd>plates · плита + подпись</dd>
+            <dt>Н3</dt><dd>plate-gallery · чередование</dd>
+          </dl>
+          <span class="at-card__note"><b>Взять:</b> навигацию без шапки и ритм плит. <b>Не брать:</b> проекты и тексты бюро.</span>
+        </span>
+      </a>
+
+      <a class="at-card" href="aero-desktop.html" data-style="aero">
+        <img class="at-card__shot" src="previews/aero-desktop-1440x900.jpeg" alt="Первый экран вида Aero: окно плеера на рабочем столе и стеклянный док" width="1440" height="900" loading="lazy">
+        <span class="at-card__body">
+          <span class="at-card__top"><span>Apple · рабочий стол</span><span>11</span></span>
+          <span class="at-card__title">AquaWave — музыка цвета моря</span>
+          <span class="at-card__text">Меню-бар как в ОС, окна плеера и эквалайзера, стеклянный док с кнопками `.glass-btn` и преломлением (`glass--prism`, `glass--lens`, `glass.js`).</span>
+          <dl class="at-pass">
+            <dt>Н1</dt><dd>desktop-menubar + bottom-dock</dd>
+            <dt>Н2</dt><dd>desktop-window · окно плеера</dd>
+            <dt>Н3</dt><dd>window-stack · окна и тёмная полоса</dd>
+          </dl>
+          <span class="at-card__note"><b>Взять:</b> метафору рабочего стола и стеклянный док. <b>Не брать:</b> плеер и библиотеку треков.</span>
+        </span>
+      </a>
+
+      <a class="at-card" href="glass-lab.html" data-style="glass">
+        <img class="at-card__shot" src="previews/glass-lab-1440x900.jpeg" alt="Витрина Glass Lab: виды преломления стекла и стеклянные кнопки" width="1440" height="900" loading="lazy">
+        <span class="at-card__body">
+          <span class="at-card__top"><span>Витрина · стекло</span><span>12</span></span>
+          <span class="at-card__title">Glass Lab — девять видов преломления света</span>
+          <span class="at-card__text">Не страница-образец, а стенд: edge, prism, lens, ripple, caustic, frost, chrome, tinted и стеклянные кнопки шапки. Смотрите, как работает преломление, и берите в свои виды.</span>
+          <dl class="at-pass">
+            <dt>Н1</dt><dd>демо-стенд</dd>
+            <dt>Н2</dt><dd>витрина стекла</dd>
+            <dt>Н3</dt><dd>—</dd>
+          </dl>
+          <span class="at-card__note"><b>Взять:</b> классы `.glass-btn` и `glass--prism/lens` для стеклянной шапки. <b>Не брать:</b> ничего копировать не нужно — это справочник.</span>
+        </span>
+      </a>
+    </div>
+  </section>
+
+  <section class="at-method" id="method" aria-labelledby="at-method-title">
+    <div class="at-method__in">
+      <h2 id="at-method-title">Как собрать свой вид</h2>
+      <p>Не берите ни один из этих видов целиком. Соберите паспорт страницы из 7 слоёв по брифу — и сверьте с атласом по правилу ≥ 4 отличий.</p>
+      <div class="at-method__steps">
+        <div class="at-method__step"><span>01</span><b>Бриф</b><p>Что это, кто читатель, какой характер, какой контент есть, чего нельзя.</p></div>
+        <div class="at-method__step"><span>02</span><b>Паспорт</b><p>Навигация, первый экран, сетка, типографика, ритм, материал, движение.</p></div>
+        <div class="at-method__step"><span>03</span><b>Приёмы</b><p>Выберите по 1–2 приёма из <code>moves.md</code> и придумайте свой.</p></div>
+        <div class="at-method__step"><span>04</span><b>Сборка</b><p>Разметка и CSS секций — ваши. Общее — из <code>assets/</code>. Проверка — <code>selfcheck.cjs</code>.</p></div>
+      </div>
+      <div class="at-method__files">
+        <code>references/study-method.md</code>
+        <code>references/moves.md</code>
+        <code>references/style-directions.md</code>
+        <code>helpers/scaffold.cjs ./my-site --blank --theme swiss</code>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="at-foot">
+  <span>© 2026 nineweb-skill · атлас видов · 11 образцов + витрина стекла</span>
+  <span>Образцы для изучения, а не формы для копирования</span>
+</footer>
+
+<script src="../assets/app.js" defer></script>
+<script>
+(() => {
+  'use strict';
+  const buttons = [...document.querySelectorAll('.at-filter__btn')];
+  const cards = [...document.querySelectorAll('.at-card')];
+  const count = document.getElementById('at-count');
+  if (!buttons.length || !cards.length) return;
+  const apply = (filter) => {
+    let shown = 0;
+    cards.forEach((card) => {
+      const match = filter === 'all' || card.dataset.style === filter;
+      card.hidden = !match;
+      if (match) shown++;
+    });
+    buttons.forEach((btn) => btn.setAttribute('aria-pressed', String(btn.dataset.filter === filter)));
+    if (count) count.textContent = 'Показано ' + shown + ' из ' + cards.length;
+  };
+  buttons.forEach((btn) => btn.addEventListener('click', () => apply(btn.dataset.filter)));
+})();
+</script>
+</body>
+</html>

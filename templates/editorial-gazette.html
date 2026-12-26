@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ru" data-style="apple" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Поле — журнал о вещах, которые остаются</title>
+  <meta name="description" content="«Поле» — вымышленный журнал. Шаблон-образец в стиле Apple: шапка-мастхед с выпуском и датой, ведущая статья в колонках, сайдбар «В номере», заметки на полях.">
+  <!-- ПАСПОРТ СТРАНИЦЫ · nineweb-skill
+       Н1 навигация: masthead (выпуск, дата, название, строка рубрик)
+       Н2 первый экран: editorial-lead (ведущая статья с колонками и сайдбаром)
+       Н3 сетка: gazette-columns (7/4 + 3 колонки заметок)
+       Н4 типографика: serif-editorial (Georgia, буквица, подписи-капитель)
+       Н5 ритм: hairlines + air-bands + marginalia (номера заметок на полях)
+       Н6 материал: flat-paper (плоская бумага, без теней)
+       Н7 движение: без анимаций — газета не спешит -->
+  <link rel="stylesheet" href="../assets/tokens.css">
+  <link rel="stylesheet" href="../assets/themes.css">
+  <link rel="stylesheet" href="../assets/glass.css">
+  <link rel="stylesheet" href="../assets/patterns.css">
+  <link rel="stylesheet" href="../assets/apple-skin.css">
+  <style>
+    /* Вид 02 · Editorial Gazette — газетная первая полоса */
+    .eg-masthead { border-bottom: 1px solid var(--ink-strong); padding-top: 14px; }
+    .eg-masthead__in { max-width: 1160px; margin-inline: auto; padding-inline: clamp(18px, 4vw, 40px); }
+    .eg-masthead__strip { display: flex; justify-content: space-between; gap: 16px; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-secondary); padding-bottom: 10px; border-bottom: 1px solid var(--hairline); }
+    .eg-masthead__name { display: block; text-align: center; font-family: var(--font-display); font-size: clamp(3.2rem, 12vw, 8.6rem); font-weight: 900; line-height: 0.86; letter-spacing: 0.06em; color: var(--ink-strong); padding-block: 12px 10px; text-decoration: none; }
+    .eg-rubrics { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 22px; padding-block: 10px; border-top: 1px solid var(--hairline); font-size: 0.8125rem; letter-spacing: 0.12em; text-transform: uppercase; }
+    .eg-rubrics a { color: var(--ink); text-decoration: none; }
+    .eg-rubrics a:hover { color: var(--accent); }
+
+    .eg-page { max-width: 1160px; margin-inline: auto; padding: clamp(22px, 3.4vw, 38px) clamp(18px, 4vw, 40px) 0; }
+    .eg-front { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(26px, 4vw, 56px); align-items: start; }
+    .eg-lead__rubric { font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+    .eg-lead h1 { margin: 10px 0 12px; font-family: var(--font-display); font-size: clamp(2.4rem, 5.6vw, 4.4rem); font-weight: 500; line-height: 0.98; letter-spacing: -0.03em; color: var(--ink-strong); text-wrap: balance; }
+    .eg-lead__standfirst { margin: 0 0 14px; font-family: var(--font-display); font-size: clamp(1.15rem, 1.6vw, 1.35rem); line-height: 1.42; color: var(--ink-secondary); max-width: 44ch; }
+    .eg-lead__byline { display: flex; flex-wrap: wrap; gap: 6px 14px; padding-block: 10px; margin-bottom: 16px; border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); font-size: 0.8125rem; color: var(--ink-secondary); }
+
+    .eg-cols { column-count: 2; column-gap: clamp(20px, 2.6vw, 34px); font-size: 1.0625rem; line-height: 1.62; color: var(--ink); }
+    .eg-cols p { margin: 0 0 12px; }
+    .eg-dropcap::first-letter { float: left; font-family: var(--font-display); font-size: 4.3em; line-height: 0.78; padding: 6px 8px 0 0; font-weight: 700; color: var(--accent); }
+    .eg-pull { break-inside: avoid; margin: 4px 0 14px; padding: 10px 0 10px 16px; border-left: 3px solid var(--accent); font-family: var(--font-display); font-size: 1.3rem; line-height: 1.22; font-style: italic; color: var(--ink-strong); }
+    .eg-pull cite { display: block; margin-top: 8px; font-family: var(--font-sans); font-size: 0.75rem; font-style: normal; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-secondary); }
+
+    .eg-figure { margin: 18px 0 0; }
+    .eg-figure__plate { position: relative; aspect-ratio: 16 / 7.4; overflow: hidden; background: radial-gradient(80% 100% at 18% 8%, #fff8e8 0%, rgba(255, 248, 232, 0) 58%), repeating-linear-gradient(90deg, rgba(32, 28, 24, 0.16) 0 1px, transparent 1px 34px), linear-gradient(160deg, #f1e6d3, #d8bf9c); border: 1px solid var(--hairline-strong); }
+    .eg-figure__plate::after { content: ""; position: absolute; left: 12%; bottom: -18%; width: 42%; aspect-ratio: 1 / 1.3; background: #fbf7ef; border: 1px solid rgba(32, 28, 24, 0.32); box-shadow: 18px 14px 0 rgba(32, 28, 24, 0.12); transform: rotate(-4deg); }
+    .eg-figure figcaption { margin-top: 8px; font-size: 0.8125rem; line-height: 1.4; color: var(--ink-secondary); }
+
+    .eg-side { display: flex; flex-direction: column; gap: 26px; }
+    .eg-side__box { padding-top: 12px; border-top: 2px solid var(--ink-strong); }
+    .eg-side__title { margin: 0 0 12px; font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; color: var(--ink-strong); }
+    .eg-toc { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+    .eg-toc li { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--hairline); font-size: 0.9375rem; line-height: 1.3; }
+    .eg-toc__n { font-family: var(--font-mono); font-size: 0.6875rem; color: var(--accent); padding-top: 3px; }
+    .eg-toc__pg { font-family: var(--font-mono); font-size: 0.6875rem; color: var(--ink-secondary); padding-top: 3px; }
+    .eg-quote { margin: 0; font-family: var(--font-display); font-size: 1.5rem; line-height: 1.18; color: var(--ink-strong); }
+    .eg-quote p { margin: 0 0 10px; }
+    .eg-quote cite { font-family: var(--font-sans); font-size: 0.75rem; font-style: normal; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-secondary); }
+    .eg-side__note { font-size: 0.875rem; line-height: 1.5; color: var(--ink-secondary); margin: 0; }
+
+    /* Заметки на полях */
+    .eg-notes { margin-top: clamp(30px, 4vw, 52px); padding-top: 18px; border-top: 1px solid var(--ink-strong); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
+    .eg-note { padding: 0 clamp(14px, 2.2vw, 26px); border-left: 1px solid var(--hairline); display: grid; gap: 8px; align-content: start; }
+    .eg-note:first-child { padding-left: 0; border-left: 0; }
+    .eg-note:last-child { padding-right: 0; }
+    .eg-note__n { font-family: var(--font-mono); font-size: 0.6875rem; color: var(--accent); letter-spacing: 0.08em; }
+    .eg-note h3 { margin: 0; font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; line-height: 1.15; color: var(--ink-strong); }
+    .eg-note p { margin: 0; font-size: 0.9375rem; line-height: 1.5; color: var(--ink-secondary); }
+
+    .eg-archive { max-width: 1160px; margin-inline: auto; padding: clamp(28px, 3.6vw, 44px) clamp(18px, 4vw, 40px); display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; }
+    .eg-archive a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+    .eg-archive a:hover { color: var(--accent); }
+
+    .eg-foot { border-top: 1px solid var(--ink-strong); padding: 16px clamp(18px, 4vw, 40px) 30px; }
+    .eg-foot__in { max-width: 1160px; margin-inline: auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-secondary); }
+
+    @media (max-width: 880px) {
+      .eg-front { grid-template-columns: minmax(0, 1fr); }
+      .eg-cols { column-count: 1; }
+      .eg-notes { grid-template-columns: minmax(0, 1fr); }
+      .eg-note { padding: 16px 0 0; border-left: 0; border-top: 1px solid var(--hairline); }
+      .eg-note:first-child { border-top: 0; padding-top: 0; }
+      .eg-masthead__strip { font-size: 0.6875rem; }
+    }
+  </style>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Перейти к содержимому</a>
+
+<header class="eg-masthead">
+  <div class="eg-masthead__in">
+    <div class="eg-masthead__strip">
+      <span>Выпуск № 14 · зима 2026</span>
+      <span>Пятница, 26 декабря</span>
+    </div>
+    <a class="eg-masthead__name" href="#top" aria-label="Поле — наверх">ПОЛЕ</a>
+    <nav class="eg-rubrics" aria-label="Рубрики">
+      <a href="#lead">Главное</a>
+      <a href="#notes">Заметки</a>
+      <a href="#archive">Архив</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <article class="eg-page" id="lead" aria-labelledby="eg-title">
+    <div class="eg-front">
+      <div class="eg-lead">
+        <span class="eg-lead__rubric">Тема номера · Бумага</span>
+        <h1 id="eg-title">Почему бумага всё ещё работает</h1>
+        <p class="eg-lead__standfirst">Экраны стали тише, а печатное слово — снова заметным. Мы спросили издателей, дизайнеров и читателей, что держит бумагу на столе.</p>
+        <div class="eg-lead__byline">
+          <span>Текст: Анна Ветрова</span>
+          <span>Фото: архив редакции</span>
+          <span>Чтение: 6 минут</span>
+        </div>
+
+        <figure class="eg-figure">
+          <div class="eg-figure__plate" role="img" aria-label="Схематическая иллюстрация: стопка листов и разворот журнала на бумажном фоне"></div>
+          <figcaption>Разворот пятого выпуска «Поля»: плотная бумага, один акцент и поля, на которых хочется оставить пометку. Иллюстрация-схема, демо.</figcaption>
+        </figure>
+
+        <div class="eg-cols" style="margin-top: 18px;">
+          <p class="eg-dropcap">Когда журналы ушли в телефоны, казалось, что бумага останется уделом архивов. Но в последние два года небольшие издательства снова печатают тиражи — и распродают их быстрее, чем подписки на онлайн-сервисы.</p>
+          <blockquote class="eg-pull">«Экран исчезает по нажатию. Бумага остаётся на столе и напоминает о себе».<cite>Из интервью с типографом</cite></blockquote>
+          <p>Причина проста: бумага даёт паузу. Её нельзя пролистать одной кнопкой, на ней нет уведомлений, а плотность листа ощущается пальцами. Это делает чтение медленнее — и внимательнее.</p>
+          <p>Дизайнеры отвечают на это новым минимализмом: меньше иллюстраций, больше воздуха, один акцентный цвет. Вёрстка возвращается к сетке, а обложка — к крупному шрифту.</p>
+        </div>
+      </div>
+
+      <aside class="eg-side" aria-label="Содержание номера">
+        <div class="eg-side__box">
+          <h2 class="eg-side__title">В номере</h2>
+          <ul class="eg-toc">
+            <li><span class="eg-toc__n">01</span><span>Бумага всё ещё работает</span><span class="eg-toc__pg">с. 4</span></li>
+            <li><span class="eg-toc__n">02</span><span>Квартал, который придумали заново</span><span class="eg-toc__pg">с. 12</span></li>
+            <li><span class="eg-toc__n">03</span><span>Тихие чайные и большие окна</span><span class="eg-toc__pg">с. 18</span></li>
+            <li><span class="eg-toc__n">04</span><span>Письмо в редакцию</span><span class="eg-toc__pg">с. 26</span></li>
+          </ul>
+        </div>
+
+        <div class="eg-side__box">
+          <h2 class="eg-side__title">Цитата выпуска</h2>
+          <blockquote class="eg-quote">
+            <p>«Хорошая полоса — та, которую хочется дочитать до конца, даже если ты не любишь эту тему».</p>
+            <cite>Мастер-редактор — демо-цитата</cite>
+          </blockquote>
+        </div>
+
+        <div class="eg-side__box">
+          <h2 class="eg-side__title">Подписка</h2>
+          <p class="eg-side__note">Четыре выпуска в год, бумага и почта. Это демо-страница: подписка не оформляется.</p>
+        </div>
+      </aside>
+    </div>
+  </article>
+
+  <section id="notes" aria-labelledby="notes-title" class="eg-page" style="padding-top: 0;">
+    <h2 class="sr-only" id="notes-title">Заметки на полях</h2>
+    <div class="eg-notes">
+      <article class="eg-note">
+        <span class="eg-note__n">01 · Город</span>
+        <h3>Квартал, который придумали заново</h3>
+        <p>Шесть дворов, одна мастерская и пекарня, которая открывается в семь. Фоторепортаж из городских кварталов — демо-материал.</p>
+      </article>
+      <article class="eg-note">
+        <span class="eg-note__n">02 · Вкус</span>
+        <h3>Тихие чайные и большие окна</h3>
+        <p>Почему в новых чайных нет музыки: три владельца рассказывают, как тишина стала частью меню.</p>
+      </article>
+      <article class="eg-note">
+        <span class="eg-note__n">03 · Письма</span>
+        <h3>Письмо в редакцию</h3>
+        <p>Читательница из Твери пишет о том, как собирает домашний архив выпусков «Поля» с 2019 года.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="eg-archive" id="archive" aria-label="Архив выпусков">
+    <span class="mono-label" style="letter-spacing: 0.12em; text-transform: uppercase;">Архив</span>
+    <span><a href="#lead">№ 13 · осень 2026</a> · <a href="#lead">№ 12 · лето 2026</a> · <a href="#lead">№ 11 · весна 2026</a></span>
+  </section>
+</main>
+
+<footer class="eg-foot">
+  <div class="eg-foot__in">
+    <span>© 2026 Журнал «Поле» — вымышленное издание</span>
+    <span>nineweb-skill · вид: газета · <a href="../templates/index.html" style="color: inherit;">атлас видов</a></span>
+  </div>
+</footer>
+
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

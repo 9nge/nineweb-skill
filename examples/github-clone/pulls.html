@@ -1,0 +1,457 @@
+﻿<!doctype html>
+<html lang="ru" data-style="apple" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pull requests · polygon-lab/nimbus — GitHub (демо)</title>
+  <meta name="description" content="Список pull requests репозитория polygon-lab/nimbus в учебном клоне GitHub: статусы, ветки, проверки CI, фильтры и форма нового PR. Данные вымышлены.">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d1d1f'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='10' r='2.6' fill='%23fff' stroke='none'/%3E%3Ccircle cx='11' cy='22' r='2.6' fill='%23fff' stroke='none'/%3E%3Ccircle cx='21' cy='14' r='2.6' fill='%23fff' stroke='none'/%3E%3Cpath d='M11 12.6v6.8M13.6 11c3 0 3.4 3 7.4 3'/%3E%3C/g%3E%3C/svg%3E">
+  <!--
+    ПАСПОРТ СТРАНИЦЫ · nineweb-skill (тема data-style="apple")
+    Н1 навигация: top-bar — та же липкая стеклянная панель; активный раздел «Pull requests».
+    Н2 первый экран: review-console — собственная модель: заголовок-консоль и список PR с проверками.
+    Н3 сетка: index-list + узкий сайдбар 8/3: строки PR слева, сводка проверок и связанные issues справа.
+    Н4 типографика: SF-стек, моно для веток и номеров, статусные иконки-строки.
+    Н5 ритм: hairlines, ниже серая полоса с шагами ревью (.steps).
+    Н6 материал: hairline/flat без теней; стекло — только шапка и шторки.
+    Н7 движение: live-фильтр (segmented, поиск, сортировка), sheet «Новый pull request», раскрытие строк.
+  -->
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/themes.css">
+  <link rel="stylesheet" href="assets/glass.css">
+  <link rel="stylesheet" href="assets/patterns.css">
+  <link rel="stylesheet" href="site.css">
+  <script>
+    /* Тема до отрисовки: сохранённый выбор или системная. */
+    (function(){try{var t=localStorage.getItem('gh-theme');if(t!=='light'&&t!=='dark')t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+  </script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Перейти к содержанию</a>
+
+<header class="gh-top glass glass--interactive">
+  <div class="gh-top__in">
+    <a class="gh-brand" href="index.html" aria-label="GitHub (демо) — на главную">
+      <span class="gh-brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="8" cy="7.5" r="2.1" fill="currentColor" stroke="none"/><circle cx="8" cy="16.5" r="2.1" fill="currentColor" stroke="none"/><circle cx="16.5" cy="10.5" r="2.1" fill="currentColor" stroke="none"/><path d="M8 9.6v3.8M10.1 8.2c2.6 0 2.8 2.3 4.3 2.3"/></g></svg>
+      </span>
+      <span class="gh-brand__word">GitHub</span>
+      <span class="gh-brand__demo">демо</span>
+    </a>
+
+    <label class="gh-search" for="site-search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      <input id="site-search" type="search" placeholder="Поиск по репозиториям" autocomplete="off" aria-label="Поиск по репозиториям">
+      <kbd aria-hidden="true">/</kbd>
+    </label>
+
+    <nav class="gh-nav" aria-label="Разделы сайта">
+      <a href="index.html">Главная</a>
+      <a href="repo.html">Репозиторий</a>
+      <a href="issues.html">Issues</a>
+      <a href="pulls.html" aria-current="page">Pull requests</a>
+      <a href="explore.html">Explore</a>
+    </nav>
+
+    <div class="gh-top__tools">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Включить тёмную тему" title="Тёмная тема">
+        <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+        <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5M5 5l1.8 1.8M17.2 17.2 19 19M19 5l-1.8 1.8M6.8 17.2 5 19"/></svg>
+      </button>
+      <a class="icon-btn gh-bell" href="issues.html" aria-label="Уведомления: 3 новых">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 16v-5a6 6 0 1 1 12 0v5l1.5 2h-15L6 16z"/><path d="M10 20h4"/></svg>
+        <span class="gh-bell__dot" aria-hidden="true"></span>
+      </a>
+      <span class="gh-avatar" aria-hidden="true" title="Вы (демо)">В</span>
+      <button class="btn glass-btn glass-btn--accent glass-btn--nav glass--prism glass--interactive gh-top__cta" type="button" data-sheet-open="new-repo">Создать репозиторий</button>
+      <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Открыть меню" data-label-open="Открыть меню" data-label-close="Закрыть меню">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-menu glass glass--tinted glass--panel" id="mobile-menu" hidden>
+    <label class="gh-search gh-search--menu" for="site-search-m">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      <input id="site-search-m" type="search" placeholder="Поиск по репозиториям" autocomplete="off" aria-label="Поиск по репозиториям">
+    </label>
+    <a href="index.html">Главная</a>
+    <a href="repo.html">Репозиторий</a>
+    <a href="issues.html">Issues</a>
+    <a href="pulls.html">Pull requests</a>
+    <a href="explore.html">Explore</a>
+    <div class="mobile-menu__sep" role="presentation"></div>
+    <button class="btn btn--primary" type="button" data-sheet-open="new-repo">Создать репозиторий</button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- 1 · КОНСОЛЬ PULL REQUESTS -->
+  <section class="console-head pulls-head" aria-labelledby="pulls-title">
+    <div class="container container--wide">
+      <div class="console-head__row">
+        <div>
+          <span class="eyebrow">polygon-lab / nimbus · демо</span>
+          <h1 id="pulls-title">Pull requests</h1>
+          <p class="lead console-head__lead">Предложения изменить код: ветки, проверки CI и обсуждение до слияния. Переключайте статус и ищите по названию или ветке.</p>
+        </div>
+        <div class="console-head__actions">
+          <span class="count-pill" id="prs-open-count">3 открытых</span>
+          <button class="btn btn--secondary" type="button" data-sheet-open="new-pr">Новый pull request</button>
+        </div>
+      </div>
+
+      <div class="console-toolbar" role="search" aria-label="Фильтры pull requests">
+        <label class="search" for="pr-q">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+          <input class="input" id="pr-q" type="search" placeholder="Поиск по pull requests" autocomplete="off" aria-label="Поиск по pull requests">
+        </label>
+
+        <div class="segmented" role="group" aria-label="Статус pull requests" id="pr-status">
+          <span class="segmented__thumb" aria-hidden="true"></span>
+          <button class="segmented__item" type="button" data-value="open" aria-pressed="true">Открытые</button>
+          <button class="segmented__item" type="button" data-value="closed" aria-pressed="false">Закрытые</button>
+          <button class="segmented__item" type="button" data-value="all" aria-pressed="false">Все</button>
+        </div>
+
+        <label class="sr-only" for="pr-sort">Сортировка pull requests</label>
+        <select class="select" id="pr-sort">
+          <option value="new" selected>Сначала новые</option>
+          <option value="comments">Сначала обсуждаемые</option>
+        </select>
+      </div>
+
+      <p class="console-status">
+        <span role="status" aria-live="polite" id="pr-count">Показано 3 из 5</span>
+        <span class="muted">Клик по заголовку раскрывает описание. Черновики считаются открытыми.</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- 2 · СПИСОК + СВОДКА ПРОВЕРОК -->
+  <section class="pulls-body" aria-label="Список pull requests">
+    <div class="container container--wide">
+      <div class="rowlist" id="pr-list">
+
+        <article class="issue" id="pr-87" data-group="open" data-state="open" data-comments="6" data-order="87">
+          <span class="issue__icon st-ico st-ico--open" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="5.5" r="2.2"/><circle cx="6" cy="18.5" r="2.2"/><circle cx="18" cy="18.5" r="2.2"/><path d="M6 7.7v8.6M18 16.3V9a3.5 3.5 0 0 0-3.5-3.5h-4.2M12.8 3l-2.5 2.5 2.5 2.5"/></svg>
+          </span>
+          <div class="issue__main">
+            <button class="issue__title" type="button" aria-expanded="false" aria-controls="pr-87-detail">Патч: закрытие dialog по клику на фон</button>
+            <p class="issue__meta"><span class="num">#87</span><span>· открыт 4 часа назад · @mira-k ·</span><span class="pr__branch">feature/dialog-backdrop</span><span>→ main</span></p>
+            <div class="issue__detail" id="pr-87-detail" hidden>
+              <p>Закрывает шторку по клику на подложку и возвращает фокус на кнопку-источник. Добавлен тест для Safari и Chrome, связан с issue #142.</p>
+            </div>
+          </div>
+          <div class="issue__side">
+            <span class="issue__checks issue__checks--ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M8 12.3l2.7 2.7L16 9.5"/></svg>Все проверки пройдены</span>
+            <span class="issue__comments"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 5.5h15v10h-8l-4 3.5v-3.5h-3v-10z"/></svg><span>6</span></span>
+          </div>
+        </article>
+
+        <article class="issue" id="pr-86" data-group="open" data-state="open" data-comments="2" data-order="86">
+          <span class="issue__icon st-ico st-ico--open" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="5.5" r="2.2"/><circle cx="6" cy="18.5" r="2.2"/><circle cx="18" cy="18.5" r="2.2"/><path d="M6 7.7v8.6M18 16.3V9a3.5 3.5 0 0 0-3.5-3.5h-4.2M12.8 3l-2.5 2.5 2.5 2.5"/></svg>
+          </span>
+          <div class="issue__main">
+            <button class="issue__title" type="button" aria-expanded="false" aria-controls="pr-86-detail">Новые токены отступов для плотных таблиц</button>
+            <p class="issue__meta"><span class="num">#86</span><span>· открыт 2 часа назад · @arsen ·</span><span class="pr__branch">tokens/spacing</span><span>→ main</span></p>
+            <div class="issue__detail" id="pr-86-detail" hidden>
+              <p>Добавляет --space-2-5 и пример в документации. Ждём прогон визуальных тестов — связан с issue #139.</p>
+            </div>
+          </div>
+          <div class="issue__side">
+            <span class="issue__checks issue__checks--run"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Проверки идут · 2 из 3</span>
+            <span class="issue__comments"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 5.5h15v10h-8l-4 3.5v-3.5h-3v-10z"/></svg><span>2</span></span>
+          </div>
+        </article>
+
+        <article class="issue" id="pr-84" data-group="open" data-state="draft" data-comments="1" data-order="84">
+          <span class="issue__icon st-ico st-ico--draft" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M8 12h8"/></svg>
+          </span>
+          <div class="issue__main">
+            <button class="issue__title" type="button" aria-expanded="false" aria-controls="pr-84-detail">Черновик: страница релизов</button>
+            <p class="issue__meta"><span class="num">#84</span><span>· черновик · открыт вчера · @lena-v ·</span><span class="pr__branch">feat/releases-page</span><span>→ main</span></p>
+            <div class="issue__detail" id="pr-84-detail" hidden>
+              <p>Каркас страницы релизов: список версий, заметки и архивы. Пока без стилей и тестов — не готово к ревью.</p>
+            </div>
+          </div>
+          <div class="issue__side">
+            <span class="issue__checks issue__checks--none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M8 12h8"/></svg>Проверки не запускались</span>
+            <span class="issue__comments"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 5.5h15v10h-8l-4 3.5v-3.5h-3v-10z"/></svg><span>1</span></span>
+          </div>
+        </article>
+
+        <article class="issue" id="pr-82" data-group="closed" data-state="merged" data-comments="3" data-order="82">
+          <span class="issue__icon st-ico st-ico--merged" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="5.5" r="2.2"/><circle cx="6" cy="18.5" r="2.2"/><circle cx="18" cy="18.5" r="2.2"/><path d="M6 7.7v8.6M18 16.3v-5.3a4 4 0 0 0-4-4H7"/></svg>
+          </span>
+          <div class="issue__main">
+            <button class="issue__title" type="button" aria-expanded="false" aria-controls="pr-82-detail">Кнопка копирования: сброс подписи через 1,6 с</button>
+            <p class="issue__meta"><span class="num">#82</span><span>· слит 2 дня назад · @olga ·</span><span class="pr__branch">fix/copy-reset</span><span>→ main</span></p>
+            <div class="issue__detail" id="pr-82-detail" hidden>
+              <p>Подпись возвращается через 1,6 секунды после копирования. Закрывает issue #128.</p>
+            </div>
+          </div>
+          <div class="issue__side">
+            <span class="issue__checks issue__checks--ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M8 12.3l2.7 2.7L16 9.5"/></svg>Все проверки пройдены</span>
+            <span class="issue__comments"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 5.5h15v10h-8l-4 3.5v-3.5h-3v-10z"/></svg><span>3</span></span>
+          </div>
+        </article>
+
+        <article class="issue" id="pr-79" data-group="closed" data-state="closed" data-comments="5" data-order="79">
+          <span class="issue__icon st-ico st-ico--closed" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="5.5" r="2.2"/><circle cx="6" cy="18.5" r="2.2"/><circle cx="18" cy="18.5" r="2.2"/><path d="M6 7.7v8.6M18 16.3V9a3.5 3.5 0 0 0-3.5-3.5h-4.2M12.8 3l-2.5 2.5 2.5 2.5"/></svg>
+          </span>
+          <div class="issue__main">
+            <button class="issue__title" type="button" aria-expanded="false" aria-controls="pr-79-detail">Эксперимент: RTL-сетка без CSS Grid</button>
+            <p class="issue__meta"><span class="num">#79</span><span>· закрыт 5 дней назад · @sam ·</span><span class="pr__branch">experiment/rtl</span><span>→ main</span></p>
+            <div class="issue__detail" id="pr-79-detail" hidden>
+              <p>Прототип отзеркаливания сетки на flex. Решили отложить до версии 3.0 и закрыть эксперимент — связано с issue #124.</p>
+            </div>
+          </div>
+          <div class="issue__side">
+            <span class="issue__checks issue__checks--fail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4l9 15.5H3L12 4z"/><path d="M12 10v4M12 17h.01"/></svg>1 проверка не пройдена</span>
+            <span class="issue__comments"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 5.5h15v10h-8l-4 3.5v-3.5h-3v-10z"/></svg><span>5</span></span>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="empty" id="pr-empty" hidden>
+        <strong>Ничего не нашлось.</strong>
+        <p>Попробуйте другой статус или измените запрос.</p>
+        <button class="btn btn--secondary" type="button" data-reset-console>Сбросить фильтры</button>
+      </div>
+
+      <p class="console-foot">Демо: pull requests, ветки и проверки вымышлены. Новые PR живут только до перезагрузки вкладки.</p>
+    </div>
+
+    <aside class="pulls-side" aria-label="Сводка проверок и связей">
+      <section class="side-block">
+        <h2 class="side-title">Проверки CI <span class="caption">· демо</span></h2>
+        <ul class="checks">
+          <li>
+            <span class="checks__ico st-ico--open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M8 12.3l2.7 2.7L16 9.5"/></svg></span>
+            build
+            <span class="checks__time">42 с</span>
+          </li>
+          <li>
+            <span class="checks__ico st-ico--open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M8 12.3l2.7 2.7L16 9.5"/></svg></span>
+            lint
+            <span class="checks__time">18 с</span>
+          </li>
+          <li>
+            <span class="checks__ico st-ico--open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M8 12.3l2.7 2.7L16 9.5"/></svg></span>
+            tests
+            <span class="checks__time">1 мин 12 с</span>
+          </li>
+          <li>
+            <span class="checks__ico st-ico--run"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>
+            docs
+            <span class="checks__time">идёт</span>
+          </li>
+        </ul>
+      </section>
+
+      <hr class="hairline">
+
+      <section class="side-block">
+        <h2 class="side-title">Связанные issues</h2>
+        <ul class="side-links">
+          <li><a href="issues.html#issue-142"><b>#142</b>Прокрутка внутри dialog…</a></li>
+          <li><a href="issues.html#issue-139"><b>#139</b>Токены отступов для таблиц</a></li>
+          <li><a href="issues.html#issue-128"><b>#128</b>Кнопка копирования…</a></li>
+          <li><a href="issues.html#issue-124"><b>#124</b>Поддержка RTL в сетке</a></li>
+        </ul>
+      </section>
+    </aside>
+  </section>
+
+  <!-- 3 · КАК ПРОХОДИТ РЕВЬЮ: серая полоса, шаги -->
+  <section class="band band--alt pulls-how" id="review" aria-labelledby="review-title">
+    <div class="container container--wide">
+      <div class="section-head reveal">
+        <span class="eyebrow">Как проходит ревью</span>
+        <h2 class="h2" id="review-title">Три шага до слияния.</h2>
+      </div>
+      <div class="steps mt-8 reveal" style="--reveal-delay:100ms">
+        <div class="step">
+          <span class="step__num">01</span>
+          <h3 class="step__title">Открыть PR</h3>
+          <p class="step__text">Опишите изменения и свяжите их с issue. Черновик можно открыть заранее.</p>
+        </div>
+        <div class="step">
+          <span class="step__num">02</span>
+          <h3 class="step__title">Пройти проверки</h3>
+          <p class="step__text">CI собирает проект, запускает тесты и линтер на каждый коммит.</p>
+        </div>
+        <div class="step">
+          <span class="step__num">03</span>
+          <h3 class="step__title">Получить одобрение</h3>
+          <p class="step__text">Коллеги оставляют замечания к строкам, после одобрения ветка сливается в main.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Шаблон строки для нового pull request -->
+<template id="pr-template">
+  <article class="issue" data-group="open" data-state="open" data-order="0" data-comments="0">
+    <span class="issue__icon st-ico st-ico--open" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="5.5" r="2.2"/><circle cx="6" cy="18.5" r="2.2"/><circle cx="18" cy="18.5" r="2.2"/><path d="M6 7.7v8.6M18 16.3V9a3.5 3.5 0 0 0-3.5-3.5h-4.2M12.8 3l-2.5 2.5 2.5 2.5"/></svg>
+    </span>
+    <div class="issue__main">
+      <button class="issue__title" type="button" aria-expanded="false">Заголовок pull request</button>
+      <p class="issue__meta"><span class="num">#0</span><span>· открыт только что · @вы</span></p>
+      <div class="issue__detail" hidden><p>Описание</p></div>
+    </div>
+    <div class="issue__side">
+      <span class="issue__checks issue__checks--run"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Проверки запущены</span>
+      <span class="issue__comments"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 5.5h15v10h-8l-4 3.5v-3.5h-3v-10z"/></svg><span data-comments-count>0</span></span>
+    </div>
+  </article>
+</template>
+
+<footer class="site-footer">
+  <div class="container container--wide">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="gh-brand" href="index.html" aria-label="GitHub (демо) — на главную">
+          <span class="gh-brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="8" cy="7.5" r="2.1" fill="currentColor" stroke="none"/><circle cx="8" cy="16.5" r="2.1" fill="currentColor" stroke="none"/><circle cx="16.5" cy="10.5" r="2.1" fill="currentColor" stroke="none"/><path d="M8 9.6v3.8M10.1 8.2c2.6 0 2.8 2.3 4.3 2.3"/></g></svg>
+          </span>
+          <span class="gh-brand__word">GitHub</span>
+          <span class="gh-brand__demo">демо</span>
+        </a>
+        <p class="mt-4">Учебный клон GitHub в эстетике Apple и Liquid Glass. Репозитории, люди и цифры вымышлены, а интерфейс работает офлайн: фильтры, звёзды, шторки и копирование.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Разделы</h3>
+        <ul>
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="repo.html">Репозиторий</a></li>
+          <li><a href="issues.html">Issues</a></li>
+          <li><a href="pulls.html">Pull requests</a></li>
+          <li><a href="explore.html">Explore</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Репозиторий</h3>
+        <ul>
+          <li><a href="repo.html#code">Код</a></li>
+          <li><a href="repo.html#readme">README</a></li>
+          <li><a href="repo.html#releases">Релизы</a></li>
+          <li><a href="repo.html#contributors">Участники</a></li>
+          <li><a href="repo.html#activity">Активность</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>О проекте</h3>
+        <ul>
+          <li><a href="explore.html#trends">Тренды недели</a></li>
+          <li><a href="explore.html#collections">Подборки</a></li>
+          <li><button class="gh-link-btn" type="button" data-sheet-open="new-repo">Создать репозиторий</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 GitHub (демо-клон). Все данные вымышлены.</span>
+      <span>Учебный проект на nineweb-skill · без ассетов Apple и GitHub</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Шторка «Новый pull request» -->
+<dialog class="sheet" id="new-pr" aria-labelledby="new-pr-title">
+  <div class="sheet__panel">
+    <button class="icon-btn sheet__close" type="button" data-sheet-close aria-label="Закрыть окно">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <div class="sheet__head">
+      <span class="eyebrow">Демо · только эта вкладка</span>
+      <h2 class="sheet__title" id="new-pr-title">Новый pull request</h2>
+      <p class="sheet__text">Назовите ветку-источник — PR появится в списке со статусом «проверки запущены». После перезагрузки он исчезнет.</p>
+    </div>
+    <form class="sheet__form" id="new-pr-form" novalidate>
+      <div class="field">
+        <label for="pr-title-input">Заголовок</label>
+        <input class="input" id="pr-title-input" name="title" type="text" placeholder="Например: Патч: фокус в меню" autocomplete="off" required minlength="4">
+        <span class="field__error" id="pr-title-error" role="alert" hidden>Нужен заголовок хотя бы из 4 символов.</span>
+      </div>
+      <div class="field">
+        <label for="pr-branch-input">Ветка-источник</label>
+        <input class="input mono" id="pr-branch-input" name="branch" type="text" value="feature/" placeholder="feature/new-menu" autocomplete="off" required>
+        <span class="field__hint">Латиница, цифры, дефис, точка, подчёркивание и слэш. Не main.</span>
+        <span class="field__error" id="pr-branch-error" role="alert" hidden>Укажите имя ветки, например feature/new-dialog.</span>
+      </div>
+      <div class="field">
+        <label for="pr-body-input">Описание — необязательно</label>
+        <textarea class="textarea" id="pr-body-input" name="body" rows="3" placeholder="Что меняется и зачем"></textarea>
+      </div>
+      <button class="btn btn--primary btn--block" type="submit">Открыть pull request</button>
+    </form>
+    <p class="sheet__note">Демо: pull request не отправляется на сервер и не сохраняется.</p>
+  </div>
+</dialog>
+
+<!-- Шторка «Создать репозиторий» -->
+<dialog class="sheet" id="new-repo" aria-labelledby="new-repo-title">
+  <div class="sheet__panel">
+    <button class="icon-btn sheet__close" type="button" data-sheet-close aria-label="Закрыть окно">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <div class="sheet__head">
+      <span class="eyebrow">Демо · без отправки данных</span>
+      <h2 class="sheet__title" id="new-repo-title">Создать репозиторий</h2>
+      <p class="sheet__text">Имя и видимость — как в настоящем GitHub. На самом деле ничего не создаётся: это демо.</p>
+    </div>
+    <form class="sheet__form" id="new-repo-form" novalidate>
+      <div class="field">
+        <label for="repo-name">Имя репозитория</label>
+        <input class="input" id="repo-name" name="name" type="text" inputmode="url" autocomplete="off" placeholder="nimbus-ui" required minlength="2" maxlength="40">
+        <span class="field__error" id="repo-name-error" role="alert" hidden>Введите имя репозитория.</span>
+      </div>
+      <div class="field">
+        <label for="repo-owner">Владелец</label>
+        <select class="select" id="repo-owner" name="owner">
+          <option value="polygon-lab">polygon-lab</option>
+          <option value="personal">Вы (демо-аккаунт)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="repo-desc">Описание — необязательно</label>
+        <textarea class="textarea" id="repo-desc" name="desc" rows="2" placeholder="Коротко о том, что делает проект"></textarea>
+      </div>
+      <fieldset class="gh-fieldset">
+        <legend>Видимость</legend>
+        <label class="gh-radio"><input type="radio" name="visibility" value="public" checked> Публичный — виден всем</label>
+        <label class="gh-radio"><input type="radio" name="visibility" value="private"> Приватный — только владельцу</label>
+      </fieldset>
+      <label class="switch">
+        <input type="checkbox" role="switch" name="readme" checked>
+        <span class="switch__track"><span class="switch__thumb"></span></span>
+        Добавить README
+      </label>
+      <button class="btn btn--primary btn--block" type="submit">Создать репозиторий</button>
+    </form>
+    <div class="sheet__success" id="new-repo-success" role="status" aria-live="polite" tabindex="-1" data-visible="false">
+      <strong>Почти готово.</strong>
+      <p class="sheet__text" id="new-repo-success-text">Демо: репозиторий не создан.</p>
+      <a class="btn btn--primary btn--block" href="repo.html">Открыть демо-репозиторий</a>
+    </div>
+    <p class="sheet__note">Демо: форма проверяет поля и показывает результат, но ничего не отправляет.</p>
+  </div>
+</dialog>
+
+<script src="assets/glass.js" defer></script>
+<script src="assets/app.js" defer></script>
+<script src="site.js" defer></script>
+</body>
+</html>

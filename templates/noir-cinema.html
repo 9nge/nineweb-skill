@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ru" data-style="apple" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Плёнка 24 — независимая киностудия</title>
+  <meta name="description" content="Плёнка 24 — вымышленная независимая киностудия. Шаблон-образец в тёмном стиле Apple: полоса-таймкод, кадр-письмо 21:9, расписание показов таблицей.">
+  <!-- ПАСПОРТ СТРАНИЦЫ · nineweb-skill
+       Н1 навигация: timecode (верхняя полоса с таймкодом и минимумом ссылок)
+       Н2 первый экран: letterbox (кадр 21:9 с заголовком и титрами)
+       Н3 сетка: timetable (расписание показов) + air-bands
+       Н4 типографика: condensed-noir (узкий гротеск, капс, трекинг 0.2em)
+       Н5 ритм: hairlines + contrast-band (белая цитата на чёрном)
+       Н6 материал: hairline (плоско, чёрное поле, тонкие белые линии)
+       Н7 движение: hover-shift (инверсия строк расписания) -->
+  <link rel="stylesheet" href="../assets/tokens.css">
+  <link rel="stylesheet" href="../assets/themes.css">
+  <link rel="stylesheet" href="../assets/glass.css">
+  <link rel="stylesheet" href="../assets/patterns.css">
+  <link rel="stylesheet" href="../assets/apple-skin.css">
+  <style>
+    /* Вид 08 · Noir Letterbox — киностудия «Плёнка 24» */
+    .nc-bar { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px clamp(16px, 3vw, 36px); border-bottom: 1px solid var(--hairline-strong); font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; }
+    .nc-bar__rec { display: inline-flex; align-items: center; gap: 8px; color: var(--ink-strong); }
+    .nc-bar__rec i { width: 8px; height: 8px; border-radius: 50%; background: #fff; animation: nc-blink 2.4s steps(1) infinite; }
+    .nc-bar__tc { color: var(--ink-secondary); }
+    .nc-bar__links { display: flex; gap: 18px; }
+    .nc-bar__links a { color: var(--ink); text-decoration: none; }
+    .nc-bar__links a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+    @keyframes nc-blink { 50% { opacity: 0.25; } }
+
+    .nc-page { max-width: 1200px; margin-inline: auto; padding: clamp(18px, 2.6vw, 32px) clamp(16px, 3vw, 36px) 0; }
+    .nc-frame { position: relative; aspect-ratio: 21 / 9; overflow: hidden; border: 1px solid var(--hairline-strong); display: flex; flex-direction: column; justify-content: flex-end; padding: clamp(16px, 2.6vw, 34px); isolation: isolate; background: linear-gradient(180deg, #111 0%, #1c1c1c 38%, #060606 100%); }
+    .nc-frame::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(60% 80% at 22% 30%, rgba(255, 255, 255, 0.22), transparent 60%), radial-gradient(50% 70% at 80% 70%, rgba(255, 255, 255, 0.12), transparent 60%), repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 90px); }
+    .nc-frame__bar { position: absolute; inset-inline: 0; height: 8%; background: #000; }
+    .nc-frame__bar--top { top: 0; }
+    .nc-frame__bar--bottom { bottom: 0; }
+    .nc-frame h1 { margin: 0; font-family: var(--font-display); font-size: clamp(2.2rem, 7vw, 6rem); font-weight: 800; text-transform: uppercase; line-height: 0.88; letter-spacing: 0.01em; color: #fff; }
+    .nc-frame__sub { margin: 10px 0 0; font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-secondary); }
+    .nc-under { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 22px; padding: 14px 0 0; font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-secondary); }
+
+    .nc-about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(20px, 4vw, 64px); padding: clamp(36px, 5vw, 72px) 0; border-bottom: 1px solid var(--hairline-strong); }
+    .nc-about h2 { margin: 0; font-family: var(--font-display); font-size: clamp(1.9rem, 4.4vw, 3.6rem); line-height: 0.94; text-transform: uppercase; font-weight: 800; color: var(--ink-strong); }
+    .nc-about p { margin: 0 0 12px; max-width: 50ch; line-height: 1.6; color: var(--ink-secondary); }
+    .nc-about p:last-child { margin-bottom: 0; }
+
+    .nc-afisha { padding: clamp(36px, 5vw, 72px) 0; border-bottom: 1px solid var(--hairline-strong); }
+    .nc-afisha__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 20px; margin-bottom: 16px; }
+    .nc-afisha h2 { margin: 0; font-family: var(--font-display); font-size: clamp(1.9rem, 4.4vw, 3.6rem); line-height: 0.94; text-transform: uppercase; font-weight: 800; }
+    .nc-table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
+    .nc-table caption { text-align: left; padding-bottom: 12px; color: var(--ink-secondary); font-size: 0.8125rem; }
+    .nc-table th, .nc-table td { text-align: left; padding: 13px 10px; border-bottom: 1px solid var(--hairline); }
+    .nc-table thead th { font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-secondary); }
+    .nc-table tbody tr { transition: background-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard); }
+    .nc-table tbody tr:hover { background: #fff; color: #080808; }
+    .nc-table tbody tr:hover .nc-mono { color: #080808; }
+    .nc-table .nc-film { font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em; }
+    .nc-mono { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--ink-secondary); letter-spacing: 0.04em; }
+
+    .nc-quote { padding: clamp(40px, 7vw, 96px) 0; text-align: center; }
+    .nc-quote blockquote { margin: 0 auto; max-width: 22ch; font-family: var(--font-display); font-size: clamp(1.7rem, 4.4vw, 3.4rem); line-height: 1; text-transform: uppercase; font-weight: 800; color: var(--ink-strong); }
+    .nc-quote cite { display: block; margin-top: 16px; font-family: var(--font-mono); font-size: 0.75rem; font-style: normal; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-secondary); }
+
+    .nc-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; padding: 16px clamp(16px, 3vw, 36px) 28px; border-top: 1px solid var(--hairline-strong); font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-secondary); }
+    .nc-foot a { color: inherit; }
+
+    @media (max-width: 780px) {
+      .nc-frame { aspect-ratio: 4 / 5; }
+      .nc-about { grid-template-columns: minmax(0, 1fr); }
+      .nc-table { min-width: 560px; }
+      .nc-table-wrap { overflow-x: auto; }
+      .nc-bar__links { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .nc-bar__rec i { animation: none; }
+      .nc-table tbody tr { transition: none; }
+    }
+  </style>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Перейти к содержимому</a>
+
+<header class="nc-bar">
+  <span class="nc-bar__rec"><i aria-hidden="true"></i>Плёнка 24</span>
+  <span class="nc-bar__tc" aria-hidden="true">00:24:00 · 26.12.2026</span>
+  <nav class="nc-bar__links" aria-label="Разделы">
+    <a href="#afisha">Афиша</a>
+    <a href="#about">О студии</a>
+  </nav>
+</header>
+
+<main id="main" class="nc-page">
+  <section aria-labelledby="nc-title">
+    <div class="nc-frame">
+      <span class="nc-frame__bar nc-frame__bar--top" aria-hidden="true"></span>
+      <h1 id="nc-title">Плёнка 24</h1>
+      <p class="nc-frame__sub">Независимая киностудия · Москва · с 2019</p>
+      <span class="nc-frame__bar nc-frame__bar--bottom" aria-hidden="true"></span>
+    </div>
+    <div class="nc-under">
+      <span>Шесть короткометражек в прокате</span>
+      <span>Два приза фестивалей · демо</span>
+    </div>
+  </section>
+
+  <section class="nc-about" id="about" aria-labelledby="nc-about-title">
+    <h2 id="nc-about-title">Тёмный зал, честный кадр.</h2>
+    <div>
+      <p>Мы снимаем кино о людях, которые задерживаются после закрытия. Без спецэффектов ради эффектов: свет, фактура и точный монтаж.</p>
+      <p>«Плёнка 24» — вымышленная студия для демонстрации шаблона. Все фильмы, даты и награды — демо-данные.</p>
+    </div>
+  </section>
+
+  <section class="nc-afisha" id="afisha" aria-labelledby="nc-afisha-title">
+    <div class="nc-afisha__head">
+      <h2 id="nc-afisha-title">Афиша</h2>
+      <span class="nc-mono">Расписание показов · демо</span>
+    </div>
+    <div class="nc-table-wrap">
+      <table class="nc-table">
+        <caption>Все показы проходят в зале «Экран» — вымышленное расписание.</caption>
+        <thead>
+          <tr><th scope="col">Дата</th><th scope="col">Фильм</th><th scope="col">Время</th><th scope="col">Зал</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="nc-mono">27 дек</td><td class="nc-film">Тихий кадр</td><td class="nc-mono">19:00</td><td class="nc-mono">Экран 1</td></tr>
+          <tr><td class="nc-mono">28 дек</td><td class="nc-film">Последний сеанс</td><td class="nc-mono">20:30</td><td class="nc-mono">Экран 1</td></tr>
+          <tr><td class="nc-mono">3 янв</td><td class="nc-film">Ночь плёнки</td><td class="nc-mono">18:00</td><td class="nc-mono">Экран 2</td></tr>
+          <tr><td class="nc-mono">5 янв</td><td class="nc-film">Свет и тень</td><td class="nc-mono">21:00</td><td class="nc-mono">Экран 2</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="nc-quote" aria-label="Цитата студии">
+    <blockquote>«Каждый кадр — это выбор: что оставить за его пределами».</blockquote>
+    <cite>Манифест студии · демо</cite>
+  </section>
+</main>
+
+<footer class="nc-foot">
+  <span>© 2026 «Плёнка 24» — вымышленная студия</span>
+  <span>nineweb-skill · вид: кинокадр · <a href="../templates/index.html">атлас видов</a></span>
+</footer>
+
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

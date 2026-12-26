@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ru" data-style="apple" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maison d’Or — бутик-отель на Мойке</title>
+  <meta name="description" content="Maison d’Or — вымышленный бутик-отель в Петербурге. Шаблон-образец в тёмном стиле Apple: оверлей-меню, полноэкранная сцена, номера-плашки на всю ширину, бронирование.">
+  <!-- ПАСПОРТ СТРАНИЦЫ · nineweb-skill
+       Н1 навигация: overlay-menu (лёгкая шапка, полноэкранное меню на dialog) + нижняя панель в герое
+       Н2 первый экран: full-bleed (сцена на весь экран, заголовок и панель внизу)
+       Н3 сетка: full-bleed-stack (номера-ряды 7/5 с чередованием)
+       Н4 типографика: serif-luxe (Cormorant/Georgia, тонкие заголовки, капс-подписи)
+       Н5 ритм: contrast-band (тьма → тёплый свет для брони) + air-bands
+       Н6 материал: flat-paper + тонкие золотые линии (без теней и стекла)
+       Н7 движение: sheet/dialog (меню), hover-shift на строках -->
+  <link rel="stylesheet" href="../assets/tokens.css">
+  <link rel="stylesheet" href="../assets/themes.css">
+  <link rel="stylesheet" href="../assets/glass.css">
+  <link rel="stylesheet" href="../assets/patterns.css">
+  <link rel="stylesheet" href="../assets/apple-skin.css">
+  <style>
+    /* Вид 04 · Luxe Full-bleed — отель */
+    body { margin: 0; }
+    .lh-top { position: fixed; top: 0; left: 0; right: 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px clamp(18px, 3.6vw, 44px); }
+    .lh-mark { font-family: var(--font-display); font-size: 1.125rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-strong); text-decoration: none; }
+    .lh-top__btn { display: inline-flex; align-items: center; gap: 10px; padding: 10px 18px; border: 1px solid var(--hairline-strong); border-radius: 2px; background: rgba(11, 11, 12, 0.45); color: var(--ink); font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase; cursor: pointer; }
+    .lh-top__btn:hover { border-color: var(--accent); color: var(--accent); }
+    .lh-top__btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+    /* Полноэкранное меню */
+    .lh-menu { width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(6, 6, 6, 0.94); color: var(--ink); }
+    .lh-menu::backdrop { background: rgba(0, 0, 0, 0.5); }
+    .lh-menu__in { display: flex; flex-direction: column; justify-content: center; gap: 6px; height: 100%; padding: clamp(24px, 6vw, 80px); }
+    .lh-menu__in a { font-family: var(--font-display); font-size: clamp(2.2rem, 7vw, 5.4rem); line-height: 1.05; color: var(--ink-strong); text-decoration: none; }
+    .lh-menu__in a:hover { color: var(--accent); }
+    .lh-menu__close { position: absolute; top: 18px; right: clamp(18px, 3.6vw, 44px); }
+    .lh-menu__note { margin-top: 24px; font-size: 0.8125rem; color: var(--ink-secondary); }
+
+    /* Герой */
+    .lh-hero { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 100svh; padding: 110px clamp(18px, 3.6vw, 44px) 0; overflow: hidden; isolation: isolate; background: radial-gradient(80% 90% at 22% 12%, #3a3020 0%, rgba(58, 48, 32, 0) 55%), radial-gradient(80% 90% at 82% 76%, #5a3c20 0%, rgba(90, 60, 32, 0) 58%), linear-gradient(165deg, #14120f 0%, #0b0b0c 55%, #1a1410 100%); }
+    .lh-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background-image: repeating-linear-gradient(90deg, rgba(200, 169, 106, 0.1) 0 1px, transparent 1px 86px); -webkit-mask-image: linear-gradient(180deg, transparent, #000 40%, #000); mask-image: linear-gradient(180deg, transparent, #000 40%, #000); }
+    .lh-hero::after { content: ""; position: absolute; left: 50%; top: 46%; width: min(58vw, 520px); aspect-ratio: 1; transform: translate(-50%, -50%); border: 1px solid rgba(200, 169, 106, 0.45); border-radius: 50%; box-shadow: 0 0 0 34px rgba(200, 169, 106, 0.05), 0 0 0 70px rgba(200, 169, 106, 0.03); z-index: -1; }
+    .lh-hero__over { font-size: 0.75rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--accent); }
+    .lh-hero h1 { margin: 14px 0 22px; max-width: 13ch; font-family: var(--font-display); font-size: clamp(2.9rem, 7.6vw, 6.4rem); font-weight: 400; line-height: 0.98; letter-spacing: -0.01em; color: var(--ink-strong); text-wrap: balance; }
+    .lh-hero__bar { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto auto; gap: 12px 26px; align-items: center; padding: 16px 0; border-top: 1px solid rgba(200, 169, 106, 0.45); background: rgba(11, 11, 12, 0.42); margin-inline: calc(-1 * clamp(18px, 3.6vw, 44px)); padding-inline: clamp(18px, 3.6vw, 44px); }
+    .lh-hero__cell { display: grid; gap: 3px; }
+    .lh-hero__cell b { font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+    .lh-hero__cell span { font-size: 0.9375rem; color: var(--ink); }
+    .lh-hero__bar .btn { justify-self: end; }
+
+    /* Номера */
+    .lh-rooms { padding: clamp(56px, 8vw, 112px) 0 0; }
+    .lh-rooms__head { padding: 0 clamp(18px, 3.6vw, 44px) clamp(24px, 3.6vw, 44px); max-width: 1160px; margin-inline: auto; }
+    .lh-rooms__head h2 { margin: 10px 0 0; font-family: var(--font-display); font-size: clamp(2rem, 4.4vw, 3.6rem); font-weight: 400; line-height: 1.04; color: var(--ink-strong); max-width: 18ch; }
+    .lh-room { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: stretch; border-top: 1px solid var(--hairline); }
+    .lh-room--flip .lh-room__plate { order: 2; }
+    .lh-room--flip .lh-room__copy { order: 1; }
+    .lh-room__plate { position: relative; min-height: clamp(240px, 32vw, 420px); overflow: hidden; background: linear-gradient(150deg, #221b12, #0f0d0b); }
+    .lh-room__plate::before { content: ""; position: absolute; inset: 12% 14% 22%; background: linear-gradient(180deg, rgba(200, 169, 106, 0.22), rgba(200, 169, 106, 0.02)); border: 1px solid rgba(200, 169, 106, 0.3); }
+    .lh-room__plate::after { content: ""; position: absolute; left: 22%; right: 22%; bottom: 12%; height: 20%; background: radial-gradient(60% 100% at 50% 0%, rgba(255, 214, 140, 0.5), rgba(255, 214, 140, 0) 70%); }
+    .lh-room__plate--b { background: linear-gradient(150deg, #1a1612, #242018); }
+    .lh-room__num { position: absolute; left: clamp(16px, 2.6vw, 28px); top: clamp(14px, 2.2vw, 22px); z-index: 2; font-family: var(--font-display); font-size: 0.875rem; letter-spacing: 0.2em; color: var(--accent); }
+    .lh-room__copy { display: flex; flex-direction: column; gap: 12px; justify-content: center; padding: clamp(22px, 4vw, 56px) clamp(18px, 3.6vw, 44px); }
+    .lh-room__name { margin: 0; font-family: var(--font-display); font-size: clamp(1.7rem, 3vw, 2.5rem); font-weight: 400; line-height: 1.05; color: var(--ink-strong); }
+    .lh-room__text { margin: 0; color: var(--ink-secondary); font-size: 0.9375rem; line-height: 1.6; max-width: 42ch; }
+    .lh-room__price { margin-top: 6px; font-size: 0.8125rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+    .lh-room__copy .btn { align-self: flex-start; margin-top: 6px; }
+
+    /* Бронирование */
+    .lh-book { margin-top: clamp(56px, 7vw, 96px); padding: clamp(30px, 4.6vw, 56px) clamp(18px, 3.6vw, 44px); background: #f4efe4; color: #1c1814; }
+    .lh-book__in { max-width: 1160px; margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(22px, 4vw, 56px); align-items: end; }
+    .lh-book h2 { margin: 0 0 8px; font-family: var(--font-display); font-size: clamp(1.8rem, 3.4vw, 2.6rem); font-weight: 400; line-height: 1.05; color: #1c1814; }
+    .lh-book p { margin: 0; font-size: 0.9375rem; color: #5e554b; }
+    .lh-book form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: end; }
+    .lh-book .field label { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: #5e554b; }
+    .lh-book .input { background: #fff; border: 1px solid rgba(28, 24, 20, 0.24); border-radius: 2px; color: #1c1814; }
+    .lh-book .btn { grid-column: 1 / -1; justify-self: start; }
+    .lh-book .form-note { grid-column: 1 / -1; margin: 0; color: #5e554b; }
+
+    .lh-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding: 18px clamp(18px, 3.6vw, 44px) 30px; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-secondary); background: #f4efe4; border-top: 1px solid rgba(28, 24, 20, 0.16); }
+    .lh-foot a { color: inherit; }
+
+    @media (max-width: 880px) {
+      .lh-hero__bar { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+      .lh-hero__bar .btn { justify-self: start; grid-column: 1 / -1; }
+      .lh-room, .lh-book__in { grid-template-columns: minmax(0, 1fr); }
+      .lh-room--flip .lh-room__plate { order: 0; }
+      .lh-room--flip .lh-room__copy { order: 1; }
+    }
+  </style>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Перейти к содержимому</a>
+
+<header class="lh-top">
+  <a class="lh-mark" href="#top" aria-label="Maison d’Or — наверх">Maison d’Or</a>
+  <button class="lh-top__btn" type="button" id="lh-menu-open" aria-haspopup="dialog" aria-controls="lh-menu">Меню</button>
+</header>
+
+<dialog class="lh-menu" id="lh-menu" aria-labelledby="lh-menu-title">
+  <div class="lh-menu__in">
+    <h2 class="sr-only" id="lh-menu-title">Меню отеля</h2>
+    <button class="icon-btn lh-menu__close" type="button" id="lh-menu-close" aria-label="Закрыть меню">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <a href="#rooms">Номера</a>
+    <a href="#book">Бронирование</a>
+    <a href="#top">О доме</a>
+    <p class="lh-menu__note">Санкт-Петербург, набережная Мойки, 12 · демо-отель</p>
+  </div>
+</dialog>
+
+<main id="main">
+  <section class="lh-hero" aria-labelledby="lh-title">
+    <span class="lh-hero__over">Бутик-отель · Санкт-Петербург</span>
+    <h1 id="lh-title">Тишина в центре города.</h1>
+    <div class="lh-hero__bar">
+      <div class="lh-hero__cell"><b>Адрес</b><span>набережная Мойки, 12</span></div>
+      <div class="lh-hero__cell"><b>Заезд / выезд</b><span>15:00 / 12:00</span></div>
+      <div class="lh-hero__cell"><b>Номеров</b><span>14</span></div>
+      <a class="btn btn--primary" href="#book">Забронировать</a>
+    </div>
+  </section>
+
+  <section class="lh-rooms" id="rooms" aria-labelledby="lh-rooms-title">
+    <div class="lh-rooms__head">
+      <span class="eyebrow">Номера</span>
+      <h2 id="lh-rooms-title">Каждый номер — отдельная история.</h2>
+    </div>
+
+    <article class="lh-room">
+      <div class="lh-room__plate" role="img" aria-label="Иллюстрация: номер «Ольха» в тёплых золотых тонах с большим окном"><span class="lh-room__num">01</span></div>
+      <div class="lh-room__copy">
+        <h3 class="lh-room__name">Ольха</h3>
+        <p class="lh-room__text">Угловой номер с окнами на Мойку, дубовой отделкой и ванной из натурального камня. 32 м², вид на канал.</p>
+        <span class="lh-room__price">от 28 000 ₽ / ночь · демо</span>
+        <a class="btn btn--secondary" href="#book">Выбрать даты</a>
+      </div>
+    </article>
+
+    <article class="lh-room lh-room--flip">
+      <div class="lh-room__plate lh-room__plate--b" role="img" aria-label="Иллюстрация: номер «Липа» в тёмно-золотых тонах с низким светом"><span class="lh-room__num">02</span></div>
+      <div class="lh-room__copy">
+        <h3 class="lh-room__name">Липа</h3>
+        <p class="lh-room__text">Тихий номер во дворе: библиотека, кресла у камина и мягкий свет. 28 м², окна во внутренний сад.</p>
+        <span class="lh-room__price">от 22 000 ₽ / ночь · демо</span>
+        <a class="btn btn--secondary" href="#book">Выбрать даты</a>
+      </div>
+    </article>
+  </section>
+
+  <section class="lh-book" id="book" aria-labelledby="lh-book-title">
+    <div class="lh-book__in">
+      <div>
+        <h2 id="lh-book-title">Забронировать номер</h2>
+        <p>Это демо-страница: форма проверяет поля, но ничего не отправляет и не бронирует.</p>
+      </div>
+      <form id="lh-book-form" novalidate>
+        <div class="field">
+          <label for="lh-in">Заезд</label>
+          <input class="input" id="lh-in" name="checkin" type="date" required>
+        </div>
+        <div class="field">
+          <label for="lh-out">Выезд</label>
+          <input class="input" id="lh-out" name="checkout" type="date" required>
+        </div>
+        <button class="btn btn--primary" type="submit">Забронировать</button>
+        <p class="form-note" id="lh-book-note" role="status" aria-live="polite">Выберите даты — покажем, что свободно.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="lh-foot">
+  <span>© 2026 Maison d’Or — вымышленный отель</span>
+  <span>nineweb-skill · вид: полноэкранная сцена · <a href="../templates/index.html">атлас видов</a></span>
+</footer>
+
+<script src="../assets/app.js" defer></script>
+<script>
+(() => {
+  'use strict';
+  const menu = document.getElementById('lh-menu');
+  const open = document.getElementById('lh-menu-open');
+  const close = document.getElementById('lh-menu-close');
+  if (menu && open && typeof menu.showModal === 'function') {
+    open.addEventListener('click', () => menu.showModal());
+    if (close) close.addEventListener('click', () => menu.close());
+    menu.addEventListener('click', (e) => { if (e.target === menu) menu.close(); });
+    menu.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener('click', () => menu.close()));
+  }
+  const form = document.getElementById('lh-book-form');
+  const note = document.getElementById('lh-book-note');
+  if (form && note) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      note.textContent = 'Демо: даты приняты, но номер не забронирован.';
+    });
+  }
+})();
+</script>
+</body>
+</html>

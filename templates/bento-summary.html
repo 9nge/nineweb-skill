@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="ru" data-style="apple" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Сводка — личная панель дня</title>
+  <meta name="description" content="«Сводка» — вымышленная личная панель: честный плотный bento-дашборд с плитками разных размеров — расписание, задачи, бюджет, фокус, плеер и карта.">
+  <!-- ПАСПОРТ СТРАНИЦЫ · nineweb-skill
+       Н1 навигация: top-bar (бренд, поиск, иконка-колокол, аватар)
+       Н2 первый экран: bento-dashboard (герой = плотная bento-сводка)
+       Н3 сетка: dense-bento, 12 колонок, grid-auto-flow: dense, плитки 6×2 / 3×2 / 4 / 3 / 2
+       Н4 типографика: светлый гротеск темы bento, короткие подписи, цифры крупно
+       Н5 ритм: air-bands + плавное появление плиток
+       Н6 материал: colored-tiles + soft-shadow (белые и цветные плитки)
+       Н7 движение: reveal (лёгкий подъём), hover-shift на плитках -->
+  <link rel="stylesheet" href="../assets/tokens.css">
+  <link rel="stylesheet" href="../assets/themes.css">
+  <link rel="stylesheet" href="../assets/glass.css">
+  <link rel="stylesheet" href="../assets/patterns.css">
+  <link rel="stylesheet" href="../assets/apple-skin.css">
+  <style>
+    /* Вид 01 · Bento Summary — плотная сводка дня */
+    .bs-top { position: sticky; top: 0; z-index: 20; background: rgba(245, 245, 247, 0.86); -webkit-backdrop-filter: saturate(160%) blur(16px); backdrop-filter: saturate(160%) blur(16px); border-bottom: 1px solid var(--hairline); }
+    .bs-top__in { display: flex; align-items: center; gap: 14px; max-width: 1180px; margin-inline: auto; padding: 12px clamp(16px, 3.5vw, 36px); }
+    .bs-brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.0625rem; letter-spacing: -0.02em; text-decoration: none; color: var(--ink-strong); }
+    .bs-brand__mark { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: var(--ink-strong); color: #fff; font-size: 0.875rem; font-weight: 800; }
+    .bs-search { flex: 1; display: flex; align-items: center; gap: 8px; max-width: 420px; margin-inline: auto; padding: 0 14px; height: 40px; border-radius: 999px; background: #fff; border: 1px solid var(--hairline); color: var(--ink-secondary); }
+    .bs-search svg { width: 16px; height: 16px; flex: none; }
+    .bs-search input { flex: 1; min-width: 0; height: 100%; border: 0; background: transparent; font: inherit; font-size: 0.875rem; color: var(--ink); }
+    .bs-search:focus-within { border-color: var(--ink-strong); }
+    .bs-top__tools { display: flex; align-items: center; gap: 6px; }
+    .bs-avatar { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #ffd166; color: #1d1d1f; font-size: 0.8125rem; font-weight: 700; }
+
+    .bs-main { max-width: 1180px; margin-inline: auto; padding: clamp(22px, 3.4vw, 40px) clamp(16px, 3.5vw, 36px) 48px; }
+    .bs-intro { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: clamp(18px, 2.6vw, 28px); }
+    .bs-intro h1 { margin: 0; font-size: clamp(1.9rem, 4vw, 2.9rem); line-height: 1.04; letter-spacing: -0.035em; font-weight: 700; color: var(--ink-strong); }
+    .bs-intro p { margin: 6px 0 0; color: var(--ink-secondary); font-size: 0.9375rem; }
+    .bs-date { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-secondary); }
+
+    /* --- Плотная bento-сетка --- */
+    .bs-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: 140px; grid-auto-flow: dense; gap: 14px; }
+    .bs-tile { position: relative; display: flex; flex-direction: column; gap: 10px; min-width: 0; overflow: hidden; padding: clamp(16px, 2vw, 22px); border-radius: 28px; background: #fff; border: 1px solid rgba(0, 0, 0, 0.055); box-shadow: 0 1px 0 rgba(0, 0, 0, 0.03), 0 16px 34px -26px rgba(20, 20, 30, 0.28); transition: transform var(--dur-fast) var(--ease-standard), box-shadow var(--dur-fast) var(--ease-standard); }
+    .bs-tile:hover { transform: translateY(-2px); box-shadow: 0 1px 0 rgba(0, 0, 0, 0.03), 0 22px 40px -24px rgba(20, 20, 30, 0.3); }
+    .bs-c2 { grid-column: span 2; }
+    .bs-c3 { grid-column: span 3; }
+    .bs-c4 { grid-column: span 4; }
+    .bs-c6 { grid-column: span 6; }
+    .bs-r2 { grid-row: span 2; }
+    .bs-k { font-size: 0.8125rem; font-weight: 600; color: var(--ink-secondary); letter-spacing: 0.01em; }
+
+    .bs-tile--orange { background: linear-gradient(150deg, #ff8a4c, #ff5a1f); color: #1c0d05; border-color: transparent; }
+    .bs-tile--orange .bs-k { color: rgba(28, 13, 5, 0.72); }
+    .bs-tile--indigo { background: linear-gradient(150deg, #4b4be0, #2b2bb5); color: #fff; border-color: transparent; }
+    .bs-tile--indigo .bs-k { color: rgba(255, 255, 255, 0.78); }
+    .bs-tile--lime { background: #d9f99d; color: #14210a; border-color: transparent; }
+    .bs-tile--lime .bs-k { color: rgba(20, 33, 10, 0.68); }
+    .bs-tile--ink { background: #111114; color: #f5f5f7; border-color: transparent; }
+    .bs-tile--ink .bs-k { color: rgba(245, 245, 247, 0.66); }
+    .bs-tile--sky { background: #dbeafe; color: #0f2350; border-color: transparent; }
+    .bs-tile--sky .bs-k { color: rgba(15, 35, 80, 0.68); }
+
+    /* Сегодня */
+    .bs-day__list { display: grid; gap: 0; margin-top: 2px; }
+    .bs-day__row { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 12px; align-items: baseline; padding: 11px 0; border-top: 1px solid var(--hairline); font-size: 0.9375rem; }
+    .bs-day__time { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--ink-secondary); }
+    .bs-day__what { font-weight: 600; color: var(--ink-strong); }
+    .bs-day__meta { font-size: 0.8125rem; color: var(--ink-secondary); }
+    .bs-day__now { display: inline-flex; margin-left: 8px; padding: 2px 8px; border-radius: 999px; background: #ff6b2c; color: #fff; font-size: 0.6875rem; font-weight: 700; vertical-align: middle; }
+    .bs-day__foot { margin-top: auto; font-size: 0.8125rem; color: var(--ink-secondary); }
+
+    /* Задачи */
+    .bs-tasks__count { font-size: 1.75rem; font-weight: 700; letter-spacing: -0.03em; color: var(--ink-strong); line-height: 1; }
+    .bs-tasks__list { display: grid; gap: 9px; margin: 4px 0 0; padding: 0; list-style: none; font-size: 0.9375rem; }
+    .bs-tasks__list li { display: flex; gap: 9px; align-items: flex-start; color: var(--ink); }
+    .bs-tasks__list li::before { content: ""; flex: none; width: 18px; height: 18px; margin-top: 1px; border-radius: 6px; border: 1.5px solid var(--hairline-strong); background: #fff; }
+    .bs-tasks__list li.is-done { color: var(--ink-secondary); text-decoration: line-through; text-decoration-color: rgba(0, 0, 0, 0.25); }
+    .bs-tasks__list li.is-done::before { border-color: #ff6b2c; background: #ff6b2c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E") center / 12px no-repeat; }
+
+    /* Бюджет */
+    .bs-money__sum { font-size: clamp(1.5rem, 2.4vw, 1.9rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1; color: var(--ink-strong); }
+    .bs-money__bars { display: flex; align-items: flex-end; gap: 5px; height: 46px; margin-top: auto; }
+    .bs-money__bars i { flex: 1; border-radius: 4px 4px 2px 2px; background: #ffd0ba; }
+    .bs-money__bars i:nth-child(1) { height: 34%; } .bs-money__bars i:nth-child(2) { height: 52%; } .bs-money__bars i:nth-child(3) { height: 28%; }
+    .bs-money__bars i:nth-child(4) { height: 66%; } .bs-money__bars i:nth-child(5) { height: 44%; } .bs-money__bars i:nth-child(6) { height: 82%; background: #ff6b2c; } .bs-money__bars i:nth-child(7) { height: 58%; }
+    .bs-money__note { font-size: 0.8125rem; color: var(--ink-secondary); }
+
+    /* Фокус */
+    .bs-focus__ring { position: relative; width: 72px; height: 72px; margin-top: 2px; border-radius: 50%; background: conic-gradient(#ff6b2c 0 62%, rgba(0, 0, 0, 0.08) 62% 100%); display: grid; place-items: center; }
+    .bs-focus__ring::before { content: ""; position: absolute; inset: 8px; border-radius: 50%; background: #fff; }
+    .bs-focus__ring b { position: relative; font-size: 0.875rem; letter-spacing: -0.02em; }
+    .bs-focus__note { margin-top: auto; font-size: 0.8125rem; color: var(--ink-secondary); }
+
+    /* Плеер */
+    .bs-music__row { display: flex; align-items: center; gap: 12px; margin-top: auto; }
+    .bs-music__art { flex: none; width: 64px; height: 64px; border-radius: 16px; background: linear-gradient(135deg, #ffd08a, #ff7fbf 52%, #6d63ff); display: flex; align-items: flex-end; justify-content: center; gap: 3px; padding-bottom: 18px; }
+    .bs-music__art i { width: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.92); }
+    .bs-music__art i:nth-child(1) { height: 10px; } .bs-music__art i:nth-child(2) { height: 18px; } .bs-music__art i:nth-child(3) { height: 13px; }
+    .bs-music__meta { min-width: 0; flex: 1; }
+    .bs-music__title { font-weight: 600; color: var(--ink-strong); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bs-music__artist { font-size: 0.8125rem; color: var(--ink-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bs-music__bar { height: 4px; margin-top: 8px; border-radius: 99px; background: rgba(0, 0, 0, 0.09); overflow: hidden; }
+    .bs-music__bar i { display: block; width: 38%; height: 100%; background: #ff6b2c; border-radius: inherit; }
+
+    /* Погода */
+    .bs-weather__temp { font-size: 2.2rem; font-weight: 700; letter-spacing: -0.04em; line-height: 1; color: var(--ink-strong); }
+    .bs-weather__sky { position: relative; margin-top: auto; width: 42px; height: 22px; }
+    .bs-weather__sky::before { content: ""; position: absolute; left: 0; bottom: 0; width: 42px; height: 16px; border-radius: 99px; background: #9ec5ff; }
+    .bs-weather__sky::after { content: ""; position: absolute; left: 22px; top: 0; width: 14px; height: 14px; border-radius: 50%; background: #ffd166; }
+
+    /* Заметка */
+    .bs-note__text { margin: 0; font-family: var(--font-display); font-size: clamp(1.05rem, 1.8vw, 1.25rem); font-weight: 600; line-height: 1.25; letter-spacing: -0.02em; }
+    .bs-note__date { margin-top: auto; font-size: 0.75rem; font-weight: 600; opacity: 0.7; }
+
+    /* Быстрые действия */
+    .bs-actions__chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+    .bs-actions__chips span { padding: 8px 12px; border-radius: 999px; background: #f1f1f4; font-size: 0.8125rem; font-weight: 600; color: var(--ink); }
+
+    /* Карта */
+    .bs-card__row { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-top: auto; }
+    .bs-card__num { font-family: var(--font-mono); font-size: 0.9375rem; letter-spacing: 0.1em; color: #f5f5f7; }
+    .bs-card__bal { text-align: right; }
+    .bs-card__bal b { display: block; font-size: 1.5rem; letter-spacing: -0.03em; line-height: 1; }
+    .bs-card__bal span { font-size: 0.75rem; color: rgba(245, 245, 247, 0.66); }
+    .bs-card__chip { width: 34px; height: 24px; border-radius: 6px; background: linear-gradient(135deg, #f7e08a, #c8a452); margin-top: 2px; }
+
+    /* Неделя */
+    .bs-week__cols { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; align-items: end; height: 100%; margin-top: 4px; }
+    .bs-week__day { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; height: 100%; font-size: 0.6875rem; color: var(--ink-secondary); }
+    .bs-week__day i { display: block; width: 100%; max-width: 22px; border-radius: 6px; background: #cfe0ff; }
+    .bs-week__day:nth-child(1) i { height: 46%; } .bs-week__day:nth-child(2) i { height: 62%; } .bs-week__day:nth-child(3) i { height: 38%; }
+    .bs-week__day:nth-child(4) i { height: 74%; } .bs-week__day:nth-child(5) i { height: 54%; } .bs-week__day:nth-child(6) i { height: 88%; background: #4b4be0; }
+    .bs-week__day:nth-child(7) i { height: 30%; }
+
+    .bs-foot { max-width: 1180px; margin-inline: auto; padding: 18px clamp(16px, 3.5vw, 36px) 36px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 0.8125rem; color: var(--ink-secondary); border-top: 1px solid var(--hairline); }
+    .bs-foot a { color: inherit; }
+
+    @media (max-width: 900px) {
+      .bs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(140px, auto); }
+      .bs-tile { grid-column: span 1; grid-row: auto; border-radius: 24px; }
+      .bs-day, .bs-music, .bs-card, .bs-week, .bs-tasks { grid-column: span 2; }
+      .bs-day .bs-day__row { grid-template-columns: 46px minmax(0, 1fr); }
+      .bs-day__meta { grid-column: 2; }
+      .bs-search { display: none; }
+      .bs-top__in { justify-content: space-between; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .bs-tile { transition: none; }
+    }
+  </style>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Перейти к содержимому</a>
+
+<header class="bs-top">
+  <div class="bs-top__in">
+    <a class="bs-brand" href="#top" aria-label="Сводка — наверх">
+      <span class="bs-brand__mark" aria-hidden="true">С</span>
+      Сводка
+    </a>
+    <label class="bs-search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
+      <input type="search" placeholder="Найти задачу, заметку, платёж" aria-label="Поиск по сводке">
+    </label>
+    <div class="bs-top__tools">
+      <button class="icon-btn" type="button" aria-label="Уведомления">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="20" height="20"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15L6 16z"/><path d="M10 20h4"/></svg>
+      </button>
+      <span class="bs-avatar" aria-hidden="true">Н</span>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="bs-main">
+  <div class="bs-intro">
+    <div>
+      <h1>Доброе утро, Ника.</h1>
+      <p>Четыре встречи, три задачи и один свободный вечер.</p>
+    </div>
+    <span class="bs-date">пт · 26 декабря</span>
+  </div>
+
+  <section class="bs-grid" id="today" aria-label="Сводка на сегодня">
+    <!-- Сегодня -->
+    <article class="bs-tile bs-day bs-c6 bs-r2 reveal">
+      <span class="bs-k">Сегодня</span>
+      <div class="bs-day__list">
+        <div class="bs-day__row">
+          <span class="bs-day__time">10:00</span>
+          <span class="bs-day__what">Дизайн-ревью<span class="bs-day__now">сейчас</span></span>
+          <span class="bs-day__meta">45 мин · переговорная</span>
+        </div>
+        <div class="bs-day__row">
+          <span class="bs-day__time">13:30</span>
+          <span class="bs-day__what">Обед с командой</span>
+          <span class="bs-day__meta">кафе «Каштан»</span>
+        </div>
+        <div class="bs-day__row">
+          <span class="bs-day__time">16:00</span>
+          <span class="bs-day__what">Созвон с клиентом</span>
+          <span class="bs-day__meta">30 мин · онлайн</span>
+        </div>
+        <div class="bs-day__row">
+          <span class="bs-day__time">19:30</span>
+          <span class="bs-day__what">Пешая прогулка</span>
+          <span class="bs-day__meta">40 мин</span>
+        </div>
+      </div>
+      <p class="bs-day__foot">Свободное окно: 14:30–16:00 — хорошее время для глубокой работы.</p>
+    </article>
+
+    <!-- Задачи -->
+    <article class="bs-tile bs-tasks bs-c3 bs-r2 reveal" style="--reveal-delay: 60ms;">
+      <span class="bs-k">Задачи</span>
+      <span class="bs-tasks__count">2 из 5</span>
+      <ul class="bs-tasks__list">
+        <li class="is-done">Отправить макет в печать</li>
+        <li class="is-done">Сверить счёт за декабрь</li>
+        <li>Позвонить в мастерскую</li>
+        <li>Ответить на письмо Орловых</li>
+        <li>Купить билеты на субботу</li>
+      </ul>
+    </article>
+
+    <!-- Бюджет -->
+    <article class="bs-tile bs-money bs-c3 reveal" style="--reveal-delay: 90ms;">
+      <span class="bs-k">Бюджет на месяц</span>
+      <span class="bs-money__sum">42 300 ₽</span>
+      <div class="bs-money__bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <span class="bs-money__note">из 60 000 ₽ · осталось 5 дней</span>
+    </article>
+
+    <!-- Фокус -->
+    <article class="bs-tile bs-focus bs-c3 reveal" style="--reveal-delay: 120ms;">
+      <span class="bs-k">Фокус</span>
+      <div class="bs-focus__ring" role="img" aria-label="Кольцо прогресса: 62 процента, два часа пятнадцать минут"><b>62%</b></div>
+      <span class="bs-focus__note">2 ч 15 м · 4 сессии подряд</span>
+    </article>
+
+    <!-- Плеер -->
+    <article class="bs-tile bs-music bs-c4 reveal" style="--reveal-delay: 150ms;">
+      <span class="bs-k">Сейчас играет</span>
+      <div class="bs-music__row">
+        <span class="bs-music__art" aria-hidden="true"><i></i><i></i><i></i></span>
+        <div class="bs-music__meta">
+          <div class="bs-music__title">Ночной бриз</div>
+          <div class="bs-music__artist">AURA Mix · Фокус</div>
+          <div class="bs-music__bar" aria-hidden="true"><i></i></div>
+        </div>
+        <button class="icon-btn" type="button" aria-label="Пауза">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>
+        </button>
+      </div>
+    </article>
+
+    <!-- Погода -->
+    <article class="bs-tile bs-weather bs-c2 bs-tile--sky reveal" style="--reveal-delay: 180ms;">
+      <span class="bs-k">Погода</span>
+      <span class="bs-weather__temp">+4°</span>
+      <span class="bs-weather__sky" aria-hidden="true"></span>
+      <span class="bs-k">Мокрый снег</span>
+    </article>
+
+    <!-- Заметка -->
+    <article class="bs-tile bs-note bs-c3 bs-tile--lime reveal" style="--reveal-delay: 210ms;">
+      <span class="bs-k">Заметка</span>
+      <p class="bs-note__text">Забрать постер из мастерской до семи.</p>
+      <span class="bs-note__date">вт, 24 декабря</span>
+    </article>
+
+    <!-- Быстрые действия -->
+    <article class="bs-tile bs-actions bs-c3 reveal" style="--reveal-delay: 240ms;">
+      <span class="bs-k">Быстрый ввод</span>
+      <div class="bs-actions__chips">
+        <span>Задача</span><span>Расход</span><span>Заметка</span><span>Идея</span>
+      </div>
+    </article>
+
+    <!-- Карта -->
+    <article class="bs-tile bs-card bs-c6 bs-tile--ink reveal" style="--reveal-delay: 270ms;">
+      <span class="bs-k">Карта «Сводка»</span>
+      <span class="bs-card__chip" aria-hidden="true"></span>
+      <div class="bs-card__row">
+        <span class="bs-card__num">•••• 2408</span>
+        <span class="bs-card__bal"><b>42 300 ₽</b><span>до 12 / 29</span></span>
+      </div>
+    </article>
+
+    <!-- Неделя -->
+    <article class="bs-tile bs-week bs-c6 reveal" style="--reveal-delay: 300ms;">
+      <span class="bs-k">Неделя · время в фокусе</span>
+      <div class="bs-week__cols" role="img" aria-label="Столбчатая диаграмма: в субботу больше всего времени в фокусе">
+        <span class="bs-week__day"><i></i>пн</span>
+        <span class="bs-week__day"><i></i>вт</span>
+        <span class="bs-week__day"><i></i>ср</span>
+        <span class="bs-week__day"><i></i>чт</span>
+        <span class="bs-week__day"><i></i>пт</span>
+        <span class="bs-week__day"><i></i>сб</span>
+        <span class="bs-week__day"><i></i>вс</span>
+      </div>
+    </article>
+  </section>
+</main>
+
+<footer class="bs-foot">
+  <span>© 2026 «Сводка» — вымышленный продукт. Демо-данные.</span>
+  <span>nineweb-skill · вид: bento-дашборд · <a href="../templates/index.html">атлас видов</a></span>
+</footer>
+
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

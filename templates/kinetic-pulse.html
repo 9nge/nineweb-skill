@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ru" data-style="apple" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ПУЛЬС — студия моушн-дизайна</title>
+  <meta name="description" content="ПУЛЬС — вымышленная студия моушн-дизайна. Шаблон-образец в тёмном стиле Apple: вертикальная навигация у левого края, постерная типографика на весь экран, лаймовая полоса-манифест.">
+  <!-- ПАСПОРТ СТРАНИЦЫ · nineweb-skill
+       Н1 навигация: edge-vertical (вертикальная надпись-рейка у левого края) + CTA в правом верхнем углу
+       Н2 первый экран: poster-type (огромная постерная типографика на 100svh)
+       Н3 сетка: full-bleed-stack (список работ строками, лаймовая полоса, контакт)
+       Н4 типографика: uppercase-poster (Arial Black, 900, трекинг −0.05em)
+       Н5 ритм: ticker-beat + contrast-band (лайм) + воздух
+       Н6 материал: flat-paper (плоско, 0 радиусов, тонкие белые линии)
+       Н7 движение: marquee (тикер), hover-shift (инверсия строк работ) -->
+  <link rel="stylesheet" href="../assets/tokens.css">
+  <link rel="stylesheet" href="../assets/themes.css">
+  <link rel="stylesheet" href="../assets/glass.css">
+  <link rel="stylesheet" href="../assets/patterns.css">
+  <link rel="stylesheet" href="../assets/apple-skin.css">
+  <style>
+    /* Вид 06 · Kinetic Poster — студия ПУЛЬС */
+    .kp-edge { position: fixed; z-index: 20; left: clamp(10px, 1.4vw, 22px); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 26px; writing-mode: vertical-rl; transform-origin: center; }
+    .kp-edge { transform: translateY(-50%) rotate(180deg); }
+    .kp-edge a { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-secondary); text-decoration: none; transition: color var(--dur-fast) var(--ease-standard); }
+    .kp-edge a b { color: var(--accent); font-weight: 700; margin-bottom: 6px; }
+    .kp-edge a:hover { color: var(--ink-strong); }
+    .kp-topcta { position: fixed; z-index: 20; top: clamp(14px, 2vw, 26px); right: clamp(14px, 2.4vw, 32px); }
+
+    .kp-page { padding-left: clamp(46px, 6vw, 96px); }
+    .kp-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 18px; padding: clamp(18px, 2.4vw, 28px) clamp(18px, 3vw, 44px) 0; font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-secondary); }
+
+    .kp-hero { display: flex; flex-direction: column; justify-content: flex-end; min-height: calc(100svh - 46px); padding: clamp(18px, 3vw, 40px) clamp(18px, 3vw, 44px) 0; }
+    .kp-display { margin: 0; font-family: var(--font-display); font-size: clamp(3.4rem, 15.6vw, 14.5rem); font-weight: 900; line-height: 0.82; letter-spacing: -0.055em; text-transform: uppercase; color: var(--ink-strong); }
+    .kp-display span { display: block; }
+    .kp-display .kp-outline { color: transparent; -webkit-text-stroke: 2px var(--accent); }
+    .kp-hero__row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 32px; padding: 22px 0 18px; border-top: 2px solid var(--ink-strong); margin-top: clamp(22px, 3vw, 40px); }
+    .kp-hero__row p { margin: 0; max-width: 38ch; font-size: 1.0625rem; line-height: 1.45; color: var(--ink-secondary); }
+    .kp-scroll { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+
+    .kp-works { border-top: 2px solid var(--ink-strong); }
+    .kp-work { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto auto; gap: 12px 22px; align-items: baseline; padding: clamp(16px, 2.4vw, 28px) clamp(18px, 3vw, 44px); border-bottom: 1px solid var(--hairline); text-decoration: none; color: var(--ink-strong); transition: background-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard); }
+    .kp-work:hover, .kp-work:focus-visible { background: var(--accent); color: #0b0b0b; }
+    .kp-work:hover .kp-work__cat, .kp-work:hover .kp-work__year { color: #0b0b0b; }
+    .kp-work__num { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--accent); }
+    .kp-work:hover .kp-work__num { color: #0b0b0b; }
+    .kp-work__name { font-family: var(--font-display); font-size: clamp(1.7rem, 5.4vw, 4.6rem); line-height: 0.86; letter-spacing: -0.045em; text-transform: uppercase; font-weight: 900; }
+    .kp-work__cat, .kp-work__year { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-secondary); }
+
+    .kp-lime { background: var(--accent); color: #0b0b0b; padding: clamp(34px, 5vw, 72px) clamp(18px, 3vw, 44px); }
+    .kp-lime blockquote { margin: 0; max-width: 22ch; font-family: var(--font-display); font-size: clamp(1.9rem, 5.2vw, 4.6rem); line-height: 0.92; letter-spacing: -0.04em; text-transform: uppercase; font-weight: 900; }
+    .kp-lime p { margin: 18px 0 0; max-width: 46ch; font-size: 1rem; line-height: 1.5; color: rgba(11, 11, 11, 0.78); }
+
+    .kp-about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(20px, 4vw, 64px); padding: clamp(34px, 4.6vw, 64px) clamp(18px, 3vw, 44px); border-bottom: 2px solid var(--ink-strong); }
+    .kp-about h2 { margin: 0 0 14px; font-family: var(--font-display); font-size: clamp(1.8rem, 4vw, 3.4rem); line-height: 0.88; text-transform: uppercase; letter-spacing: -0.04em; font-weight: 900; }
+    .kp-about p { margin: 0; color: var(--ink-secondary); line-height: 1.55; max-width: 42ch; }
+    .kp-team { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 0; }
+    .kp-team li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--hairline); font-size: 0.9375rem; }
+    .kp-team span:last-child { font-family: var(--font-mono); font-size: 0.75rem; color: var(--ink-secondary); text-transform: uppercase; letter-spacing: 0.06em; }
+
+    .kp-contact { padding: clamp(34px, 5vw, 80px) clamp(18px, 3vw, 44px) clamp(26px, 3vw, 44px); }
+    .kp-contact .kp-mail { display: inline-block; font-family: var(--font-display); font-size: clamp(1.7rem, 6vw, 5rem); line-height: 0.9; letter-spacing: -0.045em; text-transform: uppercase; font-weight: 900; color: var(--ink-strong); text-decoration: none; border-bottom: 4px solid var(--accent); overflow-wrap: anywhere; }
+    .kp-contact .kp-mail:hover { color: var(--accent); }
+
+    .kp-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; padding: 16px clamp(18px, 3vw, 44px) 26px; border-top: 1px solid var(--hairline); font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-secondary); }
+    .kp-foot a { color: inherit; }
+
+    @media (max-width: 780px) {
+      .kp-edge { position: static; transform: none; writing-mode: horizontal-tb; flex-direction: row; flex-wrap: wrap; gap: 14px; padding: 14px clamp(18px, 3vw, 44px) 0; }
+      .kp-edge a b { margin-bottom: 0; margin-right: 5px; }
+      .kp-page { padding-left: 18px; }
+      .kp-topcta { position: static; padding: 12px 18px 0; }
+      .kp-work { grid-template-columns: 40px minmax(0, 1fr); }
+      .kp-work__cat, .kp-work__year { grid-column: 2; }
+      .kp-about { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .kp-work, .kp-edge a { transition: none; }
+    }
+  </style>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Перейти к содержимому</a>
+
+<nav class="kp-edge" aria-label="Разделы">
+  <a href="#works"><b>01</b> Работы</a>
+  <a href="#approach"><b>02</b> Подход</a>
+  <a href="#contact"><b>03</b> Контакт</a>
+</nav>
+<a class="btn btn--primary btn--sm kp-topcta" href="#contact">Начать проект</a>
+
+<div class="kp-page">
+  <main id="main">
+    <section class="kp-hero" aria-labelledby="kp-title">
+      <h1 class="kp-display" id="kp-title">
+        <span>Движение</span>
+        <span class="kp-outline">как язык.</span>
+      </h1>
+      <div class="kp-hero__row">
+        <p>Студия моушн-дизайна «ПУЛЬС». Делаем айдентику, титры и промо, которые запоминаются с первого кадра. Москва, с 2017 года.</p>
+        <span class="kp-scroll" aria-hidden="true">Листайте ↓</span>
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track"><span>МОУШН</span><span>//</span><span>БРЕНДИНГ</span><span>//</span><span>3D</span><span>//</span><span>ТИТРЫ</span><span>//</span><span>ЗВУК</span><span>//</span></div>
+      <div class="ticker__track"><span>МОУШН</span><span>//</span><span>БРЕНДИНГ</span><span>//</span><span>3D</span><span>//</span><span>ТИТРЫ</span><span>//</span><span>ЗВУК</span><span>//</span></div>
+    </div>
+
+    <section class="kp-works" id="works" aria-labelledby="kp-works-title">
+      <h2 class="sr-only" id="kp-works-title">Избранные работы</h2>
+      <a class="kp-work" href="#contact">
+        <span class="kp-work__num">01</span>
+        <span class="kp-work__name">Звук как знак</span>
+        <span class="kp-work__cat">Айдентика</span>
+        <span class="kp-work__year">2026</span>
+      </a>
+      <a class="kp-work" href="#contact">
+        <span class="kp-work__num">02</span>
+        <span class="kp-work__name">Пламя в кадре</span>
+        <span class="kp-work__cat">Трейлер</span>
+        <span class="kp-work__year">2025</span>
+      </a>
+      <a class="kp-work" href="#contact">
+        <span class="kp-work__num">03</span>
+        <span class="kp-work__name">Тихий океан</span>
+        <span class="kp-work__cat">3D-среда</span>
+        <span class="kp-work__year">2025</span>
+      </a>
+      <a class="kp-work" href="#contact">
+        <span class="kp-work__num">04</span>
+        <span class="kp-work__name">Ночь плёнки</span>
+        <span class="kp-work__cat">Титры</span>
+        <span class="kp-work__year">2024</span>
+      </a>
+    </section>
+
+    <section class="kp-lime" id="approach" aria-labelledby="kp-approach-title">
+      <blockquote id="kp-approach-title">«Скорость — это форма уважения к зрителю».</blockquote>
+      <p>Мы не растягиваем сюжет на минуту, если он укладывается в двадцать секунд. Каждый кадр обязан двигать смысл вперёд. Демо-манифест студии.</p>
+    </section>
+
+    <section class="kp-about" aria-labelledby="kp-team-title">
+      <div>
+        <h2 id="kp-team-title">Пять человек и много шума.</h2>
+        <p>Собираем команду под проект: креативный директор, моушн-дизайнер, 3D-художник, звукорежиссёр.</p>
+      </div>
+      <ul class="kp-team">
+        <li><span>Ника Орлова</span><span>Креативный директор</span></li>
+        <li><span>Марк Литвин</span><span>Моушн-дизайн</span></li>
+        <li><span>Тимур Ким</span><span>3D и свет</span></li>
+        <li><span>Лена Вагнер</span><span>Звук и ритм</span></li>
+      </ul>
+    </section>
+
+    <section class="kp-contact" id="contact" aria-labelledby="kp-contact-title">
+      <h2 class="sr-only" id="kp-contact-title">Контакты</h2>
+      <span class="kp-scroll" style="display: block; margin-bottom: 14px;">Новый проект</span>
+      <a class="kp-mail" href="mailto:hello@pulse-studio.example">hello@pulse-studio.example</a>
+      <p class="caption" style="margin-top: 14px;">Демо-страница студии: письмо не отправится.</p>
+    </section>
+  </main>
+
+  <footer class="kp-foot">
+    <span>© 2026 Студия «ПУЛЬС» — вымышленная студия</span>
+    <span>nineweb-skill · вид: кинетический постер · <a href="../templates/index.html">атлас видов</a></span>
+  </footer>
+</div>
+
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

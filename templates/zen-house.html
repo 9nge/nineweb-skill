@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ru" data-style="apple" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Тихий дом — архитектурное бюро</title>
+  <meta name="description" content="Тихий дом — вымышленное архитектурное бюро. Шаблон-образец в стиле Apple: без верхней шапки, вертикальный индекс по краям, плиты-проекты с подписями-номерами и много воздуха.">
+  <!-- ПАСПОРТ СТРАНИЦЫ · nineweb-skill
+       Н1 навигация: index-only (вертикальное имя слева + номера разделов справа, без шапки)
+       Н2 первый экран: plates (почти пустой лист: плита проекта и подпись-индекс)
+       Н3 сетка: plate-gallery (чередующиеся плиты с подписями)
+       Н4 типографика: serif-zen (тонкие серифы, разреженные капс-подписи)
+       Н5 ритм: air-bands + hairline-подписи
+       Н6 материал: flat-paper (плоско, без теней)
+       Н7 движение: без анимаций — тишина -->
+  <link rel="stylesheet" href="../assets/tokens.css">
+  <link rel="stylesheet" href="../assets/themes.css">
+  <link rel="stylesheet" href="../assets/glass.css">
+  <link rel="stylesheet" href="../assets/patterns.css">
+  <link rel="stylesheet" href="../assets/apple-skin.css">
+  <style>
+    /* Вид 09 · Zen Plates — архитектурное бюро «Тихий дом» */
+    .zh-name { position: fixed; left: clamp(14px, 2vw, 30px); top: 50%; transform: translateY(-50%); writing-mode: vertical-rl; font-size: 0.75rem; letter-spacing: 0.34em; text-transform: uppercase; color: var(--ink); text-decoration: none; }
+    .zh-index { position: fixed; right: clamp(14px, 2vw, 30px); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; align-items: flex-end; gap: 16px; font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.1em; }
+    .zh-index a { color: var(--ink-secondary); text-decoration: none; }
+    .zh-index a:hover { color: var(--accent); }
+
+    .zh-page { max-width: 960px; margin-inline: auto; padding: clamp(46px, 8vw, 120px) clamp(40px, 8vw, 96px) clamp(40px, 6vw, 80px); }
+    .zh-hero { padding-bottom: clamp(40px, 7vw, 96px); }
+    .zh-hero__cap { font-size: 0.75rem; letter-spacing: 0.26em; text-transform: uppercase; color: var(--ink-secondary); }
+    .zh-hero h1 { margin: 18px 0 0; font-family: var(--font-display); font-size: clamp(2.6rem, 6.4vw, 4.9rem); font-weight: 400; line-height: 1.04; letter-spacing: -0.02em; color: var(--ink-strong); max-width: 14ch; }
+    .zh-hero p { margin: 22px 0 0; font-size: 1.0625rem; line-height: 1.65; color: var(--ink-secondary); max-width: 44ch; }
+
+    .zh-plates { display: flex; flex-direction: column; gap: clamp(44px, 8vw, 110px); }
+    .zh-plate { display: grid; gap: 12px; }
+    .zh-plate--right { justify-items: end; }
+    .zh-plate__visual { width: 100%; aspect-ratio: 16 / 9; overflow: hidden; position: relative; background: linear-gradient(160deg, #e9e4d8, #d8d2c2); }
+    .zh-plate--right .zh-plate__visual { width: 82%; }
+    .zh-plate--left .zh-plate__visual { width: 82%; }
+    .zh-plate__visual::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255, 255, 255, 0.35), transparent 40%), repeating-linear-gradient(90deg, rgba(34, 34, 31, 0.1) 0 1px, transparent 1px 120px); }
+    .zh-plate__visual::after { content: ""; position: absolute; left: 16%; right: 16%; bottom: 0; height: 46%; background: #f4f2ec; clip-path: polygon(0 100%, 0 30%, 18% 30%, 18% 12%, 54% 12%, 54% 30%, 100% 34%, 100% 100%); opacity: 0.92; }
+    .zh-plate--b .zh-plate__visual { background: linear-gradient(160deg, #dfe3dc, #c6cfc3); }
+    .zh-plate--c .zh-plate__visual { background: linear-gradient(160deg, #e6dfd3, #cdbfa8); }
+    .zh-plate__cap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 18px; width: 82%; padding-top: 10px; border-top: 1px solid var(--hairline-strong); font-size: 0.8125rem; color: var(--ink-secondary); }
+    .zh-plate__cap b { font-weight: 600; color: var(--ink-strong); }
+    .zh-plate__cap span:first-child { font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.1em; color: var(--accent); }
+
+    .zh-phil { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(22px, 4vw, 56px); padding: clamp(44px, 6vw, 84px) 0; border-top: 1px solid var(--hairline-strong); }
+    .zh-phil h2 { margin: 0; font-family: var(--font-display); font-size: clamp(1.8rem, 3.4vw, 2.7rem); font-weight: 400; line-height: 1.1; color: var(--ink-strong); max-width: 12ch; }
+    .zh-phil__rows { display: grid; gap: 18px; }
+    .zh-phil__row { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 14px; align-items: baseline; }
+    .zh-phil__row span:first-child { font-family: var(--font-mono); font-size: 0.6875rem; color: var(--ink-tertiary); }
+    .zh-phil__row p { margin: 0; line-height: 1.65; color: var(--ink-secondary); max-width: 46ch; }
+
+    .zh-contact { padding: clamp(36px, 5vw, 68px) 0 clamp(20px, 3vw, 36px); border-top: 1px solid var(--hairline-strong); }
+    .zh-contact h2 { margin: 0 0 14px; font-size: 0.75rem; letter-spacing: 0.26em; text-transform: uppercase; color: var(--ink-secondary); font-weight: 500; }
+    .zh-contact a.zh-mail { font-family: var(--font-display); font-size: clamp(1.5rem, 3.4vw, 2.6rem); color: var(--ink-strong); text-decoration: none; border-bottom: 1px solid var(--ink-strong); overflow-wrap: anywhere; }
+    .zh-contact a.zh-mail:hover { color: var(--accent); border-color: var(--accent); }
+    .zh-contact p { margin: 14px 0 0; color: var(--ink-secondary); font-size: 0.9375rem; line-height: 1.6; }
+
+    .zh-foot { max-width: 960px; margin-inline: auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; padding: 16px clamp(40px, 8vw, 96px) 30px; border-top: 1px solid var(--hairline); font-size: 0.6875rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-secondary); }
+    .zh-foot a { color: inherit; }
+
+    @media (max-width: 760px) {
+      .zh-name, .zh-index { position: static; transform: none; writing-mode: horizontal-tb; }
+      .zh-name { display: block; padding: 16px 20px 0; font-size: 0.6875rem; }
+      .zh-index { flex-direction: row; align-items: center; gap: 16px; padding: 8px 20px 0; }
+      .zh-page { padding: 28px 20px 40px; }
+      .zh-plate--right .zh-plate__visual, .zh-plate--left .zh-plate__visual, .zh-plate__cap { width: 100%; }
+      .zh-plate--right { justify-items: start; }
+      .zh-phil { grid-template-columns: minmax(0, 1fr); }
+      .zh-foot { padding: 16px 20px 28px; }
+    }
+  </style>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Перейти к содержимому</a>
+<a class="zh-name" href="#top" aria-label="Тихий дом — наверх">Тихий дом</a>
+<nav class="zh-index" aria-label="Разделы">
+  <a href="#plates">01</a>
+  <a href="#philosophy">02</a>
+  <a href="#contact">03</a>
+</nav>
+
+<main id="main" class="zh-page">
+  <section class="zh-hero" aria-labelledby="zh-title">
+    <span class="zh-hero__cap">Архитектурное бюро · с 2011</span>
+    <h1 id="zh-title">Дом, который молчит.</h1>
+    <p>Проектируем частные дома и небольшие общественные пространства. Дом начинается не с фасада, а с вида из окна и времени суток.</p>
+  </section>
+
+  <section class="zh-plates" id="plates" aria-label="Проекты">
+    <figure class="zh-plate zh-plate--left" style="margin: 0;">
+      <div class="zh-plate__visual" role="img" aria-label="Иллюстрация-плита: дом у озера, прямоугольный силуэт и линия воды"></div>
+      <figcaption class="zh-plate__cap"><span>01</span><b>Дом у озера</b><span>Карелия · 2025 · 180 м²</span></figcaption>
+    </figure>
+    <figure class="zh-plate zh-plate--right zh-plate--b" style="margin: 0;">
+      <div class="zh-plate__visual" role="img" aria-label="Иллюстрация-плита: дом в лесу, выступающий объем"></div>
+      <figcaption class="zh-plate__cap"><span>02</span><b>Дом в лесу</b><span>Подмосковье · 2024 · 140 м²</span></figcaption>
+    </figure>
+    <figure class="zh-plate zh-plate--left zh-plate--c" style="margin: 0;">
+      <div class="zh-plate__visual" role="img" aria-label="Иллюстрация-плита: чайный павильон с низкой кровлей"></div>
+      <figcaption class="zh-plate__cap"><span>03</span><b>Чайный павильон</b><span>Суздаль · 2023 · 60 м²</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="zh-phil" id="philosophy" aria-labelledby="zh-phil-title">
+    <h2 id="zh-phil-title">Три правила бюро.</h2>
+    <div class="zh-phil__rows">
+      <div class="zh-phil__row"><span>01</span><p>Дом смотрит на двор, а не на дорогу. Свет утром и вечером важнее парадного фасада.</p></div>
+      <div class="zh-phil__row"><span>02</span><p>Три материала, не больше: дерево, камень, штукатурка. Плоско, спокойно, без декора.</p></div>
+      <div class="zh-phil__row"><span>03</span><p>Тишина проектируется: тамбур, толстые стены, окна в сад.</p></div>
+    </div>
+  </section>
+
+  <section class="zh-contact" id="contact" aria-labelledby="zh-contact-title">
+    <h2 id="zh-contact-title">Начать разговор</h2>
+    <a class="zh-mail" href="mailto:hello@quiet-house.example">hello@quiet-house.example</a>
+    <p>Москва, Трёхгорная, 8 · демо-бюро. Это демо-страница: письма не отправляются.</p>
+  </section>
+</main>
+
+<footer class="zh-foot">
+  <span>© 2026 «Тихий дом» — вымышленное бюро</span>
+  <span>nineweb-skill · вид: плиты и вертикальный индекс · <a href="../templates/index.html">атлас видов</a></span>
+</footer>
+
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

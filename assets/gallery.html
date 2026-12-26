@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apple Web Design — живая галерея компонентов</title>
+  <meta name="description" content="Живая галерея токенов и компонентов навыка nineweb-skill: цвет, типографика, формы, Liquid Glass, кнопки, элементы управления, таблицы и диалоги.">
+  <link rel="stylesheet" href="tokens.css">
+  <style>
+    /* Галерея — витрина токенов и компонентов. Общие стили — в tokens.css. */
+    .gallery-head { padding-block: clamp(40px, 6vw, 72px) clamp(28px, 4vw, 48px); }
+    .gallery-head .display { font-size: clamp(2.5rem, 6.4vw, 4.75rem); }
+    .g-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .g-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 3vw, 32px); }
+    .g-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 24px); }
+    .g-grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .g-label { font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-secondary); margin-bottom: 16px; }
+    .g-note { font-size: 0.8125rem; color: var(--ink-secondary); margin-top: 12px; max-width: 68ch; }
+    .g-stack { display: flex; flex-direction: column; gap: clamp(28px, 4vw, 44px); }
+    .g-item { display: flex; flex-direction: column; gap: 12px; }
+
+    /* Swatches */
+    .swatch { display: flex; flex-direction: column; gap: 8px; }
+    .swatch__chip { height: 68px; border-radius: 18px; border: 1px solid var(--hairline); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18); }
+    .swatch__name { font-size: 0.9375rem; font-weight: 600; color: var(--ink-strong); }
+    .swatch__token { font-family: var(--font-mono); font-size: 0.75rem; color: var(--ink-secondary); word-break: break-word; }
+
+    /* Type specimen */
+    .type-specimen { display: flex; flex-direction: column; gap: 14px; padding-bottom: 32px; border-bottom: 1px solid var(--hairline-strong); margin-bottom: 8px; }
+    .type-specimen p { color: var(--ink-strong); }
+    .type-row { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 24px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid var(--hairline); }
+    .type-row__label { font-family: var(--font-mono); font-size: 0.75rem; color: var(--ink-secondary); }
+
+    /* Shape & elevation */
+    .radius-demo { width: 86px; height: 64px; display: grid; place-items: center; background: var(--surface); border: 1px solid var(--hairline); font-family: var(--font-mono); font-size: 0.6875rem; color: var(--ink-secondary); }
+    .shadow-demo { width: 128px; height: 86px; display: grid; place-items: center; border-radius: 18px; background: var(--surface); font-family: var(--font-mono); font-size: 0.6875rem; color: var(--ink-secondary); }
+
+    /* Glass demo cards */
+    .glass-demo { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 210px; padding: 18px; border-radius: 26px; overflow: hidden; }
+    .glass-demo--plain { background: var(--band-alt); }
+    .glass-demo--plain p { color: var(--ink-secondary); font-size: 0.8125rem; line-height: 1.45; margin-top: 6px; }
+    .glass-demo--media {
+      background:
+        radial-gradient(80% 100% at 10% 100%, #ffb27a 0%, rgba(255, 178, 122, 0) 55%),
+        radial-gradient(80% 90% at 90% 8%, #6d63ff 0%, rgba(109, 99, 255, 0) 58%),
+        linear-gradient(140deg, #2a1c5e 0%, #8a3d86 48%, #ff9270 100%);
+    }
+    .glass-demo__tag { position: absolute; top: 16px; left: 16px; padding: 8px 14px; font-size: 0.875rem; font-weight: 500; }
+    .glass-demo__row { display: flex; align-items: center; gap: 8px; color: #fff; }
+    .glass-demo__play { display: inline-grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: rgba(255, 255, 255, 0.94); color: #1d1d1f; }
+    .glass-demo--dark { color-scheme: dark; background: #000000; }
+    .glass-demo--dark p { color: #a1a1a6; font-size: 0.8125rem; line-height: 1.45; margin-top: 6px; }
+
+    /* Button surfaces */
+    .btn-surface { padding: 20px; border-radius: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .btn-surface--light { background: var(--band-alt); }
+    .btn-surface--media { background: linear-gradient(135deg, #ffb27a 0%, #d46bc0 46%, #4a5bd6 100%); }
+    .btn-surface--dark { color-scheme: dark; background: #000000; }
+
+    /* Fields */
+    .demo-form { display: grid; gap: 16px; max-width: 420px; }
+    .demo-form__row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+
+    @media (max-width: 820px) {
+      .g-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .g-grid-3 { grid-template-columns: minmax(0, 1fr); }
+      .g-grid-2 { grid-template-columns: minmax(0, 1fr); }
+      .type-row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+    }
+  </style>
+</head>
+<body>
+<a class="skip-link" href="#main">Перейти к содержанию</a>
+<header class="container gallery-head">
+  <nav class="cluster" aria-label="Навигация по галерее" style="margin-bottom: 28px;">
+    <a class="brand" href="#top" aria-label="Apple Web Design — наверх">
+      <span class="brand__mark" aria-hidden="true">A</span>
+      Apple Web Design
+    </a>
+    <span class="badge push-right"><span class="badge__dot"></span>Живая галерея · v1.0</span>
+  </nav>
+  <div class="stack">
+    <span class="eyebrow">Токены и компоненты</span>
+    <h1 class="display" id="top">Всё, из чего собирается сайт.</h1>
+    <p class="lead">Открытая витрина навыка: цвет, типографика, формы, стекло, кнопки, элементы управления, таблицы и диалоги. Тёмная тема — автоматически или через <code class="mono">data-theme</code>.</p>
+    <div class="cluster">
+      <a class="btn btn--primary" href="#colors">К токенам</a>
+      <a class="btn btn--ghost" href="#controls">К элементам управления <span aria-hidden="true">›</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Цвет -->
+  <section class="band band--alt band--tight" id="colors" aria-labelledby="colors-title">
+    <div class="container">
+      <div class="section-head" style="margin-bottom: 32px;">
+        <span class="eyebrow">01 · Цвет</span>
+        <h2 class="h2" id="colors-title">Нейтральный мир. Один акцент.</h2>
+      </div>
+      <div class="g-grid-4">
+        <div class="swatch"><span class="swatch__chip" style="background: var(--canvas)"></span><span class="swatch__name">Canvas</span><code class="swatch__token">--canvas</code></div>
+        <div class="swatch"><span class="swatch__chip" style="background: var(--band-alt)"></span><span class="swatch__name">Band alt</span><code class="swatch__token">--band-alt</code></div>
+        <div class="swatch"><span class="swatch__chip" style="background: var(--ink)"></span><span class="swatch__name">Ink</span><code class="swatch__token">--ink</code></div>
+        <div class="swatch"><span class="swatch__chip" style="background: var(--ink-secondary)"></span><span class="swatch__name">Ink secondary</span><code class="swatch__token">--ink-secondary</code></div>
+        <div class="swatch"><span class="swatch__chip" style="background: var(--accent)"></span><span class="swatch__name">Accent</span><code class="swatch__token">--accent · #0071e3</code></div>
+        <div class="swatch"><span class="swatch__chip" style="background: var(--link)"></span><span class="swatch__name">Link</span><code class="swatch__token">--link</code></div>
+        <div class="swatch"><span class="swatch__chip" style="background: var(--success)"></span><span class="swatch__name">Success</span><code class="swatch__token">--success</code></div>
+        <div class="swatch"><span class="swatch__chip" style="background: var(--danger)"></span><span class="swatch__name">Danger</span><code class="swatch__token">--danger</code></div>
+      </div>
+      <p class="g-note">Цвет — только смысл: синий акцент на главном действии, зелёный на успехе, красный на ошибке. Фон и текст — чёрный, белый и серые. Токены на <code class="mono">light-dark()</code> сами переключаются в тёмной теме; полоса <code class="mono">.band--dark</code> включает тёмный набор внутри светлой страницы.</p>
+    </div>
+  </section>
+
+  <!-- Типографика -->
+  <section class="band band--tight" id="type" aria-labelledby="type-title">
+    <div class="container">
+      <div class="section-head" style="margin-bottom: 32px;">
+        <span class="eyebrow">02 · Типографика</span>
+        <h2 class="h2" id="type-title">Крупно, честно, по делу.</h2>
+      </div>
+      <div class="type-specimen">
+        <p class="display">Звук, который понимает.</p>
+        <p class="caption">System SF stack · вес 700 · трекинг −0.038em · line-height 1.02</p>
+      </div>
+      <div class="type-row"><span class="type-row__label">.h1 / --text-h1</span><p class="h1">Большой заголовок раздела</p></div>
+      <div class="type-row"><span class="type-row__label">.h2 / --text-h2</span><p class="h2">Заголовок секции</p></div>
+      <div class="type-row"><span class="type-row__label">.h3 / --text-h3</span><p class="h3">Подзаголовок или название карточки</p></div>
+      <div class="type-row"><span class="type-row__label">.lead / --text-lead</span><p class="lead">Один-два абзаца пояснения. Короткие фразы, конкретные обещания, никакой воды.</p></div>
+      <div class="type-row"><span class="type-row__label">.body / --text-body</span><p class="body">Основной текст: 17 px, межстрочный 1.5, ширина строки до 62–68 символов. Числа — <span class="tabular">1 248,50 ₽</span>.</p></div>
+      <div class="type-row"><span class="type-row__label">.small / .caption</span><p class="small">Мелкий текст и подписи. <span class="muted">Вторичный цвет — только для необязательной информации.</span></p></div>
+      <div class="type-row"><span class="type-row__label">.eyebrow</span><span class="eyebrow">Надзаголовок</span></div>
+      <p class="g-note">Шрифт — системный SF-стек: SF Pro Display / SF Pro Text, затем <code class="mono">-apple-system</code>, Inter, Segoe UI, Roboto. Никаких внешних CDN: страница работает офлайн. Заголовки — <code class="mono">text-wrap: balance</code>, абзацы — <code class="mono">pretty</code>.</p>
+    </div>
+  </section>
+
+  <!-- Формы, тени, стекло -->
+  <section class="band band--alt band--tight" id="materials" aria-labelledby="materials-title">
+    <div class="container g-stack">
+      <div class="section-head">
+        <span class="eyebrow">03 · Формы и материалы</span>
+        <h2 class="h2" id="materials-title">Радиусы, тени и стекло.</h2>
+      </div>
+      <div>
+        <p class="g-label">Радиусы · вложенный = внешний − отступ</p>
+        <div class="g-row">
+          <span class="radius-demo" style="border-radius: var(--radius-xs)">8</span>
+          <span class="radius-demo" style="border-radius: var(--radius-sm)">12</span>
+          <span class="radius-demo" style="border-radius: var(--radius-md)">16</span>
+          <span class="radius-demo" style="border-radius: var(--radius-lg)">22</span>
+          <span class="radius-demo" style="border-radius: var(--radius-xl)">28</span>
+          <span class="radius-demo" style="border-radius: var(--radius-2xl)">36</span>
+          <span class="radius-demo" style="border-radius: var(--radius-hero)">44</span>
+          <span class="radius-demo" style="border-radius: var(--radius-pill)">pill</span>
+        </div>
+      </div>
+      <div>
+        <p class="g-label">Тени · мягкие и низкоконтрастные</p>
+        <div class="g-row">
+          <span class="shadow-demo" style="box-shadow: var(--shadow-sm)">shadow-sm</span>
+          <span class="shadow-demo" style="box-shadow: var(--shadow-md)">shadow-md</span>
+          <span class="shadow-demo" style="box-shadow: var(--shadow-lg)">shadow-lg</span>
+        </div>
+      </div>
+      <div>
+        <p class="g-label">Liquid Glass · только функциональный слой</p>
+        <div class="g-grid-3">
+          <div class="glass-demo glass-demo--plain">
+            <span class="badge glass glass--capsule" style="align-self: flex-start; margin-bottom: auto;">Regular glass</span>
+            <p>Обычное стекло для навигации и панелей над светлым контентом. Тёмная кромка, яркий блик сверху, мягкая тень.</p>
+          </div>
+          <div class="glass-demo glass-demo--plain">
+            <span class="badge glass glass--tinted glass--capsule" style="align-self: flex-start; margin-bottom: auto;">Tinted glass</span>
+            <p>Более плотный вариант — когда под стеклом текст или пёстрый фон, и нужно больше контраста.</p>
+          </div>
+          <div class="glass-demo glass-demo--media">
+            <span class="glass-demo__tag glass glass--clear glass--capsule">Clear glass</span>
+            <div class="glass-demo__row glass glass--clear glass--capsule" style="align-self: flex-start; padding: 8px 12px;" aria-hidden="true">
+              <span class="glass-demo__play"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6v12M15 6v12"/></svg></span>
+              <span style="font-size: 0.875rem; font-weight: 500;">Focus · 25:00</span>
+            </div>
+          </div>
+        </div>
+        <p class="g-note">Clear glass — только поверх фото, видео и ярких градиентов. Затемнение 0.38 уже встроено в альфу, чтобы белый текст читался. Не кладите стекло на стекло и не оборачивайте в него контентные карточки.</p>
+      </div>
+      <div>
+        <p class="g-label">Стекло на тёмной полосе</p>
+        <div class="glass-demo glass-demo--dark" style="min-height: 150px; align-items: flex-start; justify-content: center;">
+          <div class="glass glass--capsule cluster" style="padding: 8px 10px; color: var(--ink);">
+            <span class="icon-btn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></span>
+            <span class="icon-btn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6v12M15 6v12"/></svg></span>
+            <span class="icon-btn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
+            <span style="padding: 0 12px 0 4px; font-size: 0.875rem; font-weight: 500;">Тёмная тема · glass</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Кнопки -->
+  <section class="band band--tight" id="buttons" aria-labelledby="buttons-title">
+    <div class="container g-stack">
+      <div class="section-head">
+        <span class="eyebrow">04 · Кнопки и ссылки</span>
+        <h2 class="h2" id="buttons-title">Одно главное действие.</h2>
+      </div>
+      <div class="g-grid-2">
+        <div class="g-item">
+          <p class="g-label">На светлом фоне</p>
+          <div class="btn-surface btn-surface--light">
+            <button class="btn btn--primary" type="button">Попробовать</button>
+            <button class="btn btn--secondary" type="button">Подробнее</button>
+            <a class="btn btn--ghost" href="#buttons">Сравнить <span aria-hidden="true">›</span></a>
+            <button class="btn btn--primary btn--sm" type="button">Маленькая</button>
+            <button class="btn btn--primary btn--lg" type="button">Большая</button>
+            <button class="btn btn--primary" type="button" disabled>Недоступна</button>
+          </div>
+        </div>
+        <div class="g-item">
+          <p class="g-label">Стекло поверх медиа</p>
+          <div class="btn-surface btn-surface--media">
+            <button class="btn glass glass--clear btn--glass" type="button">Слушать</button>
+            <button class="btn glass glass--clear btn--glass btn--lg" type="button">Смотреть демо</button>
+            <span class="badge glass glass--clear glass--capsule" style="color: #fff; border-color: rgba(255, 255, 255, 0.2);">360° звук</span>
+          </div>
+        </div>
+      </div>
+      <div class="g-row">
+        <a class="link-arrow" href="#buttons">Текстовая ссылка со стрелкой</a>
+        <span class="badge"><span class="badge__dot"></span>Новинка</span>
+        <span class="badge badge--success"><span class="badge__dot"></span>Готово</span>
+        <button class="icon-btn" type="button" aria-label="Добавить в избранное" style="background: var(--fill);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.5A4 4 0 0 1 12 7a4 4 0 0 1 7 3.5C19 15.6 12 20 12 20z"/></svg>
+        </button>
+      </div>
+      <p class="g-note">На экране — одна основная синяя кнопка. Вторичные — серые, текстовые — синие ссылки со стрелкой. Нажатие мгновенное: <code class="mono">:active { scale(0.97) }</code>. Минимальная зона нажатия — 44 × 44 px.</p>
+    </div>
+  </section>
+
+  <!-- Элементы управления -->
+  <section class="band band--alt band--tight" id="controls" aria-labelledby="controls-title">
+    <div class="container g-stack">
+      <div class="section-head">
+        <span class="eyebrow">05 · Элементы управления</span>
+        <h2 class="h2" id="controls-title">Знакомые жесты и состояния.</h2>
+      </div>
+      <div class="g-grid-2">
+        <div class="g-item">
+          <p class="g-label">Segmented control</p>
+          <div class="segmented" role="group" aria-label="Вид списка">
+            <span class="segmented__thumb" aria-hidden="true"></span>
+            <button class="segmented__item" type="button" data-value="list" aria-pressed="true">Список</button>
+            <button class="segmented__item" type="button" data-value="grid" aria-pressed="false">Сетка</button>
+            <button class="segmented__item" type="button" data-value="map" aria-pressed="false">Карта</button>
+          </div>
+          <p class="g-note">Белый бегунок скользит под выбранным пунктом. Кнопки настоящие, с <code class="mono">aria-pressed</code>; работает с клавиатуры.</p>
+        </div>
+        <div class="g-item">
+          <p class="g-label">Переключатели</p>
+          <div class="stack-sm">
+            <label class="switch"><input type="checkbox" role="switch" checked><span class="switch__track"><span class="switch__thumb"></span></span>Пространственный звук</label>
+            <label class="switch"><input type="checkbox" role="switch"><span class="switch__track"><span class="switch__thumb"></span></span>Экономия трафика</label>
+            <label class="switch"><input type="checkbox" role="switch" disabled><span class="switch__track"><span class="switch__thumb"></span></span>Недоступный пункт</label>
+          </div>
+        </div>
+        <div class="g-item">
+          <p class="g-label">Поля и поиск</p>
+          <div class="demo-form">
+            <div class="field">
+              <label for="g-email">Электронная почта</label>
+              <input class="input" id="g-email" type="email" placeholder="you@example.com" autocomplete="email">
+              <span class="field__hint">Подсказка под полем — вторичным цветом.</span>
+            </div>
+            <div class="search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
+              <input class="input" type="search" placeholder="Поиск по каталогу" aria-label="Поиск по каталогу">
+            </div>
+          </div>
+        </div>
+        <div class="g-item">
+          <p class="g-label">Частые вопросы · details/summary</p>
+          <div class="faq">
+            <details open>
+              <summary>Чем это отличается от обычного glassmorphism?</summary>
+              <div class="faq__answer">Стекло живёт только на функциональном слое — навигация, панели, шторки, редкие чипы поверх медиа. Контент остаётся на открытом холсте, поэтому иерархия не разваливается.</div>
+            </details>
+            <details>
+              <summary>Работает ли страница без интернета?</summary>
+              <div class="faq__answer">Да. Шрифты системные, иконки встроены в HTML, внешних CDN нет. Достаточно папки с файлами.</div>
+            </details>
+            <details>
+              <summary>Что с тёмной темой?</summary>
+              <div class="faq__answer">Она включается сама по системной настройке. Принудительно — атрибутом <code class="mono">data-theme="dark"</code> или <code class="mono">"light"</code> у <code class="mono">&lt;html&gt;</code>.</div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Данные и контент -->
+  <section class="band band--tight" id="content" aria-labelledby="content-title">
+    <div class="container g-stack">
+      <div class="section-head">
+        <span class="eyebrow">06 · Данные и контент</span>
+        <h2 class="h2" id="content-title">Без карточной стены.</h2>
+      </div>
+
+      <div>
+        <p class="g-label">Stat strip · голые числа с волосяными линиями</p>
+        <div class="stat-strip">
+          <div class="stat"><span class="stat__value">0,2 с</span><span class="stat__label">адаптация под комнату</span></div>
+          <div class="stat"><span class="stat__value">24 бит</span><span class="stat__label">звук без потерь</span></div>
+          <div class="stat"><span class="stat__value">60 млн</span><span class="stat__label">треков и подкастов</span></div>
+          <div class="stat"><span class="stat__value">0</span><span class="stat__label">рекламных вставок</span></div>
+        </div>
+        <p class="g-note">Демо-данные. Никаких KPI-карточек: цифры набраны крупно, подписи — вторичным цветом, разделители — волосяные линии.</p>
+      </div>
+
+      <div>
+        <p class="g-label">Open list · плотный слой контента</p>
+        <ul class="open-list">
+          <li>
+            <span class="open-list__title"><span class="open-list__num">01</span>Умные плейлисты</span>
+            <p class="open-list__text">Подборка собирается под настроение, время дня и любимые жанры.</p>
+          </li>
+          <li>
+            <span class="open-list__title"><span class="open-list__num">02</span>Офлайн без компромиссов</span>
+            <p class="open-list__text">Любимые альбомы в Lossless всегда с вами — в самолёте и метро.</p>
+          </li>
+          <li>
+            <span class="open-list__title"><span class="open-list__num">03</span>Приватность по умолчанию</span>
+            <p class="open-list__text">История прослушивания остаётся на устройстве.</p>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="g-label">Сравнение тарифов · открытая таблица</p>
+        <div class="compare-wrap">
+          <table class="compare-table">
+            <caption>Демо-тарифы вымышленного сервиса AURA.</caption>
+            <thead>
+              <tr><th scope="col">Возможность</th><th scope="col">Старт</th><th scope="col">Плюс</th><th scope="col">Семья</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Звук без потерь</th><td class="is-no">—</td><td class="is-yes">Да</td><td class="is-yes">Да</td></tr>
+              <tr><th scope="row">Пространственная сцена</th><td class="is-no">—</td><td class="is-yes">Да</td><td class="is-yes">Да</td></tr>
+              <tr><th scope="row">Офлайн-режим</th><td class="is-yes">Да</td><td class="is-yes">Да</td><td class="is-yes">Да</td></tr>
+              <tr><th scope="row">Профилей в подписке</th><td class="num">1</td><td class="num">1</td><td class="num">6</td></tr>
+              <tr><th scope="row">Цена в месяц</th><td class="num">0 ₽</td><td class="num">299 ₽</td><td class="num">499 ₽</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div>
+        <p class="g-label">Тарифы · колонки на линиях, а не карточки</p>
+        <div class="price-grid">
+          <div class="price-col">
+            <span class="price-col__name">Старт</span>
+            <span class="price-col__price">0 ₽<small> / мес.</small></span>
+            <p class="price-col__desc">Познакомиться со звуком.</p>
+            <ul><li>Каталог с рекламой</li><li>Офлайн-режим</li><li>Одно устройство</li></ul>
+            <a class="btn btn--secondary" href="#content">Начать</a>
+          </div>
+          <div class="price-col price-col--featured">
+            <span class="price-col__name">Плюс</span>
+            <span class="price-col__price">299 ₽<small> / мес.</small></span>
+            <p class="price-col__desc">Весь звук без ограничений.</p>
+            <ul><li>Без рекламы</li><li>Lossless и 360°</li><li>Все устройства</li></ul>
+            <a class="btn btn--primary" href="#content">Попробовать</a>
+          </div>
+          <div class="price-col">
+            <span class="price-col__name">Семья</span>
+            <span class="price-col__price">499 ₽<small> / мес.</small></span>
+            <p class="price-col__desc">Одна подписка на шестерых.</p>
+            <ul><li>Всё из «Плюс»</li><li>6 профилей</li><li>Детский режим</li></ul>
+            <a class="btn btn--secondary" href="#content">Подключить</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Диалог -->
+  <section class="band band--alt band--tight" id="dialog" aria-labelledby="dialog-title">
+    <div class="container">
+      <div class="section-head" style="margin-bottom: 24px;">
+        <span class="eyebrow">07 · Диалог</span>
+        <h2 class="h2" id="dialog-title">Стеклянная шторка.</h2>
+        <p class="lead">Нативный <code class="mono">&lt;dialog&gt;</code>, стекло только на панели, затемнённый фон ловит фокус.</p>
+      </div>
+      <div class="g-row">
+        <button class="btn btn--primary" type="button" data-open-gallery-sheet>Открыть шторку</button>
+        <span class="g-note" style="margin-top: 0;">Esc, клик по фону или крестик — закрыть.</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom" style="margin-top: 0; border-top: 0; padding-top: 0;">
+      <span>Apple Web Design · живая галерея · v1.0 · 2026</span>
+      <span>Токены и компоненты — в <code class="mono">tokens.css</code>. Эталонная страница — <code class="mono">apple-starter.html</code>.</span>
+    </div>
+  </div>
+</footer>
+
+<dialog class="sheet" id="gallery-sheet" aria-labelledby="gallery-sheet-title">
+  <div class="sheet__panel">
+    <button class="icon-btn sheet__close" type="button" data-close-gallery-sheet aria-label="Закрыть окно">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="sheet__head">
+      <h2 class="sheet__title" id="gallery-sheet-title">Это glass sheet</h2>
+      <p class="sheet__text">Панель выезжает снизу, фон размывается и затемняется. Внутри — обычный контент и кнопки, без второго слоя стекла.</p>
+    </div>
+    <div class="cluster">
+      <button class="btn btn--primary" type="button" data-close-gallery-sheet>Понятно</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(() => {
+  'use strict';
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* Segmented control: тот же приём, что в apple-starter.html */
+  document.querySelectorAll('.segmented').forEach((el) => {
+    const items = [...el.querySelectorAll('.segmented__item')];
+    const thumb = el.querySelector('.segmented__thumb');
+    if (!items.length) return;
+
+    const activeItem = () => items.find((item) => item.getAttribute('aria-pressed') === 'true') || items[0];
+
+    const place = (animate) => {
+      if (!thumb) return;
+      const item = activeItem();
+      if (!animate) {
+        thumb.style.transition = 'none';
+        thumb.style.width = item.offsetWidth + 'px';
+        thumb.style.transform = 'translateX(' + item.offsetLeft + 'px)';
+        void thumb.offsetWidth;
+        thumb.style.transition = '';
+      } else {
+        thumb.style.width = item.offsetWidth + 'px';
+        thumb.style.transform = 'translateX(' + item.offsetLeft + 'px)';
+      }
+      el.classList.add('is-ready');
+    };
+
+    items.forEach((item) => item.addEventListener('click', () => {
+      items.forEach((other) => other.setAttribute('aria-pressed', String(other === item)));
+      place(true);
+    }));
+
+    if ('ResizeObserver' in window) new ResizeObserver(() => place(false)).observe(el);
+    window.addEventListener('resize', () => place(false), { passive: true });
+    place(false);
+    requestAnimationFrame(() => place(false));
+  });
+
+  /* Демо-шторка */
+  const sheet = document.getElementById('gallery-sheet');
+  if (sheet) {
+    let closeTimer = 0;
+
+    const openSheet = () => {
+      clearTimeout(closeTimer);
+      sheet.classList.remove('is-closing');
+      if (!sheet.open) sheet.showModal();
+    };
+
+    const closeSheet = () => {
+      if (!sheet.open) return;
+      sheet.classList.add('is-closing');
+      clearTimeout(closeTimer);
+      closeTimer = window.setTimeout(() => {
+        if (sheet.open) sheet.close();
+      }, reduceMotion.matches ? 0 : 280);
+    };
+
+    document.querySelectorAll('[data-open-gallery-sheet]').forEach((btn) => btn.addEventListener('click', openSheet));
+    sheet.querySelectorAll('[data-close-gallery-sheet]').forEach((btn) => btn.addEventListener('click', closeSheet));
+    sheet.addEventListener('click', (event) => {
+      if (event.target === sheet) closeSheet();
+    });
+    sheet.addEventListener('cancel', (event) => {
+      event.preventDefault();
+      closeSheet();
+    });
+    sheet.addEventListener('close', () => sheet.classList.remove('is-closing'));
+  }
+})();
+</script>
+</body>
+</html>

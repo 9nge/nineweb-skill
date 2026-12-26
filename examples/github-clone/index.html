@@ -1,0 +1,463 @@
+﻿<!doctype html>
+<html lang="ru" data-style="apple" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GitHub (демо) — где код становится продуктом</title>
+  <meta name="description" content="Учебный клон GitHub в эстетике Apple и Liquid Glass: репозитории, issues, pull requests, тренды и explore. Данные вымышлены, интерфейс работает офлайн.">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d1d1f'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='10' r='2.6' fill='%23fff' stroke='none'/%3E%3Ccircle cx='11' cy='22' r='2.6' fill='%23fff' stroke='none'/%3E%3Ccircle cx='21' cy='14' r='2.6' fill='%23fff' stroke='none'/%3E%3Cpath d='M11 12.6v6.8M13.6 11c3 0 3.4 3 7.4 3'/%3E%3C/g%3E%3C/svg%3E">
+  <!--
+    ПАСПОРТ СТРАНИЦЫ · девять слоёв nineweb-skill (тема data-style="apple")
+    Н1 навигация: top-bar — липкая стеклянная утилитарная панель: бренд, поиск-капсула, разделы, тема, CTA.
+    Н2 первый экран: hud — «пульт сообщества»: крупный заголовок и живая панель показателей со спарклайном.
+    Н3 сетка: index-list — нумерованный список трендов на волосяных линиях + один HUD-объект в герое.
+    Н4 типографика: SF-стек темы apple, крупный заголовок с отриц. трекингом, моно-акценты, табличные цифры.
+    Н5 ритм: contrast-band (белая → серая → белая → чёрная сцена → белая → серая → белая) + hairlines.
+    Н6 материал: glass только на функциональном слое (шапка, шторка) + soft-shadow у HUD-панели.
+    Н7 движение: reveal ниже сгиба, segmented (период трендов), sheet (создать репозиторий), pointer-glare.
+    Отличие от образцов: не floating-capsule/stage-showcase/bento-dashboard; HUD-герой и index-list — свои.
+  -->
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/themes.css">
+  <link rel="stylesheet" href="assets/glass.css">
+  <link rel="stylesheet" href="assets/patterns.css">
+  <link rel="stylesheet" href="site.css">
+  <script>
+    /* Тема до отрисовки: сохранённый выбор или системная. */
+    (function(){try{var t=localStorage.getItem('gh-theme');if(t!=='light'&&t!=='dark')t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+  </script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Перейти к содержанию</a>
+
+<header class="gh-top glass glass--interactive">
+  <div class="gh-top__in">
+    <a class="gh-brand" href="index.html" aria-label="GitHub (демо) — на главную">
+      <span class="gh-brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="8" cy="7.5" r="2.1" fill="currentColor" stroke="none"/><circle cx="8" cy="16.5" r="2.1" fill="currentColor" stroke="none"/><circle cx="16.5" cy="10.5" r="2.1" fill="currentColor" stroke="none"/><path d="M8 9.6v3.8M10.1 8.2c2.6 0 2.8 2.3 4.3 2.3"/></g></svg>
+      </span>
+      <span class="gh-brand__word">GitHub</span>
+      <span class="gh-brand__demo">демо</span>
+    </a>
+
+    <label class="gh-search" for="site-search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      <input id="site-search" type="search" placeholder="Поиск по репозиториям" autocomplete="off" aria-label="Поиск по репозиториям">
+      <kbd aria-hidden="true">/</kbd>
+    </label>
+
+    <nav class="gh-nav" aria-label="Разделы сайта">
+      <a href="index.html" aria-current="page">Главная</a>
+      <a href="repo.html">Репозиторий</a>
+      <a href="issues.html">Issues</a>
+      <a href="pulls.html">Pull requests</a>
+      <a href="explore.html">Explore</a>
+    </nav>
+
+    <div class="gh-top__tools">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Включить тёмную тему" title="Тёмная тема">
+        <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+        <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5M5 5l1.8 1.8M17.2 17.2 19 19M19 5l-1.8 1.8M6.8 17.2 5 19"/></svg>
+      </button>
+      <a class="icon-btn gh-bell" href="issues.html" aria-label="Уведомления: 3 новых">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 16v-5a6 6 0 1 1 12 0v5l1.5 2h-15L6 16z"/><path d="M10 20h4"/></svg>
+        <span class="gh-bell__dot" aria-hidden="true"></span>
+      </a>
+      <span class="gh-avatar" aria-hidden="true" title="Вы (демо)">В</span>
+      <button class="btn glass-btn glass-btn--accent glass-btn--nav glass--prism glass--interactive gh-top__cta" type="button" data-sheet-open="new-repo">Создать репозиторий</button>
+      <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Открыть меню" data-label-open="Открыть меню" data-label-close="Закрыть меню">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-menu glass glass--tinted glass--panel" id="mobile-menu" hidden>
+    <label class="gh-search gh-search--menu" for="site-search-m">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      <input id="site-search-m" type="search" placeholder="Поиск по репозиториям" autocomplete="off" aria-label="Поиск по репозиториям">
+    </label>
+    <a href="index.html">Главная</a>
+    <a href="repo.html">Репозиторий</a>
+    <a href="issues.html">Issues</a>
+    <a href="pulls.html">Pull requests</a>
+    <a href="explore.html">Explore</a>
+    <div class="mobile-menu__sep" role="presentation"></div>
+    <button class="btn btn--primary" type="button" data-sheet-open="new-repo">Создать репозиторий</button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- 1 · HERO (L1): заголовок + HUD-панель -->
+  <section class="home-hero" aria-labelledby="hero-title">
+    <div class="container container--wide">
+      <div class="home-hero__grid">
+        <div class="home-hero__copy">
+          <span class="badge"><span class="badge__dot"></span>Демо-клон · данные вымышлены</span>
+          <h1 id="hero-title">Где код становится продуктом.</h1>
+          <p class="lead home-hero__lead">Репозитории, задачи, пул-реквесты и релизы — в одном спокойном интерфейсе. Учебный клон GitHub в эстетике Apple: всё работает офлайн, данные вымышлены.</p>
+          <div class="cluster-lg home-hero__actions">
+            <button class="btn btn--primary btn--lg" type="button" data-sheet-open="new-repo">Создать репозиторий</button>
+            <a class="btn btn--ghost btn--lg" href="repo.html">Открыть репозиторий <span aria-hidden="true">›</span></a>
+          </div>
+          <p class="caption home-hero__note">5 страниц · без регистрации · без сети</p>
+        </div>
+
+        <aside class="hud" aria-label="Пульс сообщества: демо-показатели">
+          <div class="hud__head">
+            <span class="hud__live"><i aria-hidden="true"></i>Пульс сообщества</span>
+            <span class="caption">демо</span>
+          </div>
+          <div class="hud__big">
+            <b class="tabular">284 913</b>
+            <span>коммитов за сегодня</span>
+          </div>
+          <div class="hud__spark" role="img" aria-label="Активность за неделю: спокойный рост к выходным">
+            <i style="height:38%"></i><i style="height:52%"></i><i style="height:46%"></i><i style="height:64%"></i><i style="height:58%"></i><i style="height:84%"></i><i class="is-peak" style="height:100%"></i>
+          </div>
+          <div class="hud__axis" aria-hidden="true"><span>пн</span><span>вт</span><span>ср</span><span>чт</span><span>пт</span><span>сб</span><span>вс</span></div>
+          <div class="hud__rows">
+            <div class="hud__row"><b class="tabular">1 284</b><span>открытых PR</span></div>
+            <div class="hud__row"><b class="tabular">892</b><span>issues закрыто</span></div>
+            <div class="hud__row"><b class="tabular">46</b><span>релизов</span></div>
+          </div>
+          <div class="hud__cmd">
+            <code id="hero-clone-cmd">git clone https://github.com/polygon-lab/nimbus.git</code>
+            <button class="icon-btn" type="button" data-copy-target="#hero-clone-cmd" data-copy-keep aria-label="Скопировать команду клонирования">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M5.5 15.5v-8a2 2 0 0 1 2-2h8"/></svg>
+            </button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · ТРЕНДЫ: серый ритм, нумерованный список на волосяных линиях -->
+  <section class="band band--alt home-trend" id="trends" aria-labelledby="trends-title">
+    <div class="container container--wide">
+      <div class="trend-head">
+        <div class="section-head">
+          <span class="eyebrow">Популярное · демо</span>
+          <h2 class="h2" id="trends-title">Что растёт прямо сейчас.</h2>
+        </div>
+        <div class="segmented" role="group" aria-label="Период" id="home-period">
+          <span class="segmented__thumb" aria-hidden="true"></span>
+          <button class="segmented__item" type="button" data-value="today" aria-pressed="true">Сегодня</button>
+          <button class="segmented__item" type="button" data-value="week" aria-pressed="false">Неделя</button>
+          <button class="segmented__item" type="button" data-value="month" aria-pressed="false">Месяц</button>
+        </div>
+      </div>
+
+      <ol class="trend-list" id="home-trend-list">
+        <li class="trend-row" data-g-today="412" data-g-week="2318" data-g-month="8940">
+          <span class="trend-row__rank">01</span>
+          <div>
+            <a class="trend-row__name" href="repo.html?r=nimbus"><span class="trend-row__owner">polygon-lab /</span> nimbus</a>
+            <p class="trend-row__desc">Лёгкий UI-фреймворк на веб-компонентах для спокойных интерфейсов: 14 КБ, без зависимостей и с тёмной темой из коробки.</p>
+            <div class="trend-row__meta">
+              <span class="trend-row__stat"><i class="lang-dot" style="--dot:#3178c6"></i>TypeScript</span>
+              <span class="trend-row__stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8L12 3.6z"/></svg>12 847</span>
+              <span class="trend-row__stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="7" cy="5.5" r="2.2"/><circle cx="7" cy="18.5" r="2.2"/><circle cx="17" cy="8.5" r="2.2"/><path d="M7 7.7v8.6M17 10.7c0 3.6-4.2 4.3-8 4.9"/></svg>1 328</span>
+            </div>
+          </div>
+          <span class="trend-row__growth"><b class="tabular" data-growth>+412</b><span data-growth-label>за сегодня</span></span>
+        </li>
+        <li class="trend-row" data-g-today="286" data-g-week="1422" data-g-month="5128">
+          <span class="trend-row__rank">02</span>
+          <div>
+            <a class="trend-row__name" href="repo.html?r=pixel-diff"><span class="trend-row__owner">mira-k /</span> pixel-diff</a>
+            <p class="trend-row__desc">Попиксельное сравнение скриншотов для визуальных регрессий в CI: находит отличия за доли секунды.</p>
+            <div class="trend-row__meta">
+              <span class="trend-row__stat"><i class="lang-dot" style="--dot:#dea584"></i>Rust</span>
+              <span class="trend-row__stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8L12 3.6z"/></svg>6 204</span>
+              <span class="trend-row__stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="7" cy="5.5" r="2.2"/><circle cx="7" cy="18.5" r="2.2"/><circle cx="17" cy="8.5" r="2.2"/><path d="M7 7.7v8.6M17 10.7c0 3.6-4.2 4.3-8 4.9"/></svg>512</span>
+            </div>
+          </div>
+          <span class="trend-row__growth"><b class="tabular" data-growth>+286</b><span data-growth-label>за сегодня</span></span>
+        </li>
+        <li class="trend-row" data-g-today="272" data-g-week="1244" data-g-month="2402">
+          <span class="trend-row__rank">03</span>
+          <div>
+            <a class="trend-row__name" href="repo.html?r=glass-kit"><span class="trend-row__owner">arsen /</span> glass-kit</a>
+            <p class="trend-row__desc">Коллекция слоёв Liquid Glass для интерфейсов: преломление, блики и доступность из коробки.</p>
+            <div class="trend-row__meta">
+              <span class="trend-row__stat"><i class="lang-dot" style="--dot:#563d7c"></i>CSS</span>
+              <span class="trend-row__stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8L12 3.6z"/></svg>3 102</span>
+              <span class="trend-row__stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="7" cy="5.5" r="2.2"/><circle cx="7" cy="18.5" r="2.2"/><circle cx="17" cy="8.5" r="2.2"/><path d="M7 7.7v8.6M17 10.7c0 3.6-4.2 4.3-8 4.9"/></svg>214</span>
+            </div>
+          </div>
+          <span class="trend-row__growth"><b class="tabular" data-growth>+272</b><span data-growth-label>за сегодня</span></span>
+        </li>
+        <li class="trend-row" data-g-today="198" data-g-week="1011" data-g-month="3606">
+          <span class="trend-row__rank">04</span>
+          <div>
+            <a class="trend-row__name" href="repo.html?r=soba"><span class="trend-row__owner">northstar /</span> soba</a>
+            <p class="trend-row__desc">Конфигурация сервисов одним файлом: валидация, секреты и горячая перезагрузка без перезапуска.</p>
+            <div class="trend-row__meta">
+              <span class="trend-row__stat"><i class="lang-dot" style="--dot:#00add8"></i>Go</span>
+              <span class="trend-row__stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8L12 3.6z"/></svg>4 871</span>
+              <span class="trend-row__stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="7" cy="5.5" r="2.2"/><circle cx="7" cy="18.5" r="2.2"/><circle cx="17" cy="8.5" r="2.2"/><path d="M7 7.7v8.6M17 10.7c0 3.6-4.2 4.3-8 4.9"/></svg>388</span>
+            </div>
+          </div>
+          <span class="trend-row__growth"><b class="tabular" data-growth>+198</b><span data-growth-label>за сегодня</span></span>
+        </li>
+        <li class="trend-row" data-g-today="174" data-g-week="902" data-g-month="3210">
+          <span class="trend-row__rank">05</span>
+          <div>
+            <a class="trend-row__name" href="repo.html?r=aero-mark"><span class="trend-row__owner">lena-v /</span> aero-mark</a>
+            <p class="trend-row__desc">Конвертер Markdown в печатные PDF с бережной вёрсткой кириллицы и оглавлением.</p>
+            <div class="trend-row__meta">
+              <span class="trend-row__stat"><i class="lang-dot" style="--dot:#3572a5"></i>Python</span>
+              <span class="trend-row__stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8L12 3.6z"/></svg>3 955</span>
+              <span class="trend-row__stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="7" cy="5.5" r="2.2"/><circle cx="7" cy="18.5" r="2.2"/><circle cx="17" cy="8.5" r="2.2"/><path d="M7 7.7v8.6M17 10.7c0 3.6-4.2 4.3-8 4.9"/></svg>301</span>
+            </div>
+          </div>
+          <span class="trend-row__growth"><b class="tabular" data-growth>+174</b><span data-growth-label>за сегодня</span></span>
+        </li>
+        <li class="trend-row" data-g-today="96" data-g-week="604" data-g-month="1980">
+          <span class="trend-row__rank">06</span>
+          <div>
+            <a class="trend-row__name" href="repo.html?r=quiet-db"><span class="trend-row__owner">sam /</span> quiet-db</a>
+            <p class="trend-row__desc">Встраиваемая база для заметок и локальных приложений: один файл, ноль сервера.</p>
+            <div class="trend-row__meta">
+              <span class="trend-row__stat"><i class="lang-dot" style="--dot:#3178c6"></i>TypeScript</span>
+              <span class="trend-row__stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8L12 3.6z"/></svg>2 760</span>
+              <span class="trend-row__stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="7" cy="5.5" r="2.2"/><circle cx="7" cy="18.5" r="2.2"/><circle cx="17" cy="8.5" r="2.2"/><path d="M7 7.7v8.6M17 10.7c0 3.6-4.2 4.3-8 4.9"/></svg>187</span>
+            </div>
+          </div>
+          <span class="trend-row__growth"><b class="tabular" data-growth>+96</b><span data-growth-label>за сегодня</span></span>
+        </li>
+      </ol>
+      <p class="caption mt-6">Демо-репозитории и цифры вымышлены. Переключатель периода меняет сортировку и прирост.</p>
+    </div>
+  </section>
+
+  <!-- 3 · КАК ЭТО РАБОТАЕТ: белая полоса, open-list -->
+  <section class="band home-flow" id="how" aria-labelledby="flow-title">
+    <div class="container container--wide">
+      <div class="section-head reveal">
+        <span class="eyebrow">Как это работает</span>
+        <h2 class="h2" id="flow-title">От первой строки до релиза.</h2>
+        <p class="lead">Четыре шага, знакомые каждому, кто когда-либо открывал пул-реквест.</p>
+      </div>
+      <ul class="open-list mt-12 reveal" style="--reveal-delay:100ms">
+        <li>
+          <span class="open-list__title"><span class="open-list__num">01</span>Идея становится задачей</span>
+          <p class="open-list__text">Опишите проблему в issue, повесьте метку и назначьте исполнителя. Обсуждение остаётся рядом с кодом.</p>
+        </li>
+        <li>
+          <span class="open-list__title"><span class="open-list__num">02</span>Ветка и коммиты</span>
+          <p class="open-list__text">Ответвитесь от main, закоммитьте изменения и откройте pull request — diff покажется построчно.</p>
+        </li>
+        <li>
+          <span class="open-list__title"><span class="open-list__num">03</span>Ревью и проверки</span>
+          <p class="open-list__text">Коллеги оставляют замечания к строкам, а CI прогоняет сборку и тесты на каждый коммит.</p>
+        </li>
+        <li>
+          <span class="open-list__title"><span class="open-list__num">04</span>Слияние и релиз</span>
+          <p class="open-list__text">После одобрения изменения попадают в main, а тег запускает публикацию релиза.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 4 · ТЁМНАЯ СЦЕНА: терминал и копирование команды -->
+  <section class="band band--dark home-terminal" id="terminal" aria-labelledby="terminal-title">
+    <div class="container container--wide">
+      <div class="home-terminal__grid">
+        <div class="stack reveal">
+          <span class="eyebrow">Клонирование</span>
+          <h2 class="h2" id="terminal-title">Одна команда — и код у вас.</h2>
+          <p class="lead">Скопируйте адрес репозитория и выполните <code class="code-inline">git clone</code>, чтобы получить полную историю коммитов. В демо команда декоративная: репозиторий вымышленный.</p>
+          <div class="home-terminal__actions">
+            <button class="btn btn--secondary term-copy" type="button" data-copy="git clone https://github.com/polygon-lab/nimbus.git" data-copy-text="Скопировано">Скопировать команду</button>
+            <a class="link-arrow" href="repo.html#clone">Все способы клонирования</a>
+          </div>
+        </div>
+        <div class="terminal reveal" style="--reveal-delay:120ms" role="img" aria-label="Демо-терминал: клонирование репозитория nimbus">
+          <div class="terminal__bar"><span>zsh — ~/projects</span><span>демо</span></div>
+          <div class="terminal__body"><span class="c-dim">$</span> git clone https://github.com/polygon-lab/nimbus.git
+<span class="c-accent">Cloning into 'nimbus'...</span>
+remote: Enumerating objects: 4 812, done.
+remote: Counting objects: 100% (4 812/4 812), done.
+remote: Compressing objects: 100% (1 904/1 904), done.
+<span class="c-dim">Receiving objects: 100% (4 812/4 812), 2.41 MiB | 14.2 MiB/s, done.</span>
+Resolving deltas: 100% (2 106/2 106), done.
+<span class="c-accent">✓ Готово. Ветка main, 14 релизов, 312 коммитов.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · ВОЗМОЖНОСТИ: белая полоса, open-list -->
+  <section class="band home-features" id="features" aria-labelledby="features-title">
+    <div class="container container--wide">
+      <div class="section-head reveal">
+        <span class="eyebrow">Что внутри</span>
+        <h2 class="h2" id="features-title">Всё, что нужно команде.</h2>
+        <p class="lead">Пять инструментов, которые заменяют десять вкладок в браузере.</p>
+      </div>
+      <ul class="open-list mt-12 reveal" style="--reveal-delay:100ms">
+        <li>
+          <span class="open-list__title"><span class="open-list__num">01</span>Issues</span>
+          <p class="open-list__text">Ошибки, задачи и идеи — с метками, исполнителями и поиском. <a href="issues.html">Открыть список issues</a>.</p>
+        </li>
+        <li>
+          <span class="open-list__title"><span class="open-list__num">02</span>Pull requests</span>
+          <p class="open-list__text">Изменения обсуждаются построчно, пока не станут готовы к слиянию. <a href="pulls.html">Посмотреть pull requests</a>.</p>
+        </li>
+        <li>
+          <span class="open-list__title"><span class="open-list__num">03</span>Actions</span>
+          <p class="open-list__text">Сборка, тесты и публикация запускаются на каждый коммит — статус виден прямо в списке PR.</p>
+        </li>
+        <li>
+          <span class="open-list__title"><span class="open-list__num">04</span>Код-ревью</span>
+          <p class="open-list__text">Комментарии к строкам, предложения правок и обязательные проверки перед слиянием.</p>
+        </li>
+        <li>
+          <span class="open-list__title"><span class="open-list__num">05</span>Релизы</span>
+          <p class="open-list__text">Теги, заметки к версиям и готовые архивы в одном месте — как в <a href="repo.html#releases">репозитории nimbus</a>.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 6 · ЦИФРЫ: серая полоса, голая статистика -->
+  <section class="band band--alt band--tight home-stats" id="stats" aria-labelledby="stats-title">
+    <div class="container container--wide">
+      <div class="section-head reveal">
+        <span class="eyebrow">Сообщество · демо</span>
+        <h2 class="h2" id="stats-title">Масштаб, который придуман.</h2>
+        <p class="lead">Эти числа — декорация для демо-клона. Они не взяты из настоящего GitHub и ничего не измеряют.</p>
+      </div>
+      <div class="stat-strip mt-8 reveal" style="--reveal-delay:100ms">
+        <div class="stat"><span class="stat__value">284 913</span><span class="stat__label">репозиториев в демо-каталоге</span></div>
+        <div class="stat"><span class="stat__value">1,2 млн</span><span class="stat__label">разработчиков в вымышленном сообществе</span></div>
+        <div class="stat"><span class="stat__value">48 210</span><span class="stat__label">pull request открыто прямо сейчас</span></div>
+        <div class="stat"><span class="stat__value">99,95 %</span><span class="stat__label">аптайм за месяц по легенде</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · CTA: белая полоса, узкий контейнер -->
+  <section class="band band--tight home-cta" id="start" aria-labelledby="start-title">
+    <div class="container container--narrow">
+      <div class="section-head section-head--center reveal">
+        <span class="eyebrow">Начать</span>
+        <h2 class="h2" id="start-title">Начните с одного репозитория.</h2>
+        <p class="lead">Придумайте имя, выберите видимость — остальное подождёт. Форма ниже работает по-настоящему, но ничего не отправляет.</p>
+        <div class="cluster-lg" style="justify-content: center; margin-top: 6px;">
+          <button class="btn btn--primary btn--lg" type="button" data-sheet-open="new-repo">Создать репозиторий</button>
+          <a class="btn btn--ghost btn--lg" href="explore.html">Исследовать код <span aria-hidden="true">›</span></a>
+        </div>
+        <p class="caption">Демо: аккаунт не создаётся, данные не отправляются.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container container--wide">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="gh-brand" href="index.html" aria-label="GitHub (демо) — на главную">
+          <span class="gh-brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="8" cy="7.5" r="2.1" fill="currentColor" stroke="none"/><circle cx="8" cy="16.5" r="2.1" fill="currentColor" stroke="none"/><circle cx="16.5" cy="10.5" r="2.1" fill="currentColor" stroke="none"/><path d="M8 9.6v3.8M10.1 8.2c2.6 0 2.8 2.3 4.3 2.3"/></g></svg>
+          </span>
+          <span class="gh-brand__word">GitHub</span>
+          <span class="gh-brand__demo">демо</span>
+        </a>
+        <p class="mt-4">Учебный клон GitHub в эстетике Apple и Liquid Glass. Репозитории, люди и цифры вымышлены, а интерфейс работает офлайн: фильтры, звёзды, шторки и копирование.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Разделы</h3>
+        <ul>
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="repo.html">Репозиторий</a></li>
+          <li><a href="issues.html">Issues</a></li>
+          <li><a href="pulls.html">Pull requests</a></li>
+          <li><a href="explore.html">Explore</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Репозиторий</h3>
+        <ul>
+          <li><a href="repo.html#code">Код</a></li>
+          <li><a href="repo.html#readme">README</a></li>
+          <li><a href="repo.html#releases">Релизы</a></li>
+          <li><a href="repo.html#contributors">Участники</a></li>
+          <li><a href="repo.html#activity">Активность</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>О проекте</h3>
+        <ul>
+          <li><a href="explore.html#trends">Тренды недели</a></li>
+          <li><a href="explore.html#collections">Подборки</a></li>
+          <li><button class="gh-link-btn" type="button" data-sheet-open="new-repo">Создать репозиторий</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 GitHub (демо-клон). Все данные вымышлены.</span>
+      <span>Учебный проект на nineweb-skill · без ассетов Apple и GitHub</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Шторка «Создать репозиторий»: нативный <dialog> + стекло панели из tokens.css -->
+<dialog class="sheet" id="new-repo" aria-labelledby="new-repo-title">
+  <div class="sheet__panel">
+    <button class="icon-btn sheet__close" type="button" data-sheet-close aria-label="Закрыть окно">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <div class="sheet__head">
+      <span class="eyebrow">Демо · без отправки данных</span>
+      <h2 class="sheet__title" id="new-repo-title">Создать репозиторий</h2>
+      <p class="sheet__text">Имя и видимость — как в настоящем GitHub. На самом деле ничего не создаётся: это демо.</p>
+    </div>
+    <form class="sheet__form" id="new-repo-form" novalidate>
+      <div class="field">
+        <label for="repo-name">Имя репозитория</label>
+        <input class="input" id="repo-name" name="name" type="text" inputmode="url" autocomplete="off" placeholder="nimbus-ui" required minlength="2" maxlength="40">
+        <span class="field__error" id="repo-name-error" role="alert" hidden>Введите имя репозитория.</span>
+      </div>
+      <div class="field">
+        <label for="repo-owner">Владелец</label>
+        <select class="select" id="repo-owner" name="owner">
+          <option value="polygon-lab">polygon-lab</option>
+          <option value="personal">Вы (демо-аккаунт)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="repo-desc">Описание — необязательно</label>
+        <textarea class="textarea" id="repo-desc" name="desc" rows="2" placeholder="Коротко о том, что делает проект"></textarea>
+      </div>
+      <fieldset class="gh-fieldset">
+        <legend>Видимость</legend>
+        <label class="gh-radio"><input type="radio" name="visibility" value="public" checked> Публичный — виден всем</label>
+        <label class="gh-radio"><input type="radio" name="visibility" value="private"> Приватный — только владельцу</label>
+      </fieldset>
+      <label class="switch">
+        <input type="checkbox" role="switch" name="readme" checked>
+        <span class="switch__track"><span class="switch__thumb"></span></span>
+        Добавить README
+      </label>
+      <button class="btn btn--primary btn--block" type="submit">Создать репозиторий</button>
+    </form>
+    <div class="sheet__success" id="new-repo-success" role="status" aria-live="polite" tabindex="-1" data-visible="false">
+      <strong>Почти готово.</strong>
+      <p class="sheet__text" id="new-repo-success-text">Демо: репозиторий не создан.</p>
+      <a class="btn btn--primary btn--block" href="repo.html">Открыть демо-репозиторий</a>
+    </div>
+    <p class="sheet__note">Демо: форма проверяет поля и показывает результат, но ничего не отправляет.</p>
+  </div>
+</dialog>
+
+<script src="assets/glass.js" defer></script>
+<script src="assets/app.js" defer></script>
+<script src="site.js" defer></script>
+</body>
+</html>

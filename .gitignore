@@ -1,0 +1,13 @@
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+
+# Локальные артефакты сборки и черновики / local build artifacts and scratch files
+.multitool/
+node_modules/
+*.log
+nineweb-skill.zip

@@ -1,0 +1,254 @@
+/* =====================================================================
+   nineweb-skill · apple-skin.css
+   Приводит все виды-эталоны к языку Apple: SF-типографика, открытый холст
+   #fff / #f5f5f7, один синий акцент #0071e3, мягкие радиусы и тени,
+   без жёстких рамок, готики и неона. Структура (навигация, герой, сетка)
+   не меняется — меняется только визуальный язык.
+   Подключается после локальных стилей шаблона.
+   ===================================================================== */
+
+/* ---------- Bento Summary ---------- */
+html[data-style="apple"]:has(.bs-grid) body { background: #f5f5f7; }
+html[data-style="apple"] .bs-top { background: rgba(255, 255, 255, 0.8); border-bottom: 1px solid rgba(0, 0, 0, 0.08); }
+html[data-style="apple"] .bs-brand__mark { border-radius: 9px; background: #1d1d1f; }
+html[data-style="apple"] .bs-search { background: #fff; border-color: transparent; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06); }
+html[data-style="apple"] .bs-avatar { background: #e8e8ed; color: #1d1d1f; }
+html[data-style="apple"] .bs-tile { border: 0; box-shadow: 0 2px 14px rgba(0, 0, 0, 0.06); }
+html[data-style="apple"] .bs-tile--orange { background: linear-gradient(150deg, #0a84ff, #0060df); color: #fff; }
+html[data-style="apple"] .bs-tile--orange .bs-k { color: rgba(255, 255, 255, 0.78); }
+html[data-style="apple"] .bs-tile--indigo { background: linear-gradient(150deg, #2c2c2e, #1d1d1f); color: #f5f5f7; }
+html[data-style="apple"] .bs-tile--indigo .bs-k { color: rgba(245, 245, 247, 0.66); }
+html[data-style="apple"] .bs-tile--lime { background: #e8f2ff; color: #1d1d1f; }
+html[data-style="apple"] .bs-tile--lime .bs-k { color: #6e6e73; }
+html[data-style="apple"] .bs-tile--sky { background: #fff; color: #1d1d1f; }
+html[data-style="apple"] .bs-tile--sky .bs-k { color: #6e6e73; }
+html[data-style="apple"] .bs-tile--ink { background: #1d1d1f; color: #f5f5f7; }
+html[data-style="apple"] .bs-day__now { background: #0071e3; }
+html[data-style="apple"] .bs-tasks__list li.is-done::before { border-color: #0071e3; background-color: #0071e3; }
+html[data-style="apple"] .bs-money__bars i { background: #d2d2d7; }
+html[data-style="apple"] .bs-money__bars i:nth-child(6) { background: #0071e3; }
+html[data-style="apple"] .bs-focus__ring { background: conic-gradient(#0071e3 0 62%, #e8e8ed 62% 100%); }
+html[data-style="apple"] .bs-music__bar i { background: #0071e3; }
+html[data-style="apple"] .bs-week__day i { background: #d2d2d7; }
+html[data-style="apple"] .bs-week__day:nth-child(6) i { background: #0071e3; }
+html[data-style="apple"] .bs-card__chip { background: #e8e8ed; }
+
+/* ---------- Editorial Gazette ---------- */
+html[data-style="apple"] .eg-masthead { border-bottom: 1px solid var(--hairline); padding-top: 0; }
+html[data-style="apple"] .eg-masthead__in { padding-top: 14px; }
+html[data-style="apple"] .eg-masthead__strip { font-family: var(--font-sans); letter-spacing: 0; text-transform: none; border-bottom: 1px solid var(--hairline); }
+html[data-style="apple"] .eg-masthead__name { font-size: clamp(2.4rem, 8vw, 5.4rem); letter-spacing: -0.04em; font-weight: 700; }
+html[data-style="apple"] .eg-rubrics { font-family: var(--font-sans); letter-spacing: 0; text-transform: none; font-size: 0.875rem; border-top-color: transparent; }
+html[data-style="apple"] .eg-lead h1 { font-weight: 700; letter-spacing: -0.035em; line-height: 1.02; }
+html[data-style="apple"] .eg-lead__standfirst { font-family: var(--font-sans); letter-spacing: -0.01em; }
+html[data-style="apple"] .eg-dropcap::first-letter { float: none; font-size: inherit; line-height: inherit; padding: 0; font-weight: inherit; color: inherit; }
+html[data-style="apple"] .eg-pull { border-left: 0; padding: 0; font-style: normal; font-weight: 600; letter-spacing: -0.02em; }
+html[data-style="apple"] .eg-figure__plate { border: 0; border-radius: 24px; background: linear-gradient(160deg, #eaf2ff 0%, #f5f5f7 55%, #e8e8ed 100%); }
+html[data-style="apple"] .eg-figure__plate::after { display: none; }
+html[data-style="apple"] .eg-side__box { border-top: 1px solid var(--hairline); }
+html[data-style="apple"] .eg-side__title { letter-spacing: 0; text-transform: none; color: var(--ink-secondary); font-weight: 600; }
+html[data-style="apple"] .eg-quote { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.02em; }
+html[data-style="apple"] .eg-quote cite { letter-spacing: 0; text-transform: none; }
+html[data-style="apple"] .eg-note h3 { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.02em; }
+html[data-style="apple"] .eg-notes, html[data-style="apple"] .eg-foot, html[data-style="apple"] .eg-archive { border-top-color: var(--hairline); }
+html[data-style="apple"] .eg-foot__in { font-family: var(--font-sans); letter-spacing: 0; text-transform: none; }
+
+/* ---------- Swiss Index ---------- */
+html[data-style="apple"] .si-rail { border-right: 1px solid var(--hairline); background: rgba(255, 255, 255, 0.86); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+html[data-style="apple"] .si-rail__mark { background: transparent; color: var(--ink-strong); width: auto; height: auto; font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.02em; }
+html[data-style="apple"] .si-rail__link { text-transform: none; letter-spacing: 0; font-size: 0.8125rem; }
+html[data-style="apple"] .si-rail__link b { color: var(--accent); }
+html[data-style="apple"] .si-rail__foot { font-family: var(--font-sans); text-transform: none; letter-spacing: 0.02em; }
+html[data-style="apple"] .si-meta { font-family: var(--font-sans); text-transform: none; letter-spacing: 0; border-bottom: 1px solid var(--hairline); }
+html[data-style="apple"] .si-hero { border-bottom: 1px solid var(--hairline); }
+html[data-style="apple"] .si-hero h1 { text-transform: none; font-weight: 700; letter-spacing: -0.045em; line-height: 0.96; }
+html[data-style="apple"] .si-hero__row { border-top: 1px solid var(--hairline); }
+html[data-style="apple"] .si-hero__facts { font-family: var(--font-sans); text-transform: none; letter-spacing: 0; }
+html[data-style="apple"] .si-services { border-bottom: 1px solid var(--hairline); }
+html[data-style="apple"] .si-service:hover { background: #f5f5f7; color: var(--ink-strong); }
+html[data-style="apple"] .si-service:hover .si-service__note { color: var(--ink-secondary); }
+html[data-style="apple"] .si-service:hover .si-service__num { color: var(--accent); }
+html[data-style="apple"] .si-service__name { text-transform: none; font-weight: 600; letter-spacing: -0.03em; }
+html[data-style="apple"] .si-service__num, html[data-style="apple"] .si-service__year { font-family: var(--font-sans); color: var(--accent); }
+html[data-style="apple"] .si-works { border-bottom: 1px solid var(--hairline); }
+html[data-style="apple"] .si-works__head h2 { text-transform: none; letter-spacing: -0.02em; font-size: 1.5rem; font-weight: 600; }
+html[data-style="apple"] .si-works__grid { border: 0; border-top: 1px solid var(--hairline); gap: 16px; padding-top: 16px; }
+html[data-style="apple"] .si-work { border: 0; border-radius: 18px; background: #f5f5f7; }
+html[data-style="apple"] .si-work:hover { background: #1d1d1f; color: #fff; }
+html[data-style="apple"] .si-work__top { font-family: var(--font-sans); text-transform: none; letter-spacing: 0; }
+html[data-style="apple"] .si-work__name { text-transform: none; font-weight: 600; letter-spacing: -0.03em; }
+html[data-style="apple"] .si-contact a.si-mail { text-transform: none; letter-spacing: -0.03em; font-weight: 600; border-bottom: 2px solid var(--accent); }
+html[data-style="apple"] .si-contact__label { font-family: var(--font-sans); text-transform: none; letter-spacing: 0; }
+html[data-style="apple"] .si-foot { font-family: var(--font-sans); text-transform: none; letter-spacing: 0; border-top: 1px solid var(--hairline); }
+
+/* ---------- Luxe Hotel (тёмный Apple-стиль) ---------- */
+html[data-style="apple"] .lh-mark { font-family: var(--font-display); font-weight: 600; font-size: 1.0625rem; letter-spacing: 0; text-transform: none; }
+html[data-style="apple"] .lh-top__btn { border-radius: 999px; font-size: 0.875rem; letter-spacing: 0; text-transform: none; padding: 8px 16px; border-color: rgba(255, 255, 255, 0.28); background: rgba(29, 29, 31, 0.55); }
+html[data-style="apple"] .lh-menu { background: rgba(0, 0, 0, 0.92); }
+html[data-style="apple"] .lh-menu__in a { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.03em; font-size: clamp(2rem, 5.4vw, 4.4rem); }
+html[data-style="apple"] .lh-hero { background: radial-gradient(70% 90% at 20% 10%, #1c2c4a 0%, rgba(28, 44, 74, 0) 55%), radial-gradient(70% 90% at 85% 80%, #3a2b52 0%, rgba(58, 43, 82, 0) 55%), linear-gradient(170deg, #1d1d1f 0%, #000 60%, #0a0a0c 100%); }
+html[data-style="apple"] .lh-hero::before, html[data-style="apple"] .lh-hero::after { display: none; }
+html[data-style="apple"] .lh-hero__over { color: var(--ink-secondary); letter-spacing: 0; text-transform: none; font-size: 0.875rem; }
+html[data-style="apple"] .lh-hero h1 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.035em; line-height: 1.02; font-size: clamp(2.8rem, 7vw, 6rem); }
+html[data-style="apple"] .lh-hero__bar { border-top: 1px solid rgba(255, 255, 255, 0.16); background: rgba(0, 0, 0, 0.25); }
+html[data-style="apple"] .lh-hero__cell b { color: var(--ink-secondary); letter-spacing: 0; text-transform: none; font-weight: 500; font-size: 0.8125rem; font-family: var(--font-sans); }
+html[data-style="apple"] .lh-rooms__head h2 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.03em; }
+html[data-style="apple"] .lh-room__plate, html[data-style="apple"] .lh-room__plate--b { background: linear-gradient(160deg, #2c2c2e, #111 70%); }
+html[data-style="apple"] .lh-room__plate::before, html[data-style="apple"] .lh-room__plate::after { display: none; }
+html[data-style="apple"] .lh-room__num { color: var(--ink-secondary); letter-spacing: 0.02em; font-family: var(--font-sans); font-size: 0.8125rem; }
+html[data-style="apple"] .lh-room__name { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.02em; }
+html[data-style="apple"] .lh-room__price { color: var(--ink-secondary); letter-spacing: 0; text-transform: none; font-size: 0.875rem; }
+html[data-style="apple"] .lh-book { background: #f5f5f7; }
+html[data-style="apple"] .lh-book h2 { font-family: var(--font-display); font-weight: 600; }
+html[data-style="apple"] .lh-book .input { border: 1px solid #d2d2d7; border-radius: 12px; }
+html[data-style="apple"] .lh-foot { background: #f5f5f7; border-top: 1px solid #d2d2d7; color: var(--ink-secondary); letter-spacing: 0; text-transform: none; }
+
+/* ---------- Terminal Forge (светлый Apple + тёмные окна) ---------- */
+html[data-style="apple"] .tf-bar { background: rgba(251, 251, 253, 0.86); border-bottom: 1px solid var(--hairline); color: var(--ink-secondary); }
+html[data-style="apple"] .tf-bar__path b { color: var(--ink-strong); }
+html[data-style="apple"] .tf-bar__status i { background: #30d158; }
+html[data-style="apple"] .tf-side { background: #fbfbfd; border-right: 1px solid var(--hairline); }
+html[data-style="apple"] .tf-side__label { font-family: var(--font-sans); color: var(--ink-secondary); letter-spacing: 0; text-transform: none; }
+html[data-style="apple"] .tf-tree li.is-active { background: rgba(0, 113, 227, 0.1); color: var(--ink-strong); }
+html[data-style="apple"] .tf-tab { font-family: var(--font-sans); font-size: 0.875rem; border-radius: 10px 10px 0 0; }
+html[data-style="apple"] .tf-tab:hover { background: #f5f5f7; }
+html[data-style="apple"] .tf-tab[aria-selected="true"] { background: #fff; border-color: #d2d2d7; }
+html[data-style="apple"] .tf-kicker { font-family: var(--font-sans); color: var(--ink-secondary); letter-spacing: 0; }
+html[data-style="apple"] .tf-h1 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.035em; }
+html[data-style="apple"] .tf-h1 span { color: var(--ink-strong); }
+html[data-style="apple"] .tf-cmd { background: #1d1d1f; border: 0; border-radius: 16px; }
+html[data-style="apple"] .tf-cmd code { color: #f5f5f7; }
+html[data-style="apple"] .tf-cmd code b { color: #64d2ff; }
+html[data-style="apple"] .tf-feat__k { font-family: var(--font-sans); color: var(--ink-secondary); letter-spacing: 0; font-size: 0.75rem; }
+html[data-style="apple"] .tf-feat h2 { font-weight: 600; letter-spacing: -0.01em; }
+html[data-style="apple"] .tf-log { background: #1d1d1f; border: 0; border-radius: 16px; color: #f5f5f7; }
+html[data-style="apple"] .tf-log .c-dim { color: #86868b; }
+html[data-style="apple"] .tf-log .c-ok { color: #64d2ff; }
+html[data-style="apple"] .tf-table thead th { font-family: var(--font-sans); letter-spacing: 0; }
+html[data-style="apple"] .tf-foot { font-family: var(--font-sans); letter-spacing: 0; }
+
+/* ---------- Kinetic Pulse (тёмный Apple event-стиль) ---------- */
+html[data-style="apple"] .kp-edge a { font-family: var(--font-sans); text-transform: none; letter-spacing: 0; font-size: 0.8125rem; }
+html[data-style="apple"] .kp-edge a b { color: var(--ink-secondary); font-weight: 500; }
+html[data-style="apple"] .kp-meta { font-family: var(--font-sans); letter-spacing: 0; text-transform: none; }
+html[data-style="apple"] .kp-display { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.05em; line-height: 0.9; }
+html[data-style="apple"] .kp-display .kp-outline { color: transparent; -webkit-text-stroke: 0; background: linear-gradient(90deg, #2997ff, #bf5af2 55%, #ff375f); -webkit-background-clip: text; background-clip: text; }
+html[data-style="apple"] .kp-hero__row { border-top: 1px solid rgba(255, 255, 255, 0.16); }
+html[data-style="apple"] .kp-scroll { font-family: var(--font-sans); text-transform: none; letter-spacing: 0; color: var(--ink-secondary); }
+html[data-style="apple"] .kp-works { border-top: 1px solid rgba(255, 255, 255, 0.16); }
+html[data-style="apple"] .kp-work { border-bottom-color: rgba(255, 255, 255, 0.12); }
+html[data-style="apple"] .kp-work:hover, html[data-style="apple"] .kp-work:focus-visible { background: #1d1d1f; color: #fff; }
+html[data-style="apple"] .kp-work:hover .kp-work__num { color: #fff; }
+html[data-style="apple"] .kp-work:hover .kp-work__cat, html[data-style="apple"] .kp-work:hover .kp-work__year { color: #a1a1a6; }
+html[data-style="apple"] .kp-work__name { font-family: var(--font-display); text-transform: none; font-weight: 600; letter-spacing: -0.035em; }
+html[data-style="apple"] .kp-work__cat, html[data-style="apple"] .kp-work__year { font-family: var(--font-sans); text-transform: none; letter-spacing: 0; }
+html[data-style="apple"] .kp-lime { background: #f5f5f7; color: #1d1d1f; }
+html[data-style="apple"] .kp-lime blockquote { font-family: var(--font-display); text-transform: none; font-weight: 700; letter-spacing: -0.035em; }
+html[data-style="apple"] .kp-lime p { color: #6e6e73; }
+html[data-style="apple"] .kp-about { border-bottom: 1px solid rgba(255, 255, 255, 0.16); }
+html[data-style="apple"] .kp-about h2 { font-family: var(--font-display); text-transform: none; font-weight: 600; letter-spacing: -0.03em; }
+html[data-style="apple"] .kp-team span:last-child { font-family: var(--font-sans); text-transform: none; letter-spacing: 0; }
+html[data-style="apple"] .kp-contact .kp-mail { font-family: var(--font-display); text-transform: none; font-weight: 600; letter-spacing: -0.035em; border-bottom: 2px solid var(--accent); }
+html[data-style="apple"] .kp-foot { font-family: var(--font-sans); text-transform: none; letter-spacing: 0; }
+html[data-style="apple"] .ticker { background: transparent; color: var(--ink-secondary); border-block: 1px solid rgba(255, 255, 255, 0.12); }
+
+/* ---------- Retro Records (светлый Apple) ---------- */
+html[data-style="apple"] .rt-ticket { border: 1px solid #d2d2d7; border-radius: 24px; box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06); }
+html[data-style="apple"] .rt-ticket__mark { background: #1d1d1f; color: #fff; border: 0; border-radius: 12px; font-family: var(--font-sans); font-weight: 700; font-size: 0.9375rem; }
+html[data-style="apple"] .rt-ticket__name { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.02em; text-transform: none; }
+html[data-style="apple"] .rt-ticket__cell { border-left: 1px solid #d2d2d7; font-family: var(--font-sans); letter-spacing: 0; text-transform: none; color: var(--ink-secondary); }
+html[data-style="apple"] .rt-ticket__cell b { font-family: var(--font-display); font-weight: 600; font-size: 0.9375rem; color: var(--ink-strong); }
+html[data-style="apple"] .rt-ticket__stub { border-left: 1px solid #d2d2d7; background: #f5f5f7; color: var(--ink-strong); font-family: var(--font-display); font-weight: 600; font-size: 0.9375rem; }
+html[data-style="apple"] .rt-chips a { border: 1px solid #d2d2d7; background: #f5f5f7; font-weight: 500; font-size: 0.875rem; }
+html[data-style="apple"] .rt-chips a:hover { background: #1d1d1f; color: #fff; }
+html[data-style="apple"] .rt-hero h1 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.045em; text-transform: none; }
+html[data-style="apple"] .rt-disc { border: 0; box-shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.5); }
+html[data-style="apple"] .rt-disc__label { background: linear-gradient(145deg, #ff375f, #ff9f0a); color: #fff; box-shadow: none; font-weight: 600; }
+html[data-style="apple"] .rt-disc__label small { font-family: var(--font-sans); font-size: 0.625rem; }
+html[data-style="apple"] .rt-sticker, html[data-style="apple"] .rt-disc__sticker { display: none; }
+html[data-style="apple"] .rt-shelf-sec { background: #f5f5f7; border-block: 0; }
+html[data-style="apple"] .rt-shelf__head h2, html[data-style="apple"] .rt-program h2 { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.03em; text-transform: none; }
+html[data-style="apple"] .rt-record { border: 0; border-radius: 20px; box-shadow: 0 2px 14px rgba(0, 0, 0, 0.07); }
+html[data-style="apple"] .rt-cover { border: 0; border-radius: 12px; }
+html[data-style="apple"] .rt-record b { font-family: var(--font-display); font-weight: 600; font-size: 1rem; letter-spacing: -0.01em; }
+html[data-style="apple"] .rt-record em { font-family: var(--font-display); font-weight: 600; }
+html[data-style="apple"] .rt-program__list { border-top: 1px solid #d2d2d7; }
+html[data-style="apple"] .rt-row { border-bottom: 1px solid #e8e8ed; }
+html[data-style="apple"] .rt-row__time { font-family: var(--font-sans); color: var(--ink-secondary); font-weight: 500; }
+html[data-style="apple"] .rt-row__what { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.02em; }
+html[data-style="apple"] .rt-visit__box { border: 0; border-radius: 28px; background: #f5f5f7; box-shadow: none; }
+html[data-style="apple"] .rt-visit__box h2 { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.02em; }
+html[data-style="apple"] .rt-foot { background: #f5f5f7; color: var(--ink-secondary); border-top: 1px solid #d2d2d7; }
+html[data-style="apple"] .rt-foot__in { font-weight: 400; letter-spacing: 0; text-transform: none; }
+
+/* ---------- Noir Cinema (тёмный Apple TV-стиль) ---------- */
+html[data-style="apple"] .nc-bar { border-bottom: 1px solid rgba(255, 255, 255, 0.14); font-family: var(--font-sans); letter-spacing: 0; text-transform: none; }
+html[data-style="apple"] .nc-bar__rec i { background: #ff453a; }
+html[data-style="apple"] .nc-frame { border: 0; border-radius: 28px; background: linear-gradient(180deg, #1d1d1f 0%, #000 70%); }
+html[data-style="apple"] .nc-frame::before { background: radial-gradient(60% 80% at 22% 30%, rgba(41, 151, 255, 0.28), transparent 60%), radial-gradient(50% 70% at 80% 70%, rgba(191, 90, 242, 0.22), transparent 60%); }
+html[data-style="apple"] .nc-frame h1 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.035em; text-transform: none; }
+html[data-style="apple"] .nc-frame__sub, html[data-style="apple"] .nc-under { font-family: var(--font-sans); letter-spacing: 0; text-transform: none; }
+html[data-style="apple"] .nc-about, html[data-style="apple"] .nc-afisha { border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
+html[data-style="apple"] .nc-about h2, html[data-style="apple"] .nc-afisha h2 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.03em; text-transform: none; }
+html[data-style="apple"] .nc-mono { font-family: var(--font-sans); letter-spacing: 0; color: var(--ink-secondary); }
+html[data-style="apple"] .nc-table thead th { font-family: var(--font-sans); letter-spacing: 0; text-transform: none; }
+html[data-style="apple"] .nc-table th, html[data-style="apple"] .nc-table td { border-bottom-color: rgba(255, 255, 255, 0.12); }
+html[data-style="apple"] .nc-table tbody tr:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
+html[data-style="apple"] .nc-table tbody tr:hover .nc-mono { color: #a1a1a6; }
+html[data-style="apple"] .nc-table .nc-film { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.02em; text-transform: none; font-size: 1.125rem; }
+html[data-style="apple"] .nc-quote blockquote { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.03em; text-transform: none; }
+html[data-style="apple"] .nc-quote cite { font-family: var(--font-sans); letter-spacing: 0; text-transform: none; }
+html[data-style="apple"] .nc-foot { font-family: var(--font-sans); letter-spacing: 0; text-transform: none; border-top-color: rgba(255, 255, 255, 0.14); }
+
+/* ---------- Zen House (светлый Apple) ---------- */
+html[data-style="apple"] .zh-name { font-family: var(--font-sans); font-weight: 600; letter-spacing: 0.08em; text-transform: none; color: var(--ink-secondary); }
+html[data-style="apple"] .zh-index a { font-family: var(--font-sans); color: var(--ink-secondary); }
+html[data-style="apple"] .zh-hero__cap { font-family: var(--font-sans); letter-spacing: 0.02em; text-transform: none; }
+html[data-style="apple"] .zh-hero h1 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.04em; line-height: 1.02; }
+html[data-style="apple"] .zh-plate__visual { border-radius: 28px; background: linear-gradient(160deg, #e8e8ed, #d2d2d7); }
+html[data-style="apple"] .zh-plate--b .zh-plate__visual { background: linear-gradient(160deg, #e9f1ff, #cfe1ff); }
+html[data-style="apple"] .zh-plate--c .zh-plate__visual { background: linear-gradient(160deg, #f2f2f7, #dcdce2); }
+html[data-style="apple"] .zh-plate__visual::before { background: linear-gradient(180deg, rgba(255, 255, 255, 0.5), transparent 45%); }
+html[data-style="apple"] .zh-plate__cap { font-family: var(--font-sans); border-top: 1px solid var(--hairline); }
+html[data-style="apple"] .zh-plate__cap span:first-child { font-family: var(--font-sans); letter-spacing: 0; }
+html[data-style="apple"] .zh-phil { border-top: 1px solid var(--hairline); }
+html[data-style="apple"] .zh-phil h2 { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.03em; }
+html[data-style="apple"] .zh-phil__row span:first-child { font-family: var(--font-sans); color: var(--ink-secondary); }
+html[data-style="apple"] .zh-contact { border-top: 1px solid var(--hairline); }
+html[data-style="apple"] .zh-contact h2 { font-family: var(--font-sans); letter-spacing: 0.02em; text-transform: none; }
+html[data-style="apple"] .zh-contact a.zh-mail { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.03em; border-bottom: 2px solid var(--accent); }
+html[data-style="apple"] .zh-foot { font-family: var(--font-sans); letter-spacing: 0; text-transform: none; }
+
+/* ---------- Aero Desktop (светлый Apple + Liquid Glass) ---------- */
+html[data-style="apple"]:has(.au-desktop) body { background: radial-gradient(120% 70% at 85% 0%, #e8f2ff 0%, rgba(232, 242, 255, 0) 55%), #f5f5f7; }
+html[data-style="apple"] .au-menubar { background: rgba(255, 255, 255, 0.78); border-bottom: 1px solid rgba(0, 0, 0, 0.08); color: var(--ink); }
+html[data-style="apple"] .au-menubar__brand { color: var(--ink-strong); font-family: var(--font-display); font-weight: 600; }
+html[data-style="apple"] .au-menubar__links a { color: var(--ink); }
+html[data-style="apple"] .au-menubar__clock { color: var(--ink-secondary); }
+html[data-style="apple"] .au-window { background: #fff; border: 1px solid rgba(0, 0, 0, 0.08); border-radius: 24px; box-shadow: 0 24px 48px -28px rgba(0, 0, 0, 0.3), 0 2px 8px rgba(0, 0, 0, 0.04); }
+html[data-style="apple"] .au-window__bar { background: #f5f5f7; border-bottom: 1px solid rgba(0, 0, 0, 0.06); color: var(--ink-secondary); font-family: var(--font-sans); }
+html[data-style="apple"] .au-dots i:nth-child(1) { background: #ff5f57; }
+html[data-style="apple"] .au-dots i:nth-child(2) { background: #febc2e; }
+html[data-style="apple"] .au-dots i:nth-child(3) { background: #28c840; }
+html[data-style="apple"] .au-player__copy h1 { color: var(--ink-strong); font-weight: 700; }
+html[data-style="apple"] .au-player__lead, html[data-style="apple"] .au-player__meta { color: var(--ink-secondary); }
+html[data-style="apple"] .au-player__meta b { color: var(--ink-strong); }
+html[data-style="apple"] .au-progress { background: #e8e8ed; }
+html[data-style="apple"] .au-progress i { background: #0071e3; }
+html[data-style="apple"] .au-times { color: var(--ink-secondary); }
+html[data-style="apple"] .au-eq i { background: linear-gradient(180deg, #64b5ff, #0071e3); }
+html[data-style="apple"] .au-window h2 { color: var(--ink-strong) !important; }
+html[data-style="apple"] .au-slider { color: var(--ink-secondary); }
+html[data-style="apple"] .au-slider span:last-child { background: #e8e8ed; }
+html[data-style="apple"] .au-slider span:last-child::after { background: #0071e3; }
+html[data-style="apple"] .au-glass-tip { color: var(--ink); }
+html[data-style="apple"] .au-library { background: #1d1d1f; }
+html[data-style="apple"] .au-library p { color: #a1a1a6; }
+html[data-style="apple"] .au-track { background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.12); }
+html[data-style="apple"] .au-track__a { color: #a1a1a6; }
+html[data-style="apple"] .au-about h2 { color: var(--ink-strong); font-weight: 600; }
+html[data-style="apple"] .au-about p { color: var(--ink-secondary); }
+html[data-style="apple"] .au-facts div { background: #f5f5f7; border: 0; border-radius: 18px; }
+html[data-style="apple"] .au-facts b { color: var(--ink-strong); }
+html[data-style="apple"] .au-facts span { color: var(--ink-secondary); }
+html[data-style="apple"] .au-foot { color: var(--ink-secondary); }

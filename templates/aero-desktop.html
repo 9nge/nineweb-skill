@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ru" data-style="apple" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AquaWave — музыка цвета моря</title>
+  <meta name="description" content="AquaWave — вымышленный музыкальный плеер. Шаблон-образец в стиле Apple (Liquid Glass): рабочий стол с меню-баром, окнами плеера и эквалайзера, стеклянный док с кнопками и преломлением.">
+  <!-- ПАСПОРТ СТРАНИЦЫ · nineweb-skill
+       Н1 навигация: desktop-menubar (верхний меню-бар ОС) + bottom-dock (стеклянный док с иконками)
+       Н2 первый экран: desktop-window (окно плеера на «рабочем столе»)
+       Н3 сетка: window-stack (окна плеера, эквалайзера и библиотеки)
+       Н4 типографика: rounded-friendly (округлый гротеск, тёмно-синие чернила)
+       Н5 ритм: air-bands + contrast-band (тёмно-синяя полоса библиотеки)
+       Н6 материал: glass (стеклянные кнопки дока и панели) + soft-shadow
+       Н7 движение: pointer-glare (glass.js), segmented (app.js), hover-shift -->
+  <link rel="stylesheet" href="../assets/tokens.css">
+  <link rel="stylesheet" href="../assets/themes.css">
+  <link rel="stylesheet" href="../assets/glass.css">
+  <link rel="stylesheet" href="../assets/patterns.css">
+  <link rel="stylesheet" href="../assets/apple-skin.css">
+  <style>
+    /* Вид 10 · Aero Desktop — плеер AquaWave */
+    .au-menubar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 18px; padding: 8px clamp(14px, 2.4vw, 24px); background: rgba(255, 255, 255, 0.62); -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%); border-bottom: 1px solid rgba(255, 255, 255, 0.8); font-size: 0.8125rem; }
+    .au-menubar__brand { font-family: var(--font-display); font-weight: 800; color: #0b2a4a; text-decoration: none; }
+    .au-menubar__links { display: flex; gap: 14px; }
+    .au-menubar__links a { color: #1d4a6e; text-decoration: none; }
+    .au-menubar__links a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .au-menubar__clock { margin-left: auto; font-family: var(--font-mono); font-size: 0.75rem; color: #1d4a6e; }
+
+    .au-desktop { max-width: 1120px; margin-inline: auto; padding: clamp(20px, 3.2vw, 40px) clamp(14px, 2.6vw, 28px) 120px; display: grid; gap: clamp(18px, 2.6vw, 28px); }
+    .au-window { border-radius: 26px; overflow: hidden; background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(230, 246, 255, 0.78)); border: 1px solid rgba(255, 255, 255, 0.95); box-shadow: 0 24px 48px -22px rgba(10, 100, 170, 0.42), inset 0 1px 0 #fff; }
+    .au-window__bar { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(205, 235, 255, 0.75)); border-bottom: 1px solid rgba(10, 100, 170, 0.15); font-size: 0.75rem; font-weight: 600; color: #1d4a6e; }
+    .au-dots { display: inline-flex; gap: 6px; margin-right: 6px; }
+    .au-dots i { width: 10px; height: 10px; border-radius: 50%; background: #9fd8f5; }
+    .au-dots i:nth-child(1) { background: #7ed0ff; } .au-dots i:nth-child(2) { background: #9be8c8; } .au-dots i:nth-child(3) { background: #ffd27a; }
+    .au-window__body { padding: clamp(16px, 2.4vw, 28px); }
+
+    .au-player { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(16px, 2.6vw, 32px); align-items: center; }
+    .au-art { position: relative; aspect-ratio: 1; border-radius: 22px; background: radial-gradient(circle at 28% 22%, #d8f6ff 0%, #58c4f2 34%, #1b6fd0 72%, #0b2a55 100%); display: flex; align-items: flex-end; justify-content: center; gap: 5px; padding-bottom: 20%; overflow: hidden; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 14px 26px -14px rgba(6, 80, 150, 0.6); }
+    .au-art::before { content: ""; position: absolute; top: 12%; right: 14%; width: 58%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 32% 30%, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.12) 40%, transparent 70%); border: 1px solid rgba(255, 255, 255, 0.5); }
+    .au-art i { position: relative; z-index: 1; width: 7px; border-radius: 4px; background: rgba(255, 255, 255, 0.92); }
+    .au-art i:nth-child(1) { height: 22px; } .au-art i:nth-child(2) { height: 40px; } .au-art i:nth-child(3) { height: 28px; } .au-art i:nth-child(4) { height: 54px; } .au-art i:nth-child(5) { height: 18px; }
+
+    .au-player__copy h1 { margin: 0 0 10px; font-size: clamp(1.9rem, 4.2vw, 3.2rem); line-height: 1.02; letter-spacing: -0.03em; color: #06203a; }
+    .au-player__lead { margin: 0 0 16px; color: #1d4a6e; line-height: 1.5; max-width: 40ch; }
+    .au-player__meta { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.8125rem; color: #1d4a6e; margin-bottom: 14px; }
+    .au-player__meta b { color: #06203a; }
+
+    .au-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .au-controls .glass-btn { display: inline-grid; place-items: center; width: 48px; height: 48px; padding: 0; min-height: 0; }
+    .au-controls .glass-btn svg { width: 20px; height: 20px; }
+    .au-controls .glass-btn--accent { width: 56px; height: 56px; }
+    .au-controls .glass-btn--accent svg { width: 24px; height: 24px; }
+    .au-progress { height: 6px; border-radius: 99px; background: rgba(10, 100, 170, 0.16); overflow: hidden; }
+    .au-progress i { display: block; width: 42%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #7ed0ff, #0a9fe4); }
+    .au-times { display: flex; justify-content: space-between; margin-top: 6px; font-family: var(--font-mono); font-size: 0.6875rem; color: #1d4a6e; }
+
+    .au-row2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(18px, 2.6vw, 28px); align-items: start; }
+    .au-eq { display: flex; align-items: flex-end; gap: 5px; height: 92px; margin: 8px 0 12px; }
+    .au-eq i { flex: 1; border-radius: 4px 4px 0 0; background: linear-gradient(180deg, #8fe6ff, #0a8fe0); }
+    .au-eq i:nth-child(1) { height: 34%; } .au-eq i:nth-child(2) { height: 58%; } .au-eq i:nth-child(3) { height: 44%; } .au-eq i:nth-child(4) { height: 82%; }
+    .au-eq i:nth-child(5) { height: 66%; } .au-eq i:nth-child(6) { height: 92%; } .au-eq i:nth-child(7) { height: 50%; } .au-eq i:nth-child(8) { height: 28%; }
+    .au-sliders { display: grid; gap: 8px; }
+    .au-slider { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 10px; align-items: center; font-size: 0.6875rem; color: #1d4a6e; }
+    .au-slider span:last-child { height: 6px; border-radius: 99px; background: rgba(10, 100, 170, 0.16); position: relative; }
+    .au-slider span:last-child::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: var(--v, 60%); border-radius: inherit; background: linear-gradient(90deg, #7ed0ff, #0a9fe4); }
+
+    .au-glass-tip { padding: clamp(14px, 2vw, 20px); border-radius: 22px; font-size: 0.875rem; color: #0b2a4a; }
+    .au-glass-tip b { display: block; margin-bottom: 4px; }
+
+    /* Библиотека — тёмная полоса */
+    .au-library { background: linear-gradient(160deg, #053a66 0%, #075a94 55%, #0a86c4 100%); color: #eaf7ff; padding: clamp(34px, 5vw, 64px) 0; margin-top: 10px; }
+    .au-library__in { max-width: 1120px; margin-inline: auto; padding-inline: clamp(14px, 2.6vw, 28px); }
+    .au-library h2 { margin: 0 0 6px; font-size: clamp(1.7rem, 3.4vw, 2.6rem); letter-spacing: -0.02em; }
+    .au-library p { margin: 0 0 18px; color: #b8e6ff; }
+    .au-tracks { display: grid; gap: 8px; }
+    .au-track { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto auto; gap: 12px; align-items: center; padding: 10px 14px; border-radius: 16px; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.22); }
+    .au-track__n { font-family: var(--font-mono); font-size: 0.75rem; color: #9be8ff; }
+    .au-track__t { font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .au-track__a { font-size: 0.8125rem; color: #b8e6ff; white-space: nowrap; }
+    .au-track__d { font-family: var(--font-mono); font-size: 0.75rem; color: #9be8ff; }
+
+    .au-about { max-width: 1120px; margin-inline: auto; padding: clamp(30px, 4vw, 52px) clamp(14px, 2.6vw, 28px) 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(18px, 4vw, 48px); }
+    .au-about h2 { margin: 0 0 10px; font-size: clamp(1.6rem, 3vw, 2.2rem); color: #06203a; letter-spacing: -0.02em; }
+    .au-about p { margin: 0; color: #1d4a6e; line-height: 1.6; max-width: 46ch; }
+    .au-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-content: start; }
+    .au-facts div { padding: 12px; border-radius: 16px; background: rgba(255, 255, 255, 0.6); border: 1px solid rgba(255, 255, 255, 0.9); }
+    .au-facts b { display: block; font-size: 1.5rem; letter-spacing: -0.02em; color: #06203a; }
+    .au-facts span { font-size: 0.75rem; color: #1d4a6e; }
+
+    /* Док */
+    .au-dock { position: fixed; z-index: 30; left: 50%; bottom: 18px; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 999px; max-width: calc(100% - 24px); }
+    .au-dock__icon { display: inline-grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; }
+    .au-dock__icon svg { width: 20px; height: 20px; }
+    .au-dock__sep { width: 1px; height: 28px; background: var(--glass-edge); margin-inline: 4px; }
+
+    .au-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; max-width: 1120px; margin: 0 auto; padding: 18px clamp(14px, 2.6vw, 28px) 28px; font-size: 0.75rem; color: #1d4a6e; }
+    .au-foot a { color: inherit; }
+
+    @media (max-width: 860px) {
+      .au-player { grid-template-columns: minmax(0, 1fr); }
+      .au-row2 { grid-template-columns: minmax(0, 1fr); }
+      .au-about { grid-template-columns: minmax(0, 1fr); }
+      .au-menubar__links { display: none; }
+      .au-track { grid-template-columns: 28px minmax(0, 1fr) auto; }
+      .au-track__a { display: none; }
+    }
+  </style>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Перейти к содержимому</a>
+
+<header class="au-menubar">
+  <a class="au-menubar__brand" href="#top">AquaWave</a>
+  <nav class="au-menubar__links" aria-label="Разделы">
+    <a href="#player">Плеер</a>
+    <a href="#library">Библиотека</a>
+    <a href="#about">О сервисе</a>
+  </nav>
+  <span class="au-menubar__clock" aria-hidden="true">13:50</span>
+</header>
+
+<main id="main" class="au-desktop">
+  <!-- Окно плеера -->
+  <section class="au-window" id="player" aria-labelledby="au-title">
+    <div class="au-window__bar">
+      <span class="au-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      AquaWave — плеер.mp3
+    </div>
+    <div class="au-window__body">
+      <div class="au-player">
+        <div class="au-art" role="img" aria-label="Обложка: голубая волна и столбики эквалайзера">
+          <i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <div class="au-player__copy">
+          <h1 id="au-title">Музыка цвета моря.</h1>
+          <p class="au-player__lead">Плеер, который подстраивает звук под комнату и настроение. Сейчас играет — «Прилив».</p>
+          <div class="au-player__meta"><span><b>Прилив</b> · демо-трек</span><span>3:42</span><span>Lossless</span></div>
+          <div class="au-controls">
+            <button class="glass-btn glass-btn--light glass--lens glass--interactive" type="button" aria-label="Предыдущий трек">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+            </button>
+            <button class="glass-btn glass-btn--accent glass--prism glass--interactive" type="button" aria-label="Пауза">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>
+            </button>
+            <button class="glass-btn glass-btn--light glass--lens glass--interactive" type="button" aria-label="Следующий трек">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+          <div class="au-progress" role="img" aria-label="Прогресс трека: 42 процента"><i></i></div>
+          <div class="au-times"><span>1:33</span><span>3:42</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="au-row2">
+    <!-- Окно эквалайзера -->
+    <section class="au-window" aria-labelledby="au-eq-title">
+      <div class="au-window__bar">
+        <span class="au-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        Эквалайзер
+      </div>
+      <div class="au-window__body">
+        <h2 id="au-eq-title" style="margin: 0 0 4px; font-size: 1.05rem; color: #06203a;">Морской бриз</h2>
+        <div class="au-eq" role="img" aria-label="Восемь столбиков эквалайзера"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="au-sliders">
+          <div class="au-slider"><span>Бас</span><span style="--v: 72%"></span></div>
+          <div class="au-slider"><span>Середина</span><span style="--v: 54%"></span></div>
+          <div class="au-slider"><span>Верх</span><span style="--v: 66%"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Стеклянная подсказка -->
+    <aside class="glass glass--frost glass--panel au-glass-tip" aria-label="Подсказка">
+      <b>Стекло с преломлением</b>
+      Кнопки в доке и плеере — настоящие `.glass-btn` с `glass--prism` и `glass--lens`: блик следует за курсором, по кромке — преломление. Нажмите на play — кнопка увеличится.
+    </aside>
+  </div>
+</main>
+
+<!-- Библиотека -->
+<section class="au-library" id="library" aria-labelledby="au-library-title">
+  <div class="au-library__in">
+    <h2 id="au-library-title">Библиотека</h2>
+    <p>Подборки «Море», «Утро», «Ночь» — собираются под настроение. Демо-треки вымышлены.</p>
+    <div class="au-tracks">
+      <div class="au-track"><span class="au-track__n">01</span><span class="au-track__t">Прилив</span><span class="au-track__a">Aqua Mix</span><span class="au-track__d">3:42</span></div>
+      <div class="au-track"><span class="au-track__n">02</span><span class="au-track__t">Морской бриз</span><span class="au-track__a">Aqua Mix</span><span class="au-track__d">4:05</span></div>
+      <div class="au-track"><span class="au-track__n">03</span><span class="au-track__t">Глубина</span><span class="au-track__a">Ночная подборка</span><span class="au-track__d">5:18</span></div>
+      <div class="au-track"><span class="au-track__n">04</span><span class="au-track__t">Пена у берега</span><span class="au-track__a">Утренняя подборка</span><span class="au-track__d">2:56</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="au-about" id="about" aria-labelledby="au-about-title">
+  <div>
+    <h2 id="au-about-title">Плеер, который слушает комнату.</h2>
+    <p>AquaWave измеряет акустику за 0,2 секунды и меняет сцену: голос остаётся в центре, бас — чистым. Ничего настраивать не нужно. Это вымышленный сервис для демонстрации вида.</p>
+  </div>
+  <div class="au-facts" aria-label="Показатели сервиса">
+    <div><b>0,2 с</b><span>подстройка под комнату</span></div>
+    <div><b>24 бит</b><span>звук без потерь</span></div>
+    <div><b>60 млн</b><span>треков в каталоге</span></div>
+  </div>
+</section>
+
+<footer class="au-foot">
+  <span>© 2026 AquaWave — вымышленный сервис · демо</span>
+  <span>nineweb-skill · вид: рабочий стол · <a href="../templates/index.html">атлас видов</a></span>
+</footer>
+
+<nav class="au-dock glass glass--edge glass--interactive" aria-label="Док">
+  <a class="glass-btn glass-btn--light glass--lens glass--interactive au-dock__icon" href="#player" aria-label="Плеер">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="7" cy="18" r="2.2"/><circle cx="17" cy="16" r="2.2"/></svg>
+  </a>
+  <a class="glass-btn glass-btn--light glass--lens glass--interactive au-dock__icon" href="#library" aria-label="Библиотека">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h4v14H5zM11 5h4v14h-4zM17.5 6l3 13-1.9.4-3-13z"/></svg>
+  </a>
+  <a class="glass-btn glass-btn--light glass--lens glass--interactive au-dock__icon" href="#about" aria-label="О сервисе">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v6M12 7.5v.5"/></svg>
+  </a>
+  <span class="au-dock__sep" aria-hidden="true"></span>
+  <a class="glass-btn glass-btn--accent glass--prism glass--interactive" href="#player" style="padding-inline: 18px; border-radius: 999px;">Слушать</a>
+</nav>
+
+<script src="../assets/glass.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

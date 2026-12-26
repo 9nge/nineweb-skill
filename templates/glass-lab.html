@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="ru" data-style="apple" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Glass Lab — девять видов преломления света · nineweb-skill</title>
+  <meta name="description" content="Лаборатория стекла nineweb-skill: преломление по краям, призма, линза, рябь, каустика, мороз, хром и стеклянные кнопки в шапке.">
+  <link rel="stylesheet" href="../assets/tokens.css">
+  <link rel="stylesheet" href="../assets/glass.css">
+  <style>
+    body { background: #04050a; }
+    .lab { overflow: clip; }
+
+    /* Hero-сцена: насыщенный фон, поверх — стекло */
+    .lab-hero { position: relative; padding: 24px 0 clamp(48px, 6vw, 88px); }
+    .lab-scene {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      border-radius: var(--radius-hero);
+      padding: clamp(28px, 5vw, 64px);
+      min-height: clamp(520px, 62vw, 680px);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: 22px;
+      box-shadow: 0 50px 120px -40px rgba(0, 0, 0, .8);
+    }
+    .lab-scene__bg {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(70% 90% at 8% 18%, #ffb672 0%, rgba(255, 182, 114, 0) 55%),
+        radial-gradient(60% 80% at 92% 12%, #6d63ff 0%, rgba(109, 99, 255, 0) 58%),
+        radial-gradient(70% 90% at 76% 100%, #ff5fa8 0%, rgba(255, 95, 168, 0) 60%),
+        linear-gradient(140deg, #1a1038 0%, #5a2a82 38%, #d24d7e 68%, #ffb070 100%);
+    }
+    /* Проверочная сетка и крупные буквы: на них видно, как стекло искажает фон */
+    .lab-scene__grid {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      opacity: .55;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, .16) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, .16) 1px, transparent 1px);
+      background-size: 44px 44px;
+      -webkit-mask-image: linear-gradient(180deg, #000, rgba(0, 0, 0, .25));
+      mask-image: linear-gradient(180deg, #000, rgba(0, 0, 0, .25));
+    }
+    .lab-scene__type {
+      position: absolute;
+      left: -2vw;
+      right: -2vw;
+      top: 6%;
+      z-index: -1;
+      font-size: clamp(4rem, 12vw, 10.5rem);
+      font-weight: 800;
+      line-height: .86;
+      letter-spacing: -0.05em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      color: rgba(255, 255, 255, .12);
+      user-select: none;
+      pointer-events: none;
+    }
+    .lab-scene__type span { display: block; }
+    .lab-scene__type span:nth-child(2) { margin-left: 8%; color: rgba(255, 255, 255, .2); }
+    .lab-kicker {
+      display: inline-flex; align-items: center; gap: 8px;
+      align-self: flex-start;
+      padding: 8px 14px;
+      font-size: .8125rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+    }
+    .lab-title {
+      max-width: 14ch;
+      font-size: clamp(2.6rem, 5.8vw, 5.25rem);
+      line-height: .98;
+      letter-spacing: -0.045em;
+      color: #fff;
+      text-shadow: 0 2px 30px rgba(20, 10, 50, .35);
+    }
+    .lab-lead { max-width: 54ch; color: rgba(255, 255, 255, .82); font-size: var(--text-lead); line-height: 1.45; }
+    .lab-hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
+
+    .lab-note { color: var(--ink-secondary); font-size: .875rem; line-height: 1.5; max-width: 70ch; }
+
+    /* Кнопки в шапке */
+    .lab-header-row {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      border-radius: var(--radius-2xl);
+      padding: clamp(20px, 3vw, 32px);
+      display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
+      background:
+        linear-gradient(90deg, rgba(0, 0, 0, .28) 1px, transparent 1px) 0 0 / 28px 28px,
+        linear-gradient(rgba(0, 0, 0, .28) 1px, transparent 1px) 0 0 / 28px 28px,
+        linear-gradient(115deg, #ffd08a 0%, #ff7fb0 34%, #8f7bff 68%, #38bdf8 100%);
+      box-shadow: var(--shadow-lg);
+    }
+    .lab-header-row .lab-token { color: rgba(13, 12, 24, .72); font-size: .75rem; font-weight: 600; letter-spacing: .02em; text-align: center; width: 100%; margin-top: 4px; }
+    .lab-btn-wrap { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .lab-btn-wrap code { font-family: var(--font-mono); font-size: .6875rem; color: rgba(13, 12, 24, .75); }
+
+    /* Сетка вариантов */
+    .variant-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .variant {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      min-height: 260px;
+      border-radius: 28px;
+      padding: 18px;
+      display: flex; flex-direction: column; justify-content: flex-end; gap: 10px;
+    }
+    .variant__bg { position: absolute; inset: 0; z-index: -1; }
+    .variant__bg--a { background: linear-gradient(135deg, #ffcf8a 0%, #ff6fae 38%, #7a5cff 72%, #2779ff 100%); }
+    .variant__bg--b { background: repeating-linear-gradient(115deg, #0b0c10 0 16px, #f6f6f6 16px 32px); }
+    .variant__bg--c { background:
+        radial-gradient(circle at 22% 26%, #ffe066 0 12%, transparent 13%),
+        radial-gradient(circle at 72% 68%, #45f0c8 0 16%, transparent 17%),
+        radial-gradient(circle at 44% 84%, #ff7ad9 0 14%, transparent 15%),
+        linear-gradient(160deg, #2b1b78, #0c1038 70%); }
+    .variant__bg--d { background:
+        linear-gradient(45deg, #ffd18a 25%, transparent 25%) 0 0 / 36px 36px,
+        linear-gradient(-45deg, #ffd18a 25%, transparent 25%) 0 0 / 36px 36px,
+        linear-gradient(45deg, transparent 75%, #ffd18a 75%) 0 0 / 36px 36px,
+        linear-gradient(-45deg, transparent 75%, #ffd18a 75%) 0 0 / 36px 36px,
+        linear-gradient(135deg, #ff5a7a, #5b4bff); }
+    .variant__bg--e { background: conic-gradient(from 40deg, #ff6b6b, #ffd93d, #6bffb8, #4dc9ff, #8b6bff, #ff6bd6, #ff6b6b); }
+    .variant__bg--f { background: linear-gradient(160deg, #0f172a 0%, #1d4ed8 46%, #38bdf8 100%); }
+    .variant__bg--g { background: linear-gradient(135deg, #f97316 0%, #db2777 50%, #4f46e5 100%); }
+    .variant__bg--h { background: linear-gradient(135deg, #0a0a0a 0%, #333 50%, #fafafa 100%); }
+    .variant__label {
+      position: absolute; top: 16px; left: 16px;
+      font-family: var(--font-mono); font-size: .75rem; font-weight: 600;
+      padding: 6px 10px; border-radius: 8px;
+      background: rgba(6, 8, 16, .62); color: #fff;
+    }
+    .variant__hint { color: #fff; font-size: .8125rem; line-height: 1.4; text-shadow: 0 1px 10px rgba(0, 0, 0, .45); }
+    .variant__bar { display: flex; align-items: center; gap: 8px; align-self: flex-start; padding: 8px 10px; border-radius: var(--radius-pill); color: #fff; font-size: .875rem; font-weight: 600; }
+    .variant__bar .icon-btn { width: 36px; height: 36px; color: #fff; }
+
+    .lab-cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .lab-table { width: 100%; border-collapse: collapse; font-size: .9375rem; }
+    .lab-table th, .lab-table td { text-align: left; padding: 14px 18px 14px 0; border-bottom: 1px solid var(--hairline); vertical-align: top; }
+    .lab-table th { color: var(--ink-secondary); font-weight: 500; white-space: nowrap; }
+    .lab-table code { font-family: var(--font-mono); font-size: .8em; color: var(--link); }
+
+    @media (max-width: 980px) {
+      .variant-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      .variant-grid { grid-template-columns: minmax(0, 1fr); }
+      .lab-scene { border-radius: var(--radius-2xl); min-height: 560px; }
+    }
+  </style>
+</head>
+<body>
+<a class="skip-link" href="#main">Перейти к содержанию</a>
+
+<header class="site-header" id="top">
+  <nav class="floating-nav glass glass--edge glass--interactive" aria-label="Основная навигация" data-elevated="false">
+    <a class="brand" href="#top" aria-label="Glass Lab — на главную">
+      <span class="brand__mark" aria-hidden="true">9</span>
+      GLASS LAB
+    </a>
+    <ul class="nav-links">
+      <li><a href="#buttons">Кнопки в шапке</a></li>
+      <li><a href="#variants">Виды стекла</a></li>
+      <li><a href="#how">Как это работает</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="icon-btn glass glass--prism glass--interactive" type="button" aria-label="Поиск по лаборатории">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
+      </button>
+      <a class="btn glass-btn glass-btn--accent glass-btn--nav glass--prism glass--interactive" href="#buttons">Попробовать</a>
+    </div>
+    <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Открыть меню">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </nav>
+  <div class="mobile-menu glass glass--frost glass--panel" id="mobile-menu" hidden>
+    <a href="#buttons">Кнопки в шапке</a>
+    <a href="#variants">Виды стекла</a>
+    <a href="#how">Как это работает</a>
+  </div>
+</header>
+
+<main id="main" class="lab">
+
+  <!-- Hero-сцена -->
+  <section class="lab-hero" aria-labelledby="lab-title">
+    <div class="container">
+      <div class="lab-scene">
+        <div class="lab-scene__bg" aria-hidden="true"></div>
+        <div class="lab-scene__grid" aria-hidden="true"></div>
+        <div class="lab-scene__type" aria-hidden="true"><span>LIGHT</span><span>REFRACTION</span><span>GLASS</span></div>
+        <span class="lab-kicker glass glass--clear glass--prism glass--capsule">Liquid Glass · 9 вариантов</span>
+        <h1 class="display lab-title" id="lab-title">Стекло, которое преломляет свет.</h1>
+        <p class="lab-lead">Кромка, призма, линза на всю поверхность, рябь, каустика, мороз и жидкий хром. Всё — на CSS и SVG-фильтрах, без картинок и библиотек.</p>
+        <div class="lab-hero__actions">
+          <a class="btn glass-btn glass-btn--accent glass--lens glass--interactive btn--lg" href="#variants">Смотреть линзу</a>
+          <a class="btn glass-btn glass-btn--dark glass--edge glass--interactive btn--lg" href="#buttons">Кнопки в шапке</a>
+          <a class="btn glass-btn glass-btn--light glass--caustic glass--interactive btn--lg" href="#how">Как это сделано</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Кнопки в шапке -->
+  <section class="band band--dark band--tight" id="buttons" aria-labelledby="buttons-title">
+    <div class="container">
+      <div class="section-head" style="margin-bottom: 28px;">
+        <span class="eyebrow">01 · Шапка</span>
+        <h2 class="h2" id="buttons-title">Кнопки в шапке — стекло, а не заливка.</h2>
+        <p class="lead">Наведите курсор: блик следует за пальцем и курсором. Каждая кнопка — свой тип преломления; под ними специально лежит пёстрый фон, чтобы было видно, как стекло искажает и подсвечивает его.</p>
+      </div>
+
+      <div class="lab-header-row">
+        <div class="lab-btn-wrap">
+          <a class="btn glass-btn glass-btn--accent glass-btn--nav glass--prism glass--interactive" href="#variants">Попробовать</a>
+          <code>.glass--prism</code>
+        </div>
+        <div class="lab-btn-wrap">
+          <a class="btn glass-btn glass-btn--accent glass-btn--nav glass--edge glass--interactive" href="#variants">Слушать</a>
+          <code>.glass--edge</code>
+        </div>
+        <div class="lab-btn-wrap">
+          <a class="btn glass-btn glass-btn--light glass-btn--nav glass--lens glass--interactive" href="#variants">Линза</a>
+          <code>.glass--lens</code>
+        </div>
+        <div class="lab-btn-wrap">
+          <a class="btn glass-btn glass-btn--light glass-btn--nav glass--ripple glass--interactive" href="#variants">Рябь</a>
+          <code>.glass--ripple</code>
+        </div>
+        <div class="lab-btn-wrap">
+          <a class="btn glass-btn glass-btn--light glass-btn--nav glass--caustic glass--interactive" href="#variants">Каустика</a>
+          <code>.glass--caustic</code>
+        </div>
+        <div class="lab-btn-wrap">
+          <a class="btn glass-btn glass-btn--dark glass-btn--nav glass--chrome glass--interactive" href="#variants">Chrome</a>
+          <code>.glass--chrome</code>
+        </div>
+        <div class="lab-btn-wrap">
+          <button class="icon-btn glass glass--edge glass--interactive" type="button" aria-label="Закладка">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.5A4 4 0 0 1 12 7a4 4 0 0 1 7 3.5C19 15.6 12 20 12 20z"/></svg>
+          </button>
+          <code>icon · edge</code>
+        </div>
+        <div class="lab-btn-wrap">
+          <button class="icon-btn glass glass--prism glass--interactive" type="button" aria-label="Поделиться">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg>
+          </button>
+          <code>icon · prism</code>
+        </div>
+        <span class="lab-token">Нажмите любую кнопку — она увеличивается на 4,5 % вместе с текстом</span>
+      </div>
+      <p class="lab-note" style="margin-top: 16px;">В рабочей шапке достаточно двух-трёх стеклянных элементов: капсулы навигации и одной акцентной кнопки. Иконочные кнопки получают имя через <code class="mono">aria-label</code>.</p>
+    </div>
+  </section>
+
+  <!-- Варианты стекла -->
+  <section class="band band--tight" id="variants" aria-labelledby="variants-title">
+    <div class="container">
+      <div class="section-head" style="margin-bottom: 28px;">
+        <span class="eyebrow">02 · Виды преломления</span>
+        <h2 class="h2" id="variants-title">Девять характеров одного материала.</h2>
+        <p class="lead">У каждого варианта — свой рисунок света. Комбинируйте с заливкой <code class="mono">.glass--tinted</code> или <code class="mono">.glass--clear</code> и помните: стекло живёт только на функциональном слое.</p>
+      </div>
+
+      <div class="variant-grid">
+        <article class="variant">
+          <div class="variant__bg variant__bg--a" aria-hidden="true"></div>
+          <span class="variant__label">.glass--edge</span>
+          <div class="variant__bar glass glass--edge glass--interactive">
+            <span class="icon-btn" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span>
+            Кромка
+          </div>
+          <p class="variant__hint">Радужная кромка бежит по кругу, фаска преломляет фон у края. JS добавляет SVG-фаску.</p>
+        </article>
+
+        <article class="variant">
+          <div class="variant__bg variant__bg--b" aria-hidden="true"></div>
+          <span class="variant__label">.glass--prism</span>
+          <div class="variant__bar glass glass--prism glass--interactive">
+            <span class="icon-btn" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
+            Призма
+          </div>
+          <p class="variant__hint">Спектральный ободок вращается по контуру — чистый CSS, работает везде.</p>
+        </article>
+
+        <article class="variant">
+          <div class="variant__bg variant__bg--c" aria-hidden="true"></div>
+          <span class="variant__label">.glass--lens</span>
+          <div class="variant__bar glass glass--lens glass--interactive">
+            <span class="icon-btn" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></span>
+            Линза
+          </div>
+          <p class="variant__hint">Вся поверхность изгибает фон, R/G/B расходятся — хроматическая дисперсия.</p>
+        </article>
+
+        <article class="variant">
+          <div class="variant__bg variant__bg--d" aria-hidden="true"></div>
+          <span class="variant__label">.glass--ripple</span>
+          <div class="variant__bar glass glass--ripple glass--interactive">
+            <span class="icon-btn" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 12c2.5-3 5-3 7.5 0s5 3 7.5 0M4 17c2.5-3 5-3 7.5 0s5 3 7.5 0M4 7c2.5-3 5-3 7.5 0s5 3 7.5 0"/></svg></span>
+            Рябь
+          </div>
+          <p class="variant__hint">Органическая волна по всей площади: feTurbulence + feDisplacementMap.</p>
+        </article>
+
+        <article class="variant">
+          <div class="variant__bg variant__bg--e" aria-hidden="true"></div>
+          <span class="variant__label">.glass--caustic</span>
+          <div class="variant__bar glass glass--caustic glass--interactive">
+            <span class="icon-btn" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3.5"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M18.4 5.6l-1.8 1.8M7.4 16.6l-1.8 1.8"/></svg></span>
+            Каустика
+          </div>
+          <p class="variant__hint">Световые пятна медленно плывут по стеклу. Чистый CSS, любит яркие фоны.</p>
+        </article>
+
+        <article class="variant">
+          <div class="variant__bg variant__bg--f" aria-hidden="true"></div>
+          <span class="variant__label">.glass--frost</span>
+          <div class="variant__bar glass glass--frost glass--interactive">
+            <span class="icon-btn" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9"/></svg></span>
+            Мороз
+          </div>
+          <p class="variant__hint">Глубокое размытие 38 px и насыщенность 200 % — спокойно читается поверх чего угодно.</p>
+        </article>
+
+        <article class="variant">
+          <div class="variant__bg variant__bg--g" aria-hidden="true"></div>
+          <span class="variant__label">.glass--chrome</span>
+          <div class="variant__bar glass glass--chrome glass--interactive">
+            <span class="icon-btn" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2L12 3z"/></svg></span>
+            Хром
+          </div>
+          <p class="variant__hint">Жидкий металл: широкий блик ездит по поверхности, металлическая кромка, тёмная подложка.</p>
+        </article>
+
+        <article class="variant">
+          <div class="variant__bg variant__bg--h" aria-hidden="true"></div>
+          <span class="variant__label">.glass--clear</span>
+          <div class="variant__bar glass glass--clear glass--edge glass--interactive">
+            <span class="icon-btn" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
+            Прозрачное
+          </div>
+          <p class="variant__hint">Почти без тонировки, только затемнение 38 % для контраста и лёгкая фаска.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Как это работает -->
+  <section class="band band--dark band--tight" id="how" aria-labelledby="how-title">
+    <div class="container">
+      <div class="section-head" style="margin-bottom: 24px;">
+        <span class="eyebrow">03 · Под капотом</span>
+        <h2 class="h2" id="how-title">CSS отвечает за форму, JS — за оптику.</h2>
+        <p class="lead">Без JavaScript и SVG-фильтров остаются кромка, призма, каустика, мороз и хром. В Chromium <code class="mono">glass.js</code> генерирует карты смещения и включает настоящую рефракцию фона.</p>
+      </div>
+      <div class="compare-wrap">
+        <table class="lab-table">
+          <thead>
+            <tr><th scope="col">Класс</th><th scope="col">Что делает</th><th scope="col">Технология</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row"><code>.glass--edge</code></th><td>Радужная кромка + фаска; фон преломляется у края</td><td>CSS conic-gradient + SVG feDisplacementMap</td></tr>
+            <tr><th scope="row"><code>.glass--prism</code></th><td>Спектральный ободок по контуру</td><td>CSS conic-gradient, mask, @property</td></tr>
+            <tr><th scope="row"><code>.glass--lens</code></th><td>Линза на всю поверхность, хроматическая дисперсия</td><td>SVG feImage + 3×feDisplacementMap + feBlend</td></tr>
+            <tr><th scope="row"><code>.glass--ripple</code></th><td>Волновое искажение фона по всей площади</td><td>SVG feTurbulence + feDisplacementMap</td></tr>
+            <tr><th scope="row"><code>.glass--caustic</code></th><td>Плавающие световые пятна</td><td>CSS radial-gradient + background-position</td></tr>
+            <tr><th scope="row"><code>.glass--frost</code></th><td>Глубокое матовое стекло</td><td>CSS backdrop-filter: blur(38px) saturate(200%)</td></tr>
+            <tr><th scope="row"><code>.glass--chrome</code></th><td>Жидкий металл с движущимся бликом</td><td>CSS градиенты + background-position</td></tr>
+            <tr><th scope="row"><code>.glass--clear</code></th><td>Прозрачное стекло поверх медиа</td><td>CSS + затемнение 38 %</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="lab-note" style="margin-top: 18px;">SVG-фильтры для <code class="mono">backdrop-filter</code> сейчас уверенно работают в Chromium. В Safari и Firefox остаётся CSS-фолбэк: размытие, кромка, призма, каустика. Не ставьте SVG-рефракцию на десятки элементов сразу — 3–5 на экран, остальное — CSS-варианты.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom" style="margin-top: 0; border-top: 0; padding-top: 0;">
+      <span>Glass Lab · nineweb-skill · демо-страница</span>
+      <span>Стекло только на функциональном слое · без ассетов Apple</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/glass.js" defer></script>
+<script>
+(() => {
+  'use strict';
+  /* Меню и повышение шапки — простой инлайн-скрипт для автономного шаблона */
+  const nav = document.querySelector('.floating-nav');
+  if (nav) {
+    const onScroll = () => nav.setAttribute('data-elevated', String(window.scrollY > 8));
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+  const toggle = document.querySelector('.nav-toggle');
+  const menu = document.getElementById('mobile-menu');
+  if (toggle && menu) {
+    const setMenu = (open) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+      menu.hidden = !open;
+    };
+    toggle.addEventListener('click', () => setMenu(menu.hidden));
+    menu.addEventListener('click', (event) => { if (event.target.closest('a')) setMenu(false); });
+    document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && !menu.hidden) { setMenu(false); toggle.focus(); } });
+  }
+})();
+</script>
+</body>
+</html>
