@@ -8,6 +8,10 @@ EN · [English version](README.en.md)
 
 > Шаблон — это анатомический образец для изучения, а не форма для копирования. Страница, отличающаяся от образца только цветом и шрифтом, — ИИ-слоп.
 
+![Клон GitHub, собранный по методу nineweb-skill — главная страница в светлой теме](examples/github-clone/screenshots/index-light-1440x900.jpeg)
+
+<sub>Пример из `examples/github-clone/` — главная страница. Код, скриншоты и паспорт — ниже.</sub>
+
 ## Что внутри
 
 | Путь | Что это |
@@ -36,6 +40,15 @@ EN · [English version](README.en.md)
 | `noir-cinema.html` | Кино | `timecode` / `letterbox` / `timetable` |
 | `zen-house.html` | Дом | `index-only` / `plates` / `plate-gallery` |
 | `aero-desktop.html` | Плеер | `desktop-menubar` + `bottom-dock` / `desktop-window` / `window-stack` |
+
+### Скриншоты видов — 1440×900
+
+| | | |
+|:---:|:---:|:---:|
+| <a href="templates/apple-aura.html"><img src="templates/previews/apple-aura-1440x900.jpeg" alt="apple-aura — продуктовый лендинг" width="100%"></a><br><sub><b>apple-aura</b> · продукт</sub> | <a href="templates/bento-summary.html"><img src="templates/previews/bento-summary-1440x900.jpeg" alt="bento-summary — плотный bento-дашборд" width="100%"></a><br><sub><b>bento-summary</b> · дашборд</sub> | <a href="templates/editorial-gazette.html"><img src="templates/previews/editorial-gazette-1440x900.jpeg" alt="editorial-gazette — журнальная статья" width="100%"></a><br><sub><b>editorial-gazette</b> · статья</sub> |
+| <a href="templates/swiss-index.html"><img src="templates/previews/swiss-index-1440x900.jpeg" alt="swiss-index — портфолио с боковой рейкой" width="100%"></a><br><sub><b>swiss-index</b> · портфолио</sub> | <a href="templates/luxe-hotel.html"><img src="templates/previews/luxe-hotel-1440x900.jpeg" alt="luxe-hotel — тёмный полноэкранный лендинг отеля" width="100%"></a><br><sub><b>luxe-hotel</b> · отель</sub> | <a href="templates/terminal-forge.html"><img src="templates/previews/terminal-forge-1440x900.jpeg" alt="terminal-forge — интерфейс в духе IDE" width="100%"></a><br><sub><b>terminal-forge</b> · инструмент</sub> |
+| <a href="templates/kinetic-pulse.html"><img src="templates/previews/kinetic-pulse-1440x900.jpeg" alt="kinetic-pulse — студийный постер-лендинг" width="100%"></a><br><sub><b>kinetic-pulse</b> · студия</sub> | <a href="templates/retro-records.html"><img src="templates/previews/retro-records-1440x900.jpeg" alt="retro-records — маркет виниловых пластинок" width="100%"></a><br><sub><b>retro-records</b> · маркет</sub> | <a href="templates/noir-cinema.html"><img src="templates/previews/noir-cinema-1440x900.jpeg" alt="noir-cinema — расписание кинотеатра" width="100%"></a><br><sub><b>noir-cinema</b> · кино</sub> |
+| <a href="templates/zen-house.html"><img src="templates/previews/zen-house-1440x900.jpeg" alt="zen-house — тихая галерея-плита" width="100%"></a><br><sub><b>zen-house</b> · дом</sub> | <a href="templates/aero-desktop.html"><img src="templates/previews/aero-desktop-1440x900.jpeg" alt="aero-desktop — плеер в окне рабочего стола" width="100%"></a><br><sub><b>aero-desktop</b> · плеер</sub> | <a href="templates/glass-lab.html"><img src="templates/previews/glass-lab-1440x900.jpeg" alt="glass-lab — витрина видов стекла и кнопок шапки" width="100%"></a><br><sub><b>glass-lab</b> · витрина стекла</sub> |
 
 Открыть атлас: [`templates/index.html`](templates/index.html). Витрина стекла: [`templates/glass-lab.html`](templates/glass-lab.html).
 
@@ -83,6 +96,14 @@ multitool-node --skill nineweb-skill selfcheck.cjs ./my-site/index.html
 | [`explore.html`](examples/github-clone/explore.html) | Поиск, фильтр по языку, период, тематические подборки |
 
 Паспорт примера (отличается от всех 11 образцов ≥ 4 из 7 слоёв): навигация `top-bar`, первый экран `hud`, сетка `index-list`, ритм `contrast-band + hairlines`, материал `glass только на функциональном слое`. Скриншоты — в [`examples/github-clone/screenshots/`](examples/github-clone/screenshots/). Откройте `index.html` двойным кликом — интернет не нужен.
+
+### Скриншоты примера
+
+| | |
+|:---:|:---:|
+| <img src="examples/github-clone/screenshots/repo-light-1440x900.jpeg" alt="repo.html — файлы, README, звёзды, форки, языки и клонирование" width="100%"><br><sub><b>repo.html</b> · файлы, README, звёзды и клонирование</sub> | <img src="examples/github-clone/screenshots/issues-light-1440x900.jpeg" alt="issues.html — фильтры по статусу, меткам и словам" width="100%"><br><sub><b>issues.html</b> · живые фильтры и метки</sub> |
+| <img src="examples/github-clone/screenshots/pulls-light-1440x900.jpeg" alt="pulls.html — pull requests, статусы и сводка проверок" width="100%"><br><sub><b>pulls.html</b> · PR, проверки CI и сводка</sub> | <img src="examples/github-clone/screenshots/explore-light-1440x900.jpeg" alt="explore.html — тренды, языки и подборки" width="100%"><br><sub><b>explore.html</b> · поиск, языки, подборки</sub> |
+| <img src="examples/github-clone/screenshots/index-dark-1440x900.jpeg" alt="Главная страница в тёмной теме" width="100%"><br><sub><b>Тёмная тема</b> · главная, 1440×900</sub> | <img src="examples/github-clone/screenshots/index-light-390x844.jpeg" alt="Главная страница на телефоне, 390×844" width="260"><br><sub><b>390×844</b> · главная на телефоне</sub> |
 
 ## Как проверить, что скилл срабатывает
 

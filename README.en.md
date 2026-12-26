@@ -8,6 +8,10 @@ Inside: 16 visual directions (`data-style`), **11 reference layouts in the Apple
 
 > A template is an anatomical specimen to study, not a form to copy. A page that differs from a sample only by color and font is AI slop.
 
+![GitHub clone built with the nineweb-skill method — home page, light theme](examples/github-clone/screenshots/index-light-1440x900.jpeg)
+
+<sub>Example from `examples/github-clone/` — the home page. Code, screenshots and the page passport are below.</sub>
+
 ## What's inside
 
 | Path | What it is |
@@ -36,6 +40,15 @@ Every layout speaks the Apple idiom (`data-style="apple"`: SF typography, `#fff`
 | `noir-cinema.html` | Cinema | `timecode` / `letterbox` / `timetable` |
 | `zen-house.html` | Home | `index-only` / `plates` / `plate-gallery` |
 | `aero-desktop.html` | Player | `desktop-menubar` + `bottom-dock` / `desktop-window` / `window-stack` |
+
+### Layout screenshots — 1440×900
+
+| | | |
+|:---:|:---:|:---:|
+| <a href="templates/apple-aura.html"><img src="templates/previews/apple-aura-1440x900.jpeg" alt="apple-aura — product landing page" width="100%"></a><br><sub><b>apple-aura</b> · product</sub> | <a href="templates/bento-summary.html"><img src="templates/previews/bento-summary-1440x900.jpeg" alt="bento-summary — dense bento dashboard" width="100%"></a><br><sub><b>bento-summary</b> · dashboard</sub> | <a href="templates/editorial-gazette.html"><img src="templates/previews/editorial-gazette-1440x900.jpeg" alt="editorial-gazette — magazine article" width="100%"></a><br><sub><b>editorial-gazette</b> · article</sub> |
+| <a href="templates/swiss-index.html"><img src="templates/previews/swiss-index-1440x900.jpeg" alt="swiss-index — portfolio with a side rail" width="100%"></a><br><sub><b>swiss-index</b> · portfolio</sub> | <a href="templates/luxe-hotel.html"><img src="templates/previews/luxe-hotel-1440x900.jpeg" alt="luxe-hotel — dark full-bleed hotel landing" width="100%"></a><br><sub><b>luxe-hotel</b> · hotel</sub> | <a href="templates/terminal-forge.html"><img src="templates/previews/terminal-forge-1440x900.jpeg" alt="terminal-forge — IDE-style interface" width="100%"></a><br><sub><b>terminal-forge</b> · tool</sub> |
+| <a href="templates/kinetic-pulse.html"><img src="templates/previews/kinetic-pulse-1440x900.jpeg" alt="kinetic-pulse — studio poster landing" width="100%"></a><br><sub><b>kinetic-pulse</b> · studio</sub> | <a href="templates/retro-records.html"><img src="templates/previews/retro-records-1440x900.jpeg" alt="retro-records — vinyl record market" width="100%"></a><br><sub><b>retro-records</b> · market</sub> | <a href="templates/noir-cinema.html"><img src="templates/previews/noir-cinema-1440x900.jpeg" alt="noir-cinema — cinema timetable" width="100%"></a><br><sub><b>noir-cinema</b> · cinema</sub> |
+| <a href="templates/zen-house.html"><img src="templates/previews/zen-house-1440x900.jpeg" alt="zen-house — quiet plate gallery" width="100%"></a><br><sub><b>zen-house</b> · home</sub> | <a href="templates/aero-desktop.html"><img src="templates/previews/aero-desktop-1440x900.jpeg" alt="aero-desktop — player inside a desktop window" width="100%"></a><br><sub><b>aero-desktop</b> · player</sub> | <a href="templates/glass-lab.html"><img src="templates/previews/glass-lab-1440x900.jpeg" alt="glass-lab — showcase of glass variants and header buttons" width="100%"></a><br><sub><b>glass-lab</b> · glass showcase</sub> |
 
 Open the atlas: [`templates/index.html`](templates/index.html). Glass showcase: [`templates/glass-lab.html`](templates/glass-lab.html).
 
@@ -83,6 +96,14 @@ If `multitool-node --skill` reports the script is missing, run the file directly
 | [`explore.html`](examples/github-clone/explore.html) | Search, language filter, period switch, curated collections |
 
 Its passport (differs from all 11 samples in ≥ 4 of 7 layers): navigation `top-bar`, first screen `hud`, grid `index-list`, rhythm `contrast-band + hairlines`, material `glass on the functional layer only`. Screenshots live in [`examples/github-clone/screenshots/`](examples/github-clone/screenshots/). Open `index.html` by double-click — no internet needed.
+
+### Example screenshots
+
+| | |
+|:---:|:---:|
+| <img src="examples/github-clone/screenshots/repo-light-1440x900.jpeg" alt="repo.html — files, README, stars, forks, languages and clone" width="100%"><br><sub><b>repo.html</b> · files, README, stars and clone</sub> | <img src="examples/github-clone/screenshots/issues-light-1440x900.jpeg" alt="issues.html — filters by status, label and text" width="100%"><br><sub><b>issues.html</b> · live filters and labels</sub> |
+| <img src="examples/github-clone/screenshots/pulls-light-1440x900.jpeg" alt="pulls.html — pull requests, statuses and checks summary" width="100%"><br><sub><b>pulls.html</b> · PRs, CI checks and summary</sub> | <img src="examples/github-clone/screenshots/explore-light-1440x900.jpeg" alt="explore.html — trends, languages and collections" width="100%"><br><sub><b>explore.html</b> · search, languages, collections</sub> |
+| <img src="examples/github-clone/screenshots/index-dark-1440x900.jpeg" alt="Home page, dark theme" width="100%"><br><sub><b>Dark theme</b> · home page, 1440×900</sub> | <img src="examples/github-clone/screenshots/index-light-390x844.jpeg" alt="Home page on a phone, 390×844" width="260"><br><sub><b>390×844</b> · home page on a phone</sub> |
 
 ## How to check that the skill kicks in
 
